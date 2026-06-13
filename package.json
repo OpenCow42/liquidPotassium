@@ -74,7 +74,7 @@
     "typebox": "^1.2.8"
   },
   "devDependencies": {
-    "@types/node": "^24.0.0",
+    "@types/node": "^25.9.3",
     "@vitest/coverage-v8": "^4.1.8",
     "openapi-typescript": "^7.13.0",
     "tsx": "^4.20.0",
