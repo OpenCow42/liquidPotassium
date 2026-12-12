@@ -1885,12 +1885,12 @@ export const newsletterOperations: readonly OperationMetadata[] = [
   {
     "operationId": "NewsletterCreateTemplateFromCampaign",
     "functionName": "newslettercreatetemplatefromcampaign",
-    "originalOperationId": null,
+    "originalOperationId": "NewsletterCreateTemplateAndAssignToCampaign",
     "domain": "newsletter",
     "method": "POST",
     "path": "/1/newsletters/{domain}/campaigns/{campaign}/template/{template}",
-    "summary": "Create template from campaign",
-    "description": "Create a new template from an existing campaign.",
+    "summary": "Create template and assign to campaign",
+    "description": "Create a new template from an existing one and assign it to the campaign",
     "tags": [
       "Templates"
     ],
@@ -2004,6 +2004,47 @@ export const newsletterOperations: readonly OperationMetadata[] = [
         "404"
       ]
     }
+  },
+  {
+    "operationId": "NewsletterConvertOldTemplateToNewBuilder",
+    "functionName": "newsletterconvertoldtemplatetonewbuilder",
+    "originalOperationId": null,
+    "domain": "newsletter",
+    "method": "POST",
+    "path": "/1/newsletters/{domain}/campaigns/{campaign}/template/{template}/convert",
+    "summary": "Convert old template to new builder",
+    "description": "Convert an old template to new builder via AI and assign to campaign.",
+    "tags": [
+      "Templates"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "domain",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "campaign",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "template",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
   },
   {
     "operationId": "post_1_newsletters_domain_campaigns_campaign_test",
@@ -9104,7 +9145,7 @@ export const newsletterOperations: readonly OperationMetadata[] = [
     "method": "POST",
     "path": "/1/newsletters/{domain}/subscribers/import",
     "summary": "Import subscribers",
-    "description": "Import subscribers from a upload id.\n\nBy default, if subscribers exists replace the custom fields with the new values",
+    "description": "Import subscribers from a upload id.\n\nIf replace_fields is true (default), replace the values of the custom fields provided in the mapping.\nCustom fields absent from the file keep their existing values, and a provided field with an empty\nvalue is cleared.",
     "tags": [
       "Subscribers"
     ],

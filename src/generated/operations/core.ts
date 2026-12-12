@@ -26,5 +26,10 @@ export function createCoreOperations(client: GeneratedOperationClient) {
     get2Events: (request?: OperationRequest) => client.requestOperation("get_2_events", request),
     coreResourcesdisplayaneventv2: (request?: OperationRequest) => client.requestOperation("Core/ResourcesDisplayAnEventV2", request),
     coreResourceslistpubliccloudstatusv2: (request?: OperationRequest) => client.requestOperation("Core/ResourcesListPublicCloudStatusV2", request),
+    toolssearchpublishedfaqsv2: (request?: OperationRequest) => client.requestOperation("ToolsSearchPublishedFaqsV2", request),
+    toolsshowafaqv2: (request?: OperationRequest) => client.requestOperation("ToolsShowAFaqV2", request),
+    toolspopularfaqsv2: (request?: OperationRequest) => client.requestOperation("ToolsPopularFaqsV2", request),
+    toolslistallfaqsservicesv2: (request?: OperationRequest) => client.requestOperation("ToolsListAllFaqsServicesV2", request),
+    toolslistfaqsbyservicev2: (request?: OperationRequest) => client.requestOperation("ToolsListFaqsByServiceV2", request),
   } as const;
 }

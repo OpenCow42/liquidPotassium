@@ -30,7 +30,9 @@ export const coreOperations: readonly OperationMetadata[] = [
       "application/json"
     ],
     "deprecated": false,
-    "auth": [],
+    "auth": [
+      "bearerAuth"
+    ],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/actions",
       "operationId": "Core/ResourcesListAvailableActions",
@@ -101,7 +103,9 @@ export const coreOperations: readonly OperationMetadata[] = [
       "application/json"
     ],
     "deprecated": false,
-    "auth": [],
+    "auth": [
+      "bearerAuth"
+    ],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/actions/%7Baction_id%7D",
       "operationId": null,
@@ -158,7 +162,18 @@ export const coreOperations: readonly OperationMetadata[] = [
     ],
     "mutating": false,
     "pathParameters": [],
-    "queryParameters": [],
+    "queryParameters": [
+      {
+        "name": "filter_versions",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "os_version",
+        "in": "query",
+        "required": false
+      }
+    ],
     "headerParameters": [],
     "cookieParameters": [],
     "requestContentTypes": [],
@@ -189,7 +204,18 @@ export const coreOperations: readonly OperationMetadata[] = [
         "required": true
       }
     ],
-    "queryParameters": [],
+    "queryParameters": [
+      {
+        "name": "filter_versions",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "os_version",
+        "in": "query",
+        "required": false
+      }
+    ],
     "headerParameters": [],
     "cookieParameters": [],
     "requestContentTypes": [],
@@ -203,7 +229,7 @@ export const coreOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_app_information_applications_version_types",
     "functionName": "get1AppInformationApplicationsVersionTypes",
-    "originalOperationId": null,
+    "originalOperationId": "Core/Resources",
     "domain": "core",
     "method": "GET",
     "path": "/1/app-information/applications/version-types",
@@ -305,7 +331,18 @@ export const coreOperations: readonly OperationMetadata[] = [
         "required": true
       }
     ],
-    "queryParameters": [],
+    "queryParameters": [
+      {
+        "name": "filter_versions",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "os_version",
+        "in": "query",
+        "required": false
+      }
+    ],
     "headerParameters": [],
     "cookieParameters": [],
     "requestContentTypes": [],
@@ -338,7 +375,9 @@ export const coreOperations: readonly OperationMetadata[] = [
       "application/json"
     ],
     "deprecated": false,
-    "auth": [],
+    "auth": [
+      "bearerAuth"
+    ],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/async/tasks",
       "operationId": "Core/ResourcesListTasks",
@@ -597,7 +636,9 @@ export const coreOperations: readonly OperationMetadata[] = [
       "application/json"
     ],
     "deprecated": false,
-    "auth": [],
+    "auth": [
+      "bearerAuth"
+    ],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/async/tasks/%7Btask_uuid%7D",
       "operationId": "Core/ResourcesDisplayATask",
@@ -1363,7 +1404,7 @@ export const coreOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_my_ksuite_my_k_suite_id",
     "functionName": "get1MyKsuiteMyKSuiteId",
-    "originalOperationId": null,
+    "originalOperationId": "Core/ResourcesShowMyKSuite",
     "domain": "core",
     "method": "GET",
     "path": "/1/my_ksuite/{my_k_suite_id}",
@@ -1700,7 +1741,9 @@ export const coreOperations: readonly OperationMetadata[] = [
       "application/json"
     ],
     "deprecated": false,
-    "auth": [],
+    "auth": [
+      "bearerAuth"
+    ],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/products",
       "operationId": null,
@@ -2565,6 +2608,11 @@ export const coreOperations: readonly OperationMetadata[] = [
     "pathParameters": [],
     "queryParameters": [
       {
+        "name": "tab",
+        "in": "query",
+        "required": false
+      },
+      {
         "name": "date_from",
         "in": "query",
         "required": false
@@ -2576,6 +2624,11 @@ export const coreOperations: readonly OperationMetadata[] = [
       },
       {
         "name": "event_type",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "is_created_by_app",
         "in": "query",
         "required": false
       },
@@ -3001,5 +3054,202 @@ export const coreOperations: readonly OperationMetadata[] = [
         "200"
       ]
     }
+  },
+  {
+    "operationId": "ToolsSearchPublishedFaqsV2",
+    "functionName": "toolssearchpublishedfaqsv2",
+    "originalOperationId": null,
+    "domain": "core",
+    "method": "GET",
+    "path": "/2/faqs",
+    "summary": "Search published faqs",
+    "description": "Search the published faqs matching a free-text query",
+    "tags": [
+      "Faqs"
+    ],
+    "mutating": false,
+    "pathParameters": [],
+    "queryParameters": [
+      {
+        "name": "q",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "lang",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "page",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "per_page",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "query",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
+    "operationId": "ToolsShowAFaqV2",
+    "functionName": "toolsshowafaqv2",
+    "originalOperationId": null,
+    "domain": "core",
+    "method": "GET",
+    "path": "/2/faqs/{faq}",
+    "summary": "Show a faq",
+    "description": "Show a single faq, whether it is published or not",
+    "tags": [
+      "Faqs"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "faq",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "lang",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
+    "operationId": "ToolsPopularFaqsV2",
+    "functionName": "toolspopularfaqsv2",
+    "originalOperationId": null,
+    "domain": "core",
+    "method": "GET",
+    "path": "/2/faqs/popular",
+    "summary": "Popular faqs",
+    "description": "List the most popular published faqs",
+    "tags": [
+      "Faqs"
+    ],
+    "mutating": false,
+    "pathParameters": [],
+    "queryParameters": [
+      {
+        "name": "lang",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
+    "operationId": "ToolsListAllFaqsServicesV2",
+    "functionName": "toolslistallfaqsservicesv2",
+    "originalOperationId": null,
+    "domain": "core",
+    "method": "GET",
+    "path": "/2/faqs/services",
+    "summary": "List all faqs services",
+    "description": "List every service available linkable to faqs",
+    "tags": [
+      "Faqs"
+    ],
+    "mutating": false,
+    "pathParameters": [],
+    "queryParameters": [
+      {
+        "name": "lang",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
+    "operationId": "ToolsListFaqsByServiceV2",
+    "functionName": "toolslistfaqsbyservicev2",
+    "originalOperationId": null,
+    "domain": "core",
+    "method": "GET",
+    "path": "/2/faqs/services/{service}",
+    "summary": "List faqs by service",
+    "description": "Show published faqs with given service meta",
+    "tags": [
+      "Faqs"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "service",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "lang",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "page",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "per_page",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
   }
 ];

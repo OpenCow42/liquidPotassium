@@ -17,6 +17,7 @@ export function createNewsletterOperations(client: GeneratedOperationClient) {
     newsletterlinksactivity: (request?: OperationRequest) => client.requestOperation("NewsletterLinksActivity", request),
     newsletterschedulecampaign: (request?: OperationRequest) => client.requestOperation("NewsletterScheduleCampaign", request),
     newslettercreatetemplatefromcampaign: (request?: OperationRequest) => client.requestOperation("NewsletterCreateTemplateFromCampaign", request),
+    newsletterconvertoldtemplatetonewbuilder: (request?: OperationRequest) => client.requestOperation("NewsletterConvertOldTemplateToNewBuilder", request),
     post1NewslettersDomainCampaignsCampaignTest: (request?: OperationRequest) => client.requestOperation("post_1_newsletters_domain_campaigns_campaign_test", request),
     newslettergettracking: (request?: OperationRequest) => client.requestOperation("NewsletterGetTracking", request),
     newslettertestcampaign: (request?: OperationRequest) => client.requestOperation("NewsletterTestCampaign", request),

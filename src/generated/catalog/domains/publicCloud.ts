@@ -1346,6 +1346,127 @@ export const publicCloudOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "Public/CloudListCredentials",
+    "functionName": "publicCloudlistcredentials",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "GET",
+    "path": "/1/public_clouds/{public_cloud_id}/projects/{public_cloud_project_id}/credentials",
+    "summary": "List Credentials",
+    "description": "Return all EC2 credentials for the given project",
+    "tags": [
+      "Credentials"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "public_cloud_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "public_cloud_project_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Public/CloudCreateCredential",
+    "functionName": "publicCloudcreatecredential",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "POST",
+    "path": "/1/public_clouds/{public_cloud_id}/projects/{public_cloud_project_id}/credentials",
+    "summary": "Create Credential",
+    "description": "Create a new credential for the given project and user",
+    "tags": [
+      "Credentials"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "public_cloud_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "public_cloud_project_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Public/CloudDeleteCredential",
+    "functionName": "publicClouddeletecredential",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "DELETE",
+    "path": "/1/public_clouds/{public_cloud_id}/projects/{public_cloud_project_id}/credentials/{access_id}",
+    "summary": "Delete Credential",
+    "description": "Remove a credential from the given project",
+    "tags": [
+      "Credentials"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "public_cloud_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "public_cloud_project_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "access_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
     "operationId": "Public/CloudListDatabaseServices",
     "functionName": "publicCloudlistdatabaseservices",
     "originalOperationId": null,
@@ -8458,6 +8579,232 @@ export const publicCloudOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "Public/CloudListObjectStorage",
+    "functionName": "publicCloudlistobjectstorage",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "GET",
+    "path": "/1/public_clouds/{public_cloud_id}/projects/{public_cloud_project_id}/s3aas",
+    "summary": "List Object Storage",
+    "description": "List all Object Storage for the given public cloud project",
+    "tags": [
+      "Object Storage"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "public_cloud_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "public_cloud_project_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "with",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "filter",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Public/CloudCreateObjectStorage",
+    "functionName": "publicCloudcreateobjectstorage",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "POST",
+    "path": "/1/public_clouds/{public_cloud_id}/projects/{public_cloud_project_id}/s3aas",
+    "summary": "Create Object Storage",
+    "description": "Create a new Object Storage for the given public cloud project",
+    "tags": [
+      "Object Storage"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "public_cloud_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "public_cloud_project_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Public/CloudDeleteObjectStorage",
+    "functionName": "publicClouddeleteobjectstorage",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "DELETE",
+    "path": "/1/public_clouds/{public_cloud_id}/projects/{public_cloud_project_id}/s3aas/{s3aas_id}",
+    "summary": "Delete Object Storage",
+    "description": "Delete the given Object Storage",
+    "tags": [
+      "Object Storage"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "public_cloud_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "public_cloud_project_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "s3aas_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Public/CloudGetObjectStorage",
+    "functionName": "publicCloudgetobjectstorage",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "GET",
+    "path": "/1/public_clouds/{public_cloud_id}/projects/{public_cloud_project_id}/s3aas/{s3aas_id}",
+    "summary": "Get Object Storage",
+    "description": "Return an instance of Object Storage",
+    "tags": [
+      "Object Storage"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "public_cloud_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "public_cloud_project_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "s3aas_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "with",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Public/CloudUpdateObjectStorage",
+    "functionName": "publicCloudupdateobjectstorage",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "PATCH",
+    "path": "/1/public_clouds/{public_cloud_id}/projects/{public_cloud_project_id}/s3aas/{s3aas_id}",
+    "summary": "Update Object Storage",
+    "description": "Update the given Object Storage",
+    "tags": [
+      "Object Storage"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "public_cloud_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "public_cloud_project_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "s3aas_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
     "operationId": "Public/CloudListUsers",
     "functionName": "publicCloudlistusers",
     "originalOperationId": null,
@@ -10623,6 +10970,16 @@ export const publicCloudOperations: readonly OperationMetadata[] = [
         "required": false
       },
       {
+        "name": "page",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "per_page",
+        "in": "query",
+        "required": false
+      },
+      {
         "name": "type",
         "in": "query",
         "required": false
@@ -11689,5 +12046,1565 @@ export const publicCloudOperations: readonly OperationMetadata[] = [
         "200"
       ]
     }
+  },
+  {
+    "operationId": "1MediaConversionPublicCloudConvertersGet",
+    "functionName": "operation1mediaconversionpubliccloudconvertersget",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "GET",
+    "path": "/1/public_clouds/media_conversion/{publicCloud}/converters",
+    "summary": "List converters.",
+    "description": "Retrieves a paginated or collection list of converters associated with the provided public cloud.",
+    "tags": [
+      "Converter"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "publicCloud",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionListConverters",
+    "functionName": "mediaconversionlistconverters",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "GET",
+    "path": "/1/public_clouds/media_conversion/accounts/{account}/converters",
+    "summary": "List converters.",
+    "description": "Retrieves a paginated or collection list of converters associated with the provided user account.",
+    "tags": [
+      "Converter"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "account",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionDeleteCallback",
+    "functionName": "mediaconversiondeletecallback",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "DELETE",
+    "path": "/1/public_clouds/media_conversion/callbacks/{callback}",
+    "summary": "Delete callback.",
+    "description": "Deletes the specified callback and its subscriptions.",
+    "tags": [
+      "Callback"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "callback",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionShowCallback",
+    "functionName": "mediaconversionshowcallback",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "GET",
+    "path": "/1/public_clouds/media_conversion/callbacks/{callback}",
+    "summary": "Show callback.",
+    "description": "Retrieves the details of a specific callback.",
+    "tags": [
+      "Callback"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "callback",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionUpdateCallbackPatch",
+    "functionName": "mediaconversionupdatecallbackpatch",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "PATCH",
+    "path": "/1/public_clouds/media_conversion/callbacks/{callback}",
+    "summary": "Update callback.",
+    "description": "Updates the specified callback with the provided data.",
+    "tags": [
+      "Callback"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "callback",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionUpdateCallback",
+    "functionName": "mediaconversionupdatecallback",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "PUT",
+    "path": "/1/public_clouds/media_conversion/callbacks/{callback}",
+    "summary": "Update callback.",
+    "description": "Updates the specified callback with the provided data.",
+    "tags": [
+      "Callback"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "callback",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionDeleteConverter",
+    "functionName": "mediaconversiondeleteconverter",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "DELETE",
+    "path": "/1/public_clouds/media_conversion/converters/{converter}",
+    "summary": "Delete converter.",
+    "description": "Deletes the specified converter and its associated cloud computing service.",
+    "tags": [
+      "Converter"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "converter",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionShowConverter",
+    "functionName": "mediaconversionshowconverter",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "GET",
+    "path": "/1/public_clouds/media_conversion/converters/{converter}",
+    "summary": "Show converter.",
+    "description": "Retrieves the details of a specific converter.",
+    "tags": [
+      "Converter"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "converter",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionUpdateConverterPatch",
+    "functionName": "mediaconversionupdateconverterpatch",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "PATCH",
+    "path": "/1/public_clouds/media_conversion/converters/{converter}",
+    "summary": "Update converter.",
+    "description": "Updates the specified converter with the provided data.",
+    "tags": [
+      "Converter"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "converter",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionUpdateConverter",
+    "functionName": "mediaconversionupdateconverter",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "PUT",
+    "path": "/1/public_clouds/media_conversion/converters/{converter}",
+    "summary": "Update converter.",
+    "description": "Updates the specified converter with the provided data.",
+    "tags": [
+      "Converter"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "converter",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionListCallbacks",
+    "functionName": "mediaconversionlistcallbacks",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "GET",
+    "path": "/1/public_clouds/media_conversion/converters/{converter}/callbacks",
+    "summary": "List callbacks.",
+    "description": "Retrieves a paginated or collection list of callbacks associated with the provided converter.",
+    "tags": [
+      "Callback"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "converter",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionCreateCallback",
+    "functionName": "mediaconversioncreatecallback",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "POST",
+    "path": "/1/public_clouds/media_conversion/converters/{converter}/callbacks",
+    "summary": "Create callback.",
+    "description": "Creates a new webhook callback for the provided converter.",
+    "tags": [
+      "Callback"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "converter",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionDeleteOutputGroupsInBulk",
+    "functionName": "mediaconversiondeleteoutputgroupsinbulk",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "DELETE",
+    "path": "/1/public_clouds/media_conversion/converters/{converter}/output_groups",
+    "summary": "Delete output groups in bulk.",
+    "description": "Deletes multiple output groups associated with the provided converter.",
+    "tags": [
+      "OutputGroup"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "converter",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "atomic",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "items",
+        "in": "query",
+        "required": true
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionListOutputGroups",
+    "functionName": "mediaconversionlistoutputgroups",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "GET",
+    "path": "/1/public_clouds/media_conversion/converters/{converter}/output_groups",
+    "summary": "List output groups.",
+    "description": "Retrieves a paginated or collection list of output groups associated with the provided converter.",
+    "tags": [
+      "OutputGroup"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "converter",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionCreateOutputGroup",
+    "functionName": "mediaconversioncreateoutputgroup",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "POST",
+    "path": "/1/public_clouds/media_conversion/converters/{converter}/output_groups",
+    "summary": "Create output group.",
+    "description": "Creates a new output group associated with the provided converter.",
+    "tags": [
+      "OutputGroup"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "converter",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionDeleteStoragesInBulk",
+    "functionName": "mediaconversiondeletestoragesinbulk",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "DELETE",
+    "path": "/1/public_clouds/media_conversion/converters/{converter}/storages",
+    "summary": "Delete storages in bulk.",
+    "description": "Deletes multiple storages associated with the provided converter.",
+    "tags": [
+      "Storage"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "converter",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "atomic",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "items",
+        "in": "query",
+        "required": true
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionListStorages",
+    "functionName": "mediaconversionliststorages",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "GET",
+    "path": "/1/public_clouds/media_conversion/converters/{converter}/storages",
+    "summary": "List storages.",
+    "description": "Retrieves a paginated or collection list of storages associated with the provided converter.",
+    "tags": [
+      "Storage"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "converter",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionCreateStorage",
+    "functionName": "mediaconversioncreatestorage",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "POST",
+    "path": "/1/public_clouds/media_conversion/converters/{converter}/storages",
+    "summary": "Create storage.",
+    "description": "Creates a new storage associated with the provided converter.",
+    "tags": [
+      "Storage"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "converter",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionPreviewStorageConnection",
+    "functionName": "mediaconversionpreviewstorageconnection",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "POST",
+    "path": "/1/public_clouds/media_conversion/converters/{converter}/storages/test",
+    "summary": "Preview storage connection.",
+    "description": "Tests the connection to a new storage before it is created.",
+    "tags": [
+      "Storage"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "converter",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionListWorkflows",
+    "functionName": "mediaconversionlistworkflows",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "GET",
+    "path": "/1/public_clouds/media_conversion/converters/{converter}/workflows",
+    "summary": "List workflows.",
+    "description": "Retrieves a cursor-paginated list of workflows associated with the provided converter.",
+    "tags": [
+      "Workflow"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "converter",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "cursor",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "order_by",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "order",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "filter",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "f",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionCreateWorkflow",
+    "functionName": "mediaconversioncreateworkflow",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "POST",
+    "path": "/1/public_clouds/media_conversion/converters/{converter}/workflows",
+    "summary": "Create workflow.",
+    "description": "Creates and starts a new workflow of the specified type associated with the provided converter.",
+    "tags": [
+      "Workflow"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "converter",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionDeleteOutputGroup",
+    "functionName": "mediaconversiondeleteoutputgroup",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "DELETE",
+    "path": "/1/public_clouds/media_conversion/output_groups/{outputGroup}",
+    "summary": "Delete output group.",
+    "description": "Deletes the specified output group.",
+    "tags": [
+      "OutputGroup"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "outputGroup",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionShowOutputGroup",
+    "functionName": "mediaconversionshowoutputgroup",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "GET",
+    "path": "/1/public_clouds/media_conversion/output_groups/{outputGroup}",
+    "summary": "Show output group.",
+    "description": "Retrieves the details of a specific output group.",
+    "tags": [
+      "OutputGroup"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "outputGroup",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionUpdateOutputGroupPatch",
+    "functionName": "mediaconversionupdateoutputgrouppatch",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "PATCH",
+    "path": "/1/public_clouds/media_conversion/output_groups/{outputGroup}",
+    "summary": "Update output group.",
+    "description": "Updates the specified output group with the provided data.",
+    "tags": [
+      "OutputGroup"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "outputGroup",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionUpdateOutputGroup",
+    "functionName": "mediaconversionupdateoutputgroup",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "PUT",
+    "path": "/1/public_clouds/media_conversion/output_groups/{outputGroup}",
+    "summary": "Update output group.",
+    "description": "Updates the specified output group with the provided data.",
+    "tags": [
+      "OutputGroup"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "outputGroup",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionListPacks",
+    "functionName": "mediaconversionlistpacks",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "GET",
+    "path": "/1/public_clouds/media_conversion/packs",
+    "summary": "List packs.",
+    "description": "Retrieves a paginated or collection list of packs.",
+    "tags": [
+      "Pack"
+    ],
+    "mutating": false,
+    "pathParameters": [],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionShowPack",
+    "functionName": "mediaconversionshowpack",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "GET",
+    "path": "/1/public_clouds/media_conversion/packs/{pack}",
+    "summary": "Show pack.",
+    "description": "Retrieves the details of a specific Pack.",
+    "tags": [
+      "Pack"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "pack",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionDeleteConvertersInBulk",
+    "functionName": "mediaconversiondeleteconvertersinbulk",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "DELETE",
+    "path": "/1/public_clouds/media_conversion/projects/{project}/converters",
+    "summary": "Delete converters in bulk.",
+    "description": "Deletes multiple converters associated with the provided project.",
+    "tags": [
+      "Converter"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "project",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "atomic",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "items",
+        "in": "query",
+        "required": true
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "1MediaConversionProjectsProjectConvertersGet",
+    "functionName": "operation1mediaconversionprojectsprojectconvertersget",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "GET",
+    "path": "/1/public_clouds/media_conversion/projects/{project}/converters",
+    "summary": "List converters.",
+    "description": "Retrieves a paginated or collection list of converters associated with the provided project.",
+    "tags": [
+      "Converter"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "project",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionCreateConverter",
+    "functionName": "mediaconversioncreateconverter",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "POST",
+    "path": "/1/public_clouds/media_conversion/projects/{project}/converters",
+    "summary": "Create converter.",
+    "description": "Creates a new media converter associated with the provided project.",
+    "tags": [
+      "Converter"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "project",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionShowRun",
+    "functionName": "mediaconversionshowrun",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "GET",
+    "path": "/1/public_clouds/media_conversion/runs/{run}",
+    "summary": "Show run.",
+    "description": "Retrieves the details of a single run by its (namespace-unique) run id.",
+    "tags": [
+      "Workflow"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "run",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionRetrieveThePayloadOfAWorkflowRun",
+    "functionName": "mediaconversionretrievethepayloadofaworkflowrun",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "GET",
+    "path": "/1/public_clouds/media_conversion/runs/{run}/payload",
+    "summary": "Retrieve the payload of a workflow run.",
+    "description": "Fetches the input payload stored for the given workflow run id.",
+    "tags": [
+      "Workflow"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "run",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionDeleteStorage",
+    "functionName": "mediaconversiondeletestorage",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "DELETE",
+    "path": "/1/public_clouds/media_conversion/storages/{storage}",
+    "summary": "Delete storage.",
+    "description": "Deletes the specified storage.",
+    "tags": [
+      "Storage"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "storage",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionShowStorage",
+    "functionName": "mediaconversionshowstorage",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "GET",
+    "path": "/1/public_clouds/media_conversion/storages/{storage}",
+    "summary": "Show storage.",
+    "description": "Retrieves the details of a specific storage.",
+    "tags": [
+      "Storage"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "storage",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionUpdateStoragePatch",
+    "functionName": "mediaconversionupdatestoragepatch",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "PATCH",
+    "path": "/1/public_clouds/media_conversion/storages/{storage}",
+    "summary": "Update storage.",
+    "description": "Updates the specified storage with the provided data.",
+    "tags": [
+      "Storage"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "storage",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionUpdateStorage",
+    "functionName": "mediaconversionupdatestorage",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "PUT",
+    "path": "/1/public_clouds/media_conversion/storages/{storage}",
+    "summary": "Update storage.",
+    "description": "Updates the specified storage with the provided data.",
+    "tags": [
+      "Storage"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "storage",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionBrowseStorageDirectory",
+    "functionName": "mediaconversionbrowsestoragedirectory",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "GET",
+    "path": "/1/public_clouds/media_conversion/storages/{storage}/browse",
+    "summary": "Browse storage directory.",
+    "description": "Lists the contents of a directory within the specified storage. When the\nstorage backend paginates upstream, pagination params are forwarded\n(`cursor` for kDrive, `page`/`per_page` for VOD) and the upstream\npagination metadata is echoed in the response envelope.",
+    "tags": [
+      "Storage"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "storage",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "path",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionTestStorageConnection",
+    "functionName": "mediaconversionteststorageconnection",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "POST",
+    "path": "/1/public_clouds/media_conversion/storages/{storage}/test",
+    "summary": "Test storage connection.",
+    "description": "Tests the connection to the specified storage.",
+    "tags": [
+      "Storage"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "storage",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionRunWorkflowActionPatch",
+    "functionName": "mediaconversionrunworkflowactionpatch",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "PATCH",
+    "path": "/1/public_clouds/media_conversion/workflows/{workflow}",
+    "summary": "Run workflow action.",
+    "description": "Executes the specified action on the workflow (cancel, terminate, or restart).",
+    "tags": [
+      "Workflow"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "workflow",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "mediaConversionRunWorkflowAction",
+    "functionName": "mediaconversionrunworkflowaction",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "PUT",
+    "path": "/1/public_clouds/media_conversion/workflows/{workflow}",
+    "summary": "Run workflow action.",
+    "description": "Executes the specified action on the workflow (cancel, terminate, or restart).",
+    "tags": [
+      "Workflow"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "workflow",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Public/CloudListAllProjects",
+    "functionName": "publicCloudlistallprojects",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "GET",
+    "path": "/1/public_clouds/projects",
+    "summary": "List All Projects",
+    "description": "List all public cloud projects for all public clouds",
+    "tags": [
+      "Projects"
+    ],
+    "mutating": false,
+    "pathParameters": [],
+    "queryParameters": [
+      {
+        "name": "with",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "account_id",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "filter",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "group_by",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "public_cloud_id",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Public/CloudListAllObjectStorages",
+    "functionName": "publicCloudlistallobjectstorages",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "GET",
+    "path": "/1/public_clouds/s3aas",
+    "summary": "List All Object Storages",
+    "description": "List all Object Storages for all public clouds in the given account",
+    "tags": [
+      "Object Storage"
+    ],
+    "mutating": false,
+    "pathParameters": [],
+    "queryParameters": [
+      {
+        "name": "with",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "account_id",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "filter",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "public_cloud_id",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Public/CloudGetPrices",
+    "functionName": "publicCloudgetprices",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "GET",
+    "path": "/1/public_clouds/s3aas/prices",
+    "summary": "Get Prices",
+    "description": "List all Object Storage Prices by region",
+    "tags": [
+      "Object Storage"
+    ],
+    "mutating": false,
+    "pathParameters": [],
+    "queryParameters": [
+      {
+        "name": "filter",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Public/CloudGetRegions",
+    "functionName": "publicCloudgetregions",
+    "originalOperationId": null,
+    "domain": "publicCloud",
+    "method": "GET",
+    "path": "/1/public_clouds/s3aas/regions",
+    "summary": "Get Regions",
+    "description": "List all Object Storage Regions",
+    "tags": [
+      "Object Storage"
+    ],
+    "mutating": false,
+    "pathParameters": [],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
   }
 ];
