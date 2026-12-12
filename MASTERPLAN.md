@@ -116,7 +116,7 @@ Initial domains:
 
 - `kchat`: `/api/v4/**`
 - `kdrive`: `/2/drive/**`, `/3/drive/**`, and `/2/app/{drive_id}/share/**`
-- `mail`: generated public Mail Hosting/admin operations under `/1/mail_hostings/**`
+- `mail`: generated public Mail Hosting/admin operations under `/1/mail_hostings/**` and `/2/mail_hostings/**`
 - `mail.application`: reviewed Mail application mailbox-consumption routes under `https://mail.infomaniak.com/api/**`, kept separate from generated OpenAPI operations
 - `kmeet`: `/1/kmeet/**`
 - `newsletter`: `/1/newsletters/**`

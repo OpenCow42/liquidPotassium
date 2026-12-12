@@ -8619,7 +8619,7 @@ export const kdriveOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [
       "bearerAuth"
     ],
@@ -9255,6 +9255,46 @@ export const kdriveOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "kDriveNotifyMentionedUsersV2",
+    "functionName": "kdrivenotifymentionedusersv2",
+    "originalOperationId": null,
+    "domain": "kdrive",
+    "method": "POST",
+    "path": "/2/drive/{drive_id}/files/{file_id}/notify",
+    "summary": "Notify mentioned users",
+    "description": "Notify users mentioned in a file (OnlyOffice or native comment)",
+    "tags": [
+      "Drive > Files > File/Directory"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "drive_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "file_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
     "operationId": "kDrivePreviewV2",
     "functionName": "kdrivepreviewv2",
     "originalOperationId": null,
@@ -9292,6 +9332,11 @@ export const kdriveOperations: readonly OperationMetadata[] = [
       },
       {
         "name": "quality",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "version_id",
         "in": "query",
         "required": false
       },
@@ -12827,86 +12872,6 @@ export const kdriveOperations: readonly OperationMetadata[] = [
     }
   },
   {
-    "operationId": "kDriveImportWebDAVAppV2",
-    "functionName": "kdriveimportwebdavappv2",
-    "originalOperationId": null,
-    "domain": "kdrive",
-    "method": "POST",
-    "path": "/2/drive/{drive_id}/imports/webdav",
-    "summary": "Import WebDAV app",
-    "description": "Import files and folders from a third party app supporting WebDAV",
-    "tags": [
-      "Drive > Files > External import"
-    ],
-    "mutating": true,
-    "pathParameters": [
-      {
-        "name": "drive_id",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [
-      "application/json"
-    ],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/post/2/drive/%7Bdrive_id%7D/imports/webdav",
-      "operationId": "kDriveImportWebDAVAppV2",
-      "summary": "Import WebDAV app",
-      "categoryPath": [
-        "kDrive",
-        "Drive",
-        "Files",
-        "External import"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 2,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "drive_id",
-          "in": "path",
-          "required": true,
-          "description": "Drive identifier",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "integer",
-          "schema": {
-            "type": "integer",
-            "example": 51442
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            51442
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200",
-        "400",
-        "403",
-        "422",
-        "503"
-      ]
-    }
-  },
-  {
     "operationId": "kDriveUpdatePreferencesV2",
     "functionName": "kdriveupdatepreferencesv2",
     "originalOperationId": null,
@@ -13142,6 +13107,41 @@ export const kdriveOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "kDriveUpdatePrivateDirectorySettingsV2",
+    "functionName": "kdriveupdateprivatedirectorysettingsv2",
+    "originalOperationId": null,
+    "domain": "kdrive",
+    "method": "PUT",
+    "path": "/2/drive/{drive_id}/settings/files/private",
+    "summary": "Update private directory settings",
+    "description": "",
+    "tags": [
+      "Drive > Settings"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "drive_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
     "operationId": "kDriveUpdateShareLinkSettingsV2",
     "functionName": "kdriveupdatesharelinksettingsv2",
     "originalOperationId": null,
@@ -13300,6 +13300,41 @@ export const kdriveOperations: readonly OperationMetadata[] = [
         "503"
       ]
     }
+  },
+  {
+    "operationId": "kDriveUpdateReportSettingsV2",
+    "functionName": "kdriveupdatereportsettingsv2",
+    "originalOperationId": null,
+    "domain": "kdrive",
+    "method": "PUT",
+    "path": "/2/drive/{drive_id}/settings/report/storage_report",
+    "summary": "Update report settings",
+    "description": "",
+    "tags": [
+      "Drive > Settings"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "drive_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
   },
   {
     "operationId": "kDriveUpdateTrashSettingsV2",
@@ -20692,6 +20727,46 @@ export const kdriveOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "kDriveUpdateCreationDateV3",
+    "functionName": "kdriveupdatecreationdatev3",
+    "originalOperationId": null,
+    "domain": "kdrive",
+    "method": "POST",
+    "path": "/3/drive/{drive_id}/files/{file_id}/created-at",
+    "summary": "Update creation date",
+    "description": "",
+    "tags": [
+      "Drive > Files > File/Directory"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "drive_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "file_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
     "operationId": "kDriveCreateDirectoryV3",
     "functionName": "kdrivecreatedirectoryv3",
     "originalOperationId": null,
@@ -20699,7 +20774,7 @@ export const kdriveOperations: readonly OperationMetadata[] = [
     "method": "POST",
     "path": "/3/drive/{drive_id}/files/{file_id}/directory",
     "summary": "Create directory",
-    "description": "Create directory in the specified directory (file identifier).",
+    "description": "Create directory in the specified directory (file identifier).\n<note> To know if you can create a directory inside a directory you can query\n<a href=\"/docs/api/get/3/drive/{drive_id}/files/{file_id}\">GET 3/drive/{drive_id}/files/{file}/files?with=capabilities</a>\nand look for the property `can_create_directory`</note>\n<note> You can get your personal folder id from the route <a href=\"/docs/api/get/3/drive/{drive_id}/files/{file_id}/files\">3/drive/{drive_id}/files/1/files</a></note>",
     "tags": [
       "Drive > Files > File/Directory"
     ],
@@ -21754,6 +21829,106 @@ export const kdriveOperations: readonly OperationMetadata[] = [
       "responseStatuses": [
         "200",
         "403",
+        "503"
+      ]
+    }
+  },
+  {
+    "operationId": "kDriveHashV3",
+    "functionName": "kdrivehashv3",
+    "originalOperationId": null,
+    "domain": "kdrive",
+    "method": "GET",
+    "path": "/3/drive/{drive_id}/files/{file_id}/hash",
+    "summary": "Hash",
+    "description": "Get file hash.",
+    "tags": [
+      "Drive > Files > File/Directory"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "drive_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "file_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": {
+      "url": "https://developer.infomaniak.com/docs/api/get/3/drive/%7Bdrive_id%7D/files/%7Bfile_id%7D/hash",
+      "operationId": "kDriveHashV3",
+      "summary": "Hash",
+      "categoryPath": [
+        "kDrive",
+        "Drive",
+        "Files",
+        "File/Directory"
+      ],
+      "staff": false,
+      "beta": false,
+      "publicCloud": false,
+      "paginable": null,
+      "sortable": null,
+      "authUser": true,
+      "version": 3,
+      "capabilities": [],
+      "parameters": [
+        {
+          "name": "drive_id",
+          "in": "path",
+          "required": true,
+          "description": "Drive identifier",
+          "style": "simple",
+          "explode": true,
+          "schemaType": "integer",
+          "schema": {
+            "type": "integer",
+            "example": 91890
+          },
+          "enumValues": [],
+          "values": [],
+          "examples": [
+            91890
+          ]
+        },
+        {
+          "name": "file_id",
+          "in": "path",
+          "required": true,
+          "description": "File identifier",
+          "style": "simple",
+          "explode": true,
+          "schemaType": "integer",
+          "schema": {
+            "type": "integer",
+            "example": 19745
+          },
+          "enumValues": [],
+          "values": [],
+          "examples": [
+            19745
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "403",
+        "409",
         "503"
       ]
     }
@@ -23768,11 +23943,6 @@ export const kdriveOperations: readonly OperationMetadata[] = [
       },
       {
         "name": "order_for",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "type",
         "in": "query",
         "required": false
       }
@@ -26821,6 +26991,11 @@ export const kdriveOperations: readonly OperationMetadata[] = [
         "required": false
       },
       {
+        "name": "file_ids",
+        "in": "query",
+        "required": false
+      },
+      {
         "name": "modified_after",
         "in": "query",
         "required": false
@@ -28276,6 +28451,11 @@ export const kdriveOperations: readonly OperationMetadata[] = [
         "required": false
       },
       {
+        "name": "file_ids",
+        "in": "query",
+        "required": false
+      },
+      {
         "name": "modified_after",
         "in": "query",
         "required": false
@@ -29623,6 +29803,11 @@ export const kdriveOperations: readonly OperationMetadata[] = [
         "required": false
       },
       {
+        "name": "file_ids",
+        "in": "query",
+        "required": false
+      },
+      {
         "name": "modified_after",
         "in": "query",
         "required": false
@@ -30340,6 +30525,11 @@ export const kdriveOperations: readonly OperationMetadata[] = [
       },
       {
         "name": "extensions",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "file_ids",
         "in": "query",
         "required": false
       },
@@ -34557,7 +34747,7 @@ export const kdriveOperations: readonly OperationMetadata[] = [
     "method": "POST",
     "path": "/3/drive/{drive_id}/upload/session/batch/start",
     "summary": "Batch : start sessions",
-    "description": "This call creates one or more upload session(s). <br/>\nBatch of upload sessions allows you to start multiple sessions for multiples files in one request.\nEach input request is cast in the same way of <a href=\"../start\">upload/session/start</a>.\n<br/><br/><note>\nThe maximum size of a file for an upload session is 50 GB and the maximum size per chunk request is 1GB.\n</note>\n<br/><note>\nWhen a session is started, it can be used for a maximum of 4 hours.\n</note>\n<br/><note>\nTo upload a chunk, you must use the ‘upload_url’ returned from the session opening call : <a href=\"../start\">upload/session/start</a>.\n</note>\n<br/><note>\nFinally, when all the data have been sent you should call <a href=\"../{session_token}/finish\">upload/session/{session_token}/finish</a> or (<a href=\"./finish\">upload/session/batch/finish</a>) to close the session(s) and save all the files in kDrive.\n</note>\n<br/><note>\nThe batch cannot exceed 1,000 sessions.\n</note>\n<br/><note>\nIf your file is small (<100MB) we recommend you to use the <a href=\"../../\">direct upload route</a> to avoid multiple requests.\n</note>",
+    "description": "This call creates one or more upload session(s). <br/>\nBatch of upload sessions allows you to start multiple sessions for multiples files in one request.\nEach input request is cast in the same way of <a href=\"../start\">upload/session/start</a>.\n<br/><br/><note>\nThe maximum size per chunk request is 1GB.\n</note>\n<br/><note>\nWhen a session is started, it can be used for a maximum of 4 hours.\n</note>\n<br/><note>\nTo upload a chunk, you must use the ‘upload_url’ returned from the session opening call : <a href=\"../start\">upload/session/start</a>.\n</note>\n<br/><note>\nFinally, when all the data have been sent you should call <a href=\"../{session_token}/finish\">upload/session/{session_token}/finish</a> or (<a href=\"./finish\">upload/session/batch/finish</a>) to close the session(s) and save all the files in kDrive.\n</note>\n<br/><note>\nThe batch cannot exceed 1,000 sessions.\n</note>\n<br/><note>\nIf your file is small (<100MB) we recommend you to use the <a href=\"../../\">direct upload route</a> to avoid multiple requests.\n</note>",
     "tags": [
       "Drive > Files > File/Directory > Upload > Session"
     ],
@@ -34672,7 +34862,7 @@ export const kdriveOperations: readonly OperationMetadata[] = [
     "method": "POST",
     "path": "/3/drive/{drive_id}/upload/session/start",
     "summary": "Start session",
-    "description": "This call creates a new upload session. <br/>\nUpload session allows you to upload a single file in one or more requests (chunks). It is the only way to upload a file larger than 1GB.\n<br/><note>\n  The maximum size of a file for an upload session is 50 GB and the maximum size per chunk request is 1GB.\n</note>\n<br/><note>\nWhen a session is started, it can be used for a maximum of 4 hours.\n</note>\n<br/><note>\nTo upload a chunk, you must use the ‘upload_url’ returned from this session opening call : <a href=\"#\">upload/session/start</a>.\n</note><br/><note>\nFinally, when all the data have been sent, you should call <a href=\"./{session_token}/finish\">upload/session/finish</a> to close the session and save the file in kDrive.\n</note>\n<br/><note>\nIf your file is small (<100MB) we recommend you to use the <a href=\"../../upload\">direct upload route</a> to avoid multiple requests.</note>",
+    "description": "This call creates a new upload session. <br/>\nUpload session allows you to upload a single file in one or more requests (chunks). It is the only way to upload a file larger than 1GB.\n<br/><note>\n  The maximum size per chunk request is 1GB.\n</note>\n<br/><note>\nWhen a session is started, it can be used for a maximum of 4 hours.\n</note>\n<br/><note>\nTo upload a chunk, you must use the ‘upload_url’ returned from this session opening call : <a href=\"#\">upload/session/start</a>.\n</note><br/><note>\nFinally, when all the data have been sent, you should call <a href=\"./{session_token}/finish\">upload/session/finish</a> to close the session and save the file in kDrive.\n</note>\n<br/><note>\nIf your file is small (<100MB) we recommend you to use the <a href=\"../../upload\">direct upload route</a> to avoid multiple requests.</note>",
     "tags": [
       "Drive > Files > File/Directory > Upload > Session"
     ],

@@ -2704,50 +2704,6 @@ export const radioOperations: readonly OperationMetadata[] = [
     "docs": null
   },
   {
-    "operationId": "get_1_radios_radio_product_id_stations_station_id",
-    "functionName": "get1RadiosRadioProductIdStationsStationId",
-    "originalOperationId": null,
-    "domain": "radio",
-    "method": "GET",
-    "path": "/1/radios/{radio_product_id}/stations/{station_id}",
-    "summary": "Get station",
-    "description": "This endpoint allows you to retrieve a station.",
-    "tags": [
-      "Stations"
-    ],
-    "mutating": false,
-    "pathParameters": [
-      {
-        "name": "radio_product_id",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "station_id",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [
-      {
-        "name": "with",
-        "in": "query",
-        "required": false
-      }
-    ],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": null
-  },
-  {
     "operationId": "put_1_radios_radio_product_id_stations_station_id",
     "functionName": "put1RadiosRadioProductIdStationsStationId",
     "originalOperationId": null,
@@ -2812,7 +2768,13 @@ export const radioOperations: readonly OperationMetadata[] = [
         "required": true
       }
     ],
-    "queryParameters": [],
+    "queryParameters": [
+      {
+        "name": "with",
+        "in": "query",
+        "required": false
+      }
+    ],
     "headerParameters": [],
     "cookieParameters": [],
     "requestContentTypes": [],
@@ -3077,6 +3039,44 @@ export const radioOperations: readonly OperationMetadata[] = [
         "500"
       ]
     }
+  },
+  {
+    "operationId": "Streaming/radioDeleteAutodj",
+    "functionName": "streamingRadiodeleteautodj",
+    "originalOperationId": null,
+    "domain": "radio",
+    "method": "DELETE",
+    "path": "/1/radios/{radio_product_id}/stations/{station_id}/autodj/delete",
+    "summary": "Delete Autodj",
+    "description": "This endpoint allows you to delete an AutoDJ.",
+    "tags": [
+      "AutoDJ"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "radio_product_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
   },
   {
     "operationId": "Streaming/radioThisEndpointAllowsYouToListAutoDJEvents",
@@ -5605,11 +5605,11 @@ export const radioOperations: readonly OperationMetadata[] = [
   {
     "operationId": "put_1_radios_radio_product_id_stations_station_id_autodj_playlists_playlist_id_attach_media",
     "functionName": "put1RadiosRadioProductIdStationsStationIdAutodjPlaylistsPlaylistIdAttachMedia",
-    "originalOperationId": null,
+    "originalOperationId": "Streaming/radioAttachMediaToPlaylist",
     "domain": "radio",
     "method": "PUT",
     "path": "/1/radios/{radio_product_id}/stations/{station_id}/autodj/playlists/{playlist_id}/attach_media",
-    "summary": "Update AutoDJ Playlist",
+    "summary": "Attach media to playlist",
     "description": "This endpoint allows you to update an AutoDJ playlist.",
     "tags": [
       "AutoDJ > Playlist"
@@ -5846,6 +5846,44 @@ export const radioOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "Streaming/radioRegenerateAutoDJGrid",
+    "functionName": "streamingRadioregenerateautodjgrid",
+    "originalOperationId": null,
+    "domain": "radio",
+    "method": "POST",
+    "path": "/1/radios/{radio_product_id}/stations/{station_id}/autodj/regenerate",
+    "summary": "Regenerate AutoDJ grid",
+    "description": "This endpoint forces the AutoDJ grid (v2 engine) to regenerate now:\nbumps state_version (invalidates the cached snapshots), recompiles the\ncurrent window and notifies the proxy (RabbitMQ regenerate_playlist).\nMeant for callers that change the grid sources outside this API\n(back-office calendar events, VOD medias) so the antenna picks them up\nwithout waiting for the snapshot horizon.",
+    "tags": [
+      "AutoDJ"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "radio_product_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
     "operationId": "Streaming/radioRestart",
     "functionName": "streamingRadiorestart",
     "originalOperationId": null,
@@ -5940,6 +5978,44 @@ export const radioOperations: readonly OperationMetadata[] = [
         "404"
       ]
     }
+  },
+  {
+    "operationId": "Streaming/radioToggleAutodjStatus",
+    "functionName": "streamingRadiotoggleautodjstatus",
+    "originalOperationId": null,
+    "domain": "radio",
+    "method": "PUT",
+    "path": "/1/radios/{radio_product_id}/stations/{station_id}/autodj/toggle",
+    "summary": "Toggle Autodj status",
+    "description": "This endpoint allows you to activate or deactivate an AutoDJ.",
+    "tags": [
+      "AutoDJ"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "radio_product_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
   },
   {
     "operationId": "Streaming/radioDisconnectStreams",
@@ -6430,7 +6506,13 @@ export const radioOperations: readonly OperationMetadata[] = [
         "required": true
       }
     ],
-    "queryParameters": [],
+    "queryParameters": [
+      {
+        "name": "with",
+        "in": "query",
+        "required": false
+      }
+    ],
     "headerParameters": [],
     "cookieParameters": [],
     "requestContentTypes": [],
@@ -18700,7 +18782,7 @@ export const radioOperations: readonly OperationMetadata[] = [
   {
     "operationId": "delete_1_radios_radio_product_id_stations_station_id_transcoding",
     "functionName": "delete1RadiosRadioProductIdStationsStationIdTranscoding",
-    "originalOperationId": null,
+    "originalOperationId": "Streaming/radioDeleteTranscoding",
     "domain": "radio",
     "method": "DELETE",
     "path": "/1/radios/{radio_product_id}/stations/{station_id}/transcoding",
@@ -18797,7 +18879,7 @@ export const radioOperations: readonly OperationMetadata[] = [
   {
     "operationId": "delete_1_radios_radio_product_id_stations_station_id_transcoding_stream_id",
     "functionName": "delete1RadiosRadioProductIdStationsStationIdTranscodingStreamId",
-    "originalOperationId": null,
+    "originalOperationId": "Streaming/radioRemoveTranscodedStream",
     "domain": "radio",
     "method": "DELETE",
     "path": "/1/radios/{radio_product_id}/stations/{station_id}/transcoding/{stream_id}",
@@ -19037,7 +19119,7 @@ export const radioOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_radios_radio_product_id_stations_station_id_transcoding_add",
     "functionName": "post1RadiosRadioProductIdStationsStationIdTranscodingAdd",
-    "originalOperationId": null,
+    "originalOperationId": "Streaming/radioAddTranscodedStream",
     "domain": "radio",
     "method": "POST",
     "path": "/1/radios/{radio_product_id}/stations/{station_id}/transcoding/add",
@@ -23287,6 +23369,2759 @@ export const radioOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "get_1_radios_radio_product_stations_station_hls_stream_stats_consumption",
+    "functionName": "get1RadiosRadioProductStationsStationHlsStreamStatsConsumption",
+    "originalOperationId": null,
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/hls_stream/stats/consumption",
+    "summary": "Get consumption",
+    "description": "This endpoint allows you to retrieve hls stream consumption stats.",
+    "tags": [
+      "Stats > HlsStream"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "scope_by",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "get_1_radios_radio_product_stations_station_hls_stream_stats_countries_continent",
+    "functionName": "get1RadiosRadioProductStationsStationHlsStreamStatsCountriesContinent",
+    "originalOperationId": null,
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/hls_stream/stats/countries_continent",
+    "summary": "Get countries by continent",
+    "description": "This endpoint allows you to retrieve hls stream total countries stats by continent.",
+    "tags": [
+      "Stats > HlsStream"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "get_1_radios_radio_product_stations_station_hls_stream_stats_countries",
+    "functionName": "get1RadiosRadioProductStationsStationHlsStreamStatsCountries",
+    "originalOperationId": null,
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/hls_stream/stats/countries",
+    "summary": "Get countries",
+    "description": "This endpoint allows you to retrieve hls stream countries stats.",
+    "tags": [
+      "Stats > HlsStream"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "get_1_radios_radio_product_stations_station_hls_stream_stats_export_csv",
+    "functionName": "get1RadiosRadioProductStationsStationHlsStreamStatsExportCsv",
+    "originalOperationId": null,
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/hls_stream/stats/export_csv",
+    "summary": "Export stats",
+    "description": "This endpoint allows you to export hls stream stats.",
+    "tags": [
+      "Stats > HlsStream"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "datatype",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "scope_by",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "timezone",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json",
+      "application/octet-stream"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "get_1_radios_radio_product_stations_station_hls_stream_stats_listeners_per_minute",
+    "functionName": "get1RadiosRadioProductStationsStationHlsStreamStatsListenersPerMinute",
+    "originalOperationId": null,
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/hls_stream/stats/listeners_per_minute",
+    "summary": "Get listeners per minute",
+    "description": "This endpoint allows you to retrieve hls stream listeners stats per minute.",
+    "tags": [
+      "Stats > HlsStream"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "get_1_radios_radio_product_stations_station_hls_stream_stats_listeners",
+    "functionName": "get1RadiosRadioProductStationsStationHlsStreamStatsListeners",
+    "originalOperationId": null,
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/hls_stream/stats/listeners",
+    "summary": "Get listeners",
+    "description": "This endpoint allows you to retrieve hls stream listeners stats.",
+    "tags": [
+      "Stats > HlsStream"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "scope_by",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "get_1_radios_radio_product_stations_station_hls_stream_stats_players",
+    "functionName": "get1RadiosRadioProductStationsStationHlsStreamStatsPlayers",
+    "originalOperationId": null,
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/hls_stream/stats/players",
+    "summary": "Get players",
+    "description": "This endpoint allows you to retrieve players stats.",
+    "tags": [
+      "Stats > HlsStream"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "scope_by",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "get_1_radios_radio_product_stations_station_hls_stream_stats_total_consumption",
+    "functionName": "get1RadiosRadioProductStationsStationHlsStreamStatsTotalConsumption",
+    "originalOperationId": null,
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/hls_stream/stats/total_consumption",
+    "summary": "Get total consumption",
+    "description": "This endpoint allows you to retrieve total hls stream consumption stats.",
+    "tags": [
+      "Stats > HlsStream"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "get_1_radios_radio_product_stations_station_hls_stream_stats_total_players",
+    "functionName": "get1RadiosRadioProductStationsStationHlsStreamStatsTotalPlayers",
+    "originalOperationId": null,
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/hls_stream/stats/total_players",
+    "summary": "Get total players",
+    "description": "This endpoint allows you to retrieve players total stats.",
+    "tags": [
+      "Stats > HlsStream"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "get_1_radios_radio_product_stations_station_stats_consumption",
+    "functionName": "get1RadiosRadioProductStationsStationStatsConsumption",
+    "originalOperationId": null,
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/stats/consumption",
+    "summary": "Get consumption",
+    "description": "This endpoint allows you to retrieve station consumption stats.",
+    "tags": [
+      "Stats > Stations"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "scope_by",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "stream_ids",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "with_hls_stats",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "get_1_radios_radio_product_stations_station_stats_countries_continent",
+    "functionName": "get1RadiosRadioProductStationsStationStatsCountriesContinent",
+    "originalOperationId": null,
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/stats/countries_continent",
+    "summary": "Get countries by continent",
+    "description": "This endpoint allows you to retrieve station total countries stats by continent.",
+    "tags": [
+      "Stats > Stations"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "stream_ids",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "with_hls_stats",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "get_1_radios_radio_product_stations_station_stats_countries",
+    "functionName": "get1RadiosRadioProductStationsStationStatsCountries",
+    "originalOperationId": null,
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/stats/countries",
+    "summary": "Get countries",
+    "description": "This endpoint allows you to retrieve station countries stats.",
+    "tags": [
+      "Stats > Stations"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "stream_ids",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "with_hls_stats",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Streaming_radioExportStatsByStream_get_1_radios_radio_product_stations_station_stats_export_csv_by_stream",
+    "functionName": "streamingRadioexportstatsbystreamGet1RadiosRadioProductStationsStationStatsExportCsvByStream",
+    "originalOperationId": "Streaming/radioExportStatsByStream",
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/stats/export_csv_by_stream",
+    "summary": "Export stats by stream",
+    "description": "This endpoint allows you to export station stats by stream.",
+    "tags": [
+      "Stats > Stations"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "datatype",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "scope_by",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "stream_ids",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "timezone",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "with_hls_stats",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json",
+      "application/octet-stream"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "get_1_radios_radio_product_stations_station_stats_export_csv",
+    "functionName": "get1RadiosRadioProductStationsStationStatsExportCsv",
+    "originalOperationId": null,
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/stats/export_csv",
+    "summary": "Export stats",
+    "description": "This endpoint allows you to export station stats.",
+    "tags": [
+      "Stats > Stations"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "datatype",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "scope_by",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "stream_ids",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "timezone",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "with_hls_stats",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json",
+      "application/octet-stream"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Streaming_radioListStatsLinks_get_1_radios_radio_product_stations_station_stats_links",
+    "functionName": "streamingRadioliststatslinksGet1RadiosRadioProductStationsStationStatsLinks",
+    "originalOperationId": "Streaming/radioListStatsLinks",
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/stats/links",
+    "summary": "List stats links",
+    "description": "This endpoint allows you to get all stats links.",
+    "tags": [
+      "Stats > Stations"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Streaming_radioGetListenersPerMinutePerStream_get_1_radios_radio_product_stations_station_stats_listeners_per_minute_grouped",
+    "functionName": "streamingRadiogetlistenersperminuteperstreamGet1RadiosRadioProductStationsStationStatsListenersPerMinuteGrouped",
+    "originalOperationId": "Streaming/radioGetListenersPerMinutePerStream",
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/stats/listeners_per_minute_grouped",
+    "summary": "Get listeners per minute per stream",
+    "description": "This endpoint allows you to retrieve station listeners stats per minute per stream.",
+    "tags": [
+      "Stats > Stations"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "stream_ids",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "with_hls_stats",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "get_1_radios_radio_product_stations_station_stats_listeners_per_minute",
+    "functionName": "get1RadiosRadioProductStationsStationStatsListenersPerMinute",
+    "originalOperationId": null,
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/stats/listeners_per_minute",
+    "summary": "Get listeners per minute",
+    "description": "This endpoint allows you to retrieve station listeners stats per minute.",
+    "tags": [
+      "Stats > Stations"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "stream_ids",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "with_hls_stats",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "get_1_radios_radio_product_stations_station_stats_listeners",
+    "functionName": "get1RadiosRadioProductStationsStationStatsListeners",
+    "originalOperationId": null,
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/stats/listeners",
+    "summary": "Get listeners",
+    "description": "This endpoint allows you to retrieve station listeners stats.",
+    "tags": [
+      "Stats > Stations"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "scope_by",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "stream_ids",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "with_hls_stats",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "get_1_radios_radio_product_stations_station_stats_players",
+    "functionName": "get1RadiosRadioProductStationsStationStatsPlayers",
+    "originalOperationId": null,
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/stats/players",
+    "summary": "Get players",
+    "description": "This endpoint allows you to retrieve players stats.",
+    "tags": [
+      "Stats > Stations"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "scope_by",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "stream_ids",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "with_hls_stats",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Streaming_radioGetStatsByStreams_get_1_radios_radio_product_stations_station_stats_stats_by_stream",
+    "functionName": "streamingRadiogetstatsbystreamsGet1RadiosRadioProductStationsStationStatsStatsByStream",
+    "originalOperationId": "Streaming/radioGetStatsByStreams",
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/stats/stats_by_stream",
+    "summary": "Get stats by streams",
+    "description": "This endpoint allows you to retrieve stats group by streams.",
+    "tags": [
+      "Stats > Stations"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "datatype",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "scope_by",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "stream_ids",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "with_hls_stats",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Streaming_radioGetConsumptionByStream_get_1_radios_radio_product_stations_station_stats_stream_consumption",
+    "functionName": "streamingRadiogetconsumptionbystreamGet1RadiosRadioProductStationsStationStatsStreamConsumption",
+    "originalOperationId": "Streaming/radioGetConsumptionByStream",
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/stats/stream_consumption",
+    "summary": "Get consumption by stream",
+    "description": "This endpoint allows you to retrieve station consumption stats by stream.",
+    "tags": [
+      "Stats > Stations"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "stream_ids",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "with_hls_stats",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Streaming_radioGetListenersByStream_get_1_radios_radio_product_stations_station_stats_stream_listeners",
+    "functionName": "streamingRadiogetlistenersbystreamGet1RadiosRadioProductStationsStationStatsStreamListeners",
+    "originalOperationId": "Streaming/radioGetListenersByStream",
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/stats/stream_listeners",
+    "summary": "Get listeners by stream",
+    "description": "This endpoint allows you to retrieve station listeners stats by stream.",
+    "tags": [
+      "Stats > Stations"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "stream_ids",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "with_empty",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "with_hls_stats",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "get_1_radios_radio_product_stations_station_stats_total_consumption",
+    "functionName": "get1RadiosRadioProductStationsStationStatsTotalConsumption",
+    "originalOperationId": null,
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/stats/total_consumption",
+    "summary": "Get total consumption",
+    "description": "This endpoint allows you to retrieve station total consumption stats.",
+    "tags": [
+      "Stats > Stations"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "stream_ids",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "with_hls_stats",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "get_1_radios_radio_product_stations_station_stats_total_players",
+    "functionName": "get1RadiosRadioProductStationsStationStatsTotalPlayers",
+    "originalOperationId": null,
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/stats/total_players",
+    "summary": "Get total players",
+    "description": "This endpoint allows you to retrieve players total stats.",
+    "tags": [
+      "Stats > Stations"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "stream_ids",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "with_hls_stats",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "get_1_radios_radio_product_stations_station_streams_stream_stats_consumption",
+    "functionName": "get1RadiosRadioProductStationsStationStreamsStreamStatsConsumption",
+    "originalOperationId": null,
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/streams/{stream}/stats/consumption",
+    "summary": "Get consumption",
+    "description": "This endpoint allows you to retrieve stream consumption stats.",
+    "tags": [
+      "Stats > Streams"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "stream",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "scope_by",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "get_1_radios_radio_product_stations_station_streams_stream_stats_countries_continent",
+    "functionName": "get1RadiosRadioProductStationsStationStreamsStreamStatsCountriesContinent",
+    "originalOperationId": null,
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/streams/{stream}/stats/countries_continent",
+    "summary": "Get countries by continent",
+    "description": "This endpoint allows you to retrieve stream total countries stats by continent.",
+    "tags": [
+      "Stats > Streams"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "stream",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "get_1_radios_radio_product_stations_station_streams_stream_stats_countries",
+    "functionName": "get1RadiosRadioProductStationsStationStreamsStreamStatsCountries",
+    "originalOperationId": null,
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/streams/{stream}/stats/countries",
+    "summary": "Get countries",
+    "description": "This endpoint allows you to retrieve stream countries stats.",
+    "tags": [
+      "Stats > Streams"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "stream",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "get_1_radios_radio_product_stations_station_streams_stream_stats_export_csv",
+    "functionName": "get1RadiosRadioProductStationsStationStreamsStreamStatsExportCsv",
+    "originalOperationId": null,
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/streams/{stream}/stats/export_csv",
+    "summary": "Export stats",
+    "description": "This endpoint allows you to export stream stats.",
+    "tags": [
+      "Stats > Streams"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "stream",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "datatype",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "scope_by",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "timezone",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json",
+      "application/octet-stream"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "get_1_radios_radio_product_stations_station_streams_stream_stats_listeners_per_minute",
+    "functionName": "get1RadiosRadioProductStationsStationStreamsStreamStatsListenersPerMinute",
+    "originalOperationId": null,
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/streams/{stream}/stats/listeners_per_minute",
+    "summary": "Get listeners per minute",
+    "description": "This endpoint allows you to retrieve stream listeners stats per minute.",
+    "tags": [
+      "Stats > Streams"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "stream",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "get_1_radios_radio_product_stations_station_streams_stream_stats_listeners",
+    "functionName": "get1RadiosRadioProductStationsStationStreamsStreamStatsListeners",
+    "originalOperationId": null,
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/streams/{stream}/stats/listeners",
+    "summary": "Get listeners",
+    "description": "This endpoint allows you to retrieve stream listeners stats.",
+    "tags": [
+      "Stats > Streams"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "stream",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "scope_by",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "get_1_radios_radio_product_stations_station_streams_stream_stats_players",
+    "functionName": "get1RadiosRadioProductStationsStationStreamsStreamStatsPlayers",
+    "originalOperationId": null,
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/streams/{stream}/stats/players",
+    "summary": "Get players",
+    "description": "This endpoint allows you to retrieve players stats.",
+    "tags": [
+      "Stats > Streams"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "stream",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "scope_by",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "get_1_radios_radio_product_stations_station_streams_stream_stats_total_consumption",
+    "functionName": "get1RadiosRadioProductStationsStationStreamsStreamStatsTotalConsumption",
+    "originalOperationId": null,
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/streams/{stream}/stats/total_consumption",
+    "summary": "Get total consumption",
+    "description": "This endpoint allows you to retrieve total stream consumption stats.",
+    "tags": [
+      "Stats > Streams"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "stream",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "get_1_radios_radio_product_stations_station_streams_stream_stats_total_players",
+    "functionName": "get1RadiosRadioProductStationsStationStreamsStreamStatsTotalPlayers",
+    "originalOperationId": null,
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stations/{station}/streams/{stream}/stats/total_players",
+    "summary": "Get total players",
+    "description": "This endpoint allows you to retrieve players total stats.",
+    "tags": [
+      "Stats > Streams"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "station",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "stream",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Streaming_radioGetConsumption_get_1_radios_radio_product_stats_consumption",
+    "functionName": "streamingRadiogetconsumptionGet1RadiosRadioProductStatsConsumption",
+    "originalOperationId": "Streaming/radioGetConsumption",
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stats/consumption",
+    "summary": "Get consumption",
+    "description": "This endpoint allows you to retrieve product consumption stats.",
+    "tags": [
+      "Stats > Radio Products"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "scope_by",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "station_ids",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Streaming_radioGetCountriesByContinent_get_1_radios_radio_product_stats_countries_continent",
+    "functionName": "streamingRadiogetcountriesbycontinentGet1RadiosRadioProductStatsCountriesContinent",
+    "originalOperationId": "Streaming/radioGetCountriesByContinent",
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stats/countries_continent",
+    "summary": "Get countries by continent",
+    "description": "This endpoint allows you to retrieve product total countries stats by continent.",
+    "tags": [
+      "Stats > Radio Products"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "station_ids",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Streaming_radioGetCountries_get_1_radios_radio_product_stats_countries",
+    "functionName": "streamingRadiogetcountriesGet1RadiosRadioProductStatsCountries",
+    "originalOperationId": "Streaming/radioGetCountries",
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stats/countries",
+    "summary": "Get countries",
+    "description": "This endpoint allows you to retrieve product countries stats.",
+    "tags": [
+      "Stats > Radio Products"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "station_ids",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Streaming_radioExportStatsByStation_get_1_radios_radio_product_stats_export_csv_by_station",
+    "functionName": "streamingRadioexportstatsbystationGet1RadiosRadioProductStatsExportCsvByStation",
+    "originalOperationId": "Streaming/radioExportStatsByStation",
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stats/export_csv_by_station",
+    "summary": "Export stats by station",
+    "description": "This endpoint allows you to export product stats by station.",
+    "tags": [
+      "Stats > Radio Products"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "datatype",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "scope_by",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "station_ids",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "timezone",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json",
+      "application/octet-stream"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Streaming_radioExportStats_get_1_radios_radio_product_stats_export_csv",
+    "functionName": "streamingRadioexportstatsGet1RadiosRadioProductStatsExportCsv",
+    "originalOperationId": "Streaming/radioExportStats",
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stats/export_csv",
+    "summary": "Export stats",
+    "description": "This endpoint allows you to export product stats.",
+    "tags": [
+      "Stats > Radio Products"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "datatype",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "scope_by",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "station_ids",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "timezone",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json",
+      "application/octet-stream"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Streaming_radioGetListenersPerMinutePerStation_get_1_radios_radio_product_stats_listeners_per_minute_grouped",
+    "functionName": "streamingRadiogetlistenersperminuteperstationGet1RadiosRadioProductStatsListenersPerMinuteGrouped",
+    "originalOperationId": "Streaming/radioGetListenersPerMinutePerStation",
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stats/listeners_per_minute_grouped",
+    "summary": "Get listeners per minute per station",
+    "description": "This endpoint allows you to retrieve product listeners stats per minute per station.",
+    "tags": [
+      "Stats > Radio Products"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "station_ids",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Streaming_radioGetListenersPerMinute_get_1_radios_radio_product_stats_listeners_per_minute",
+    "functionName": "streamingRadiogetlistenersperminuteGet1RadiosRadioProductStatsListenersPerMinute",
+    "originalOperationId": "Streaming/radioGetListenersPerMinute",
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stats/listeners_per_minute",
+    "summary": "Get listeners per minute",
+    "description": "This endpoint allows you to retrieve product listeners stats per minute.",
+    "tags": [
+      "Stats > Radio Products"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "station_ids",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Streaming_radioGetListeners_get_1_radios_radio_product_stats_listeners",
+    "functionName": "streamingRadiogetlistenersGet1RadiosRadioProductStatsListeners",
+    "originalOperationId": "Streaming/radioGetListeners",
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stats/listeners",
+    "summary": "Get listeners",
+    "description": "This endpoint allows you to retrieve product listeners stats.",
+    "tags": [
+      "Stats > Radio Products"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "scope_by",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "station_ids",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Streaming_radioGetPlayers_get_1_radios_radio_product_stats_players",
+    "functionName": "streamingRadiogetplayersGet1RadiosRadioProductStatsPlayers",
+    "originalOperationId": "Streaming/radioGetPlayers",
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stats/players",
+    "summary": "Get players",
+    "description": "This endpoint allows you to retrieve players stats.",
+    "tags": [
+      "Stats > Radio Products"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "scope_by",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "station_ids",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Streaming_radioGetConsumptionByStation_get_1_radios_radio_product_stats_station_consumption",
+    "functionName": "streamingRadiogetconsumptionbystationGet1RadiosRadioProductStatsStationConsumption",
+    "originalOperationId": "Streaming/radioGetConsumptionByStation",
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stats/station_consumption",
+    "summary": "Get consumption by station",
+    "description": "This endpoint allows you to retrieve product consumption stats by station.",
+    "tags": [
+      "Stats > Radio Products"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "station_ids",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Streaming_radioGetListenersByStation_get_1_radios_radio_product_stats_station_listeners",
+    "functionName": "streamingRadiogetlistenersbystationGet1RadiosRadioProductStatsStationListeners",
+    "originalOperationId": "Streaming/radioGetListenersByStation",
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stats/station_listeners",
+    "summary": "Get listeners by station",
+    "description": "This endpoint allows you to retrieve product listeners stats by station.",
+    "tags": [
+      "Stats > Radio Products"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "station_ids",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "with_empty",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Streaming_radioGetStatsByStations_get_1_radios_radio_product_stats_stats_by_station",
+    "functionName": "streamingRadiogetstatsbystationsGet1RadiosRadioProductStatsStatsByStation",
+    "originalOperationId": "Streaming/radioGetStatsByStations",
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stats/stats_by_station",
+    "summary": "Get stats by stations",
+    "description": "This endpoint allows you to retrieve stats group by stations.",
+    "tags": [
+      "Stats > Radio Products"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "datatype",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "scope_by",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "station_ids",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Streaming_radioGetTotalConsumption_get_1_radios_radio_product_stats_total_consumption",
+    "functionName": "streamingRadiogettotalconsumptionGet1RadiosRadioProductStatsTotalConsumption",
+    "originalOperationId": "Streaming/radioGetTotalConsumption",
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stats/total_consumption",
+    "summary": "Get total consumption",
+    "description": "This endpoint allows you to retrieve product total consumption stats.",
+    "tags": [
+      "Stats > Radio Products"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "station_ids",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Streaming_radioGetTotalPlayers_get_1_radios_radio_product_stats_total_players",
+    "functionName": "streamingRadiogettotalplayersGet1RadiosRadioProductStatsTotalPlayers",
+    "originalOperationId": "Streaming/radioGetTotalPlayers",
+    "domain": "radio",
+    "method": "GET",
+    "path": "/1/radios/{radio_product}/stats/total_players",
+    "summary": "Get total players",
+    "description": "This endpoint allows you to retrieve total players stats.",
+    "tags": [
+      "Stats > Radio Products"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "radio_product",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "station_ids",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": true
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
     "operationId": "Streaming_radioGetStatsListeners_get_1_radios_admin_stats_group_xml",
     "functionName": "streamingRadiogetstatslistenersGet1RadiosAdminStatsGroupXml",
     "originalOperationId": "Streaming/radioGetStatsListeners",
@@ -23758,11 +26593,6 @@ export const radioOperations: readonly OperationMetadata[] = [
     "queryParameters": [
       {
         "name": "country",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "option_prices",
         "in": "query",
         "required": false
       }

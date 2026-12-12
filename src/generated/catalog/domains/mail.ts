@@ -1513,172 +1513,6 @@ export const mailOperations: readonly OperationMetadata[] = [
     }
   },
   {
-    "operationId": "Mail/ServicesAddAMailbox",
-    "functionName": "mailServicesaddamailbox",
-    "originalOperationId": null,
-    "domain": "mail",
-    "method": "POST",
-    "path": "/1/mail_hostings/{mail_hosting_id}/mailboxes",
-    "summary": "Add a mailbox",
-    "description": "Creates a new mailbox in the mail hosting.",
-    "tags": [
-      "Mailbox management"
-    ],
-    "mutating": true,
-    "pathParameters": [
-      {
-        "name": "mail_hosting_id",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [
-      {
-        "name": "with",
-        "in": "query",
-        "required": false
-      }
-    ],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [
-      "application/json"
-    ],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/post/1/mail_hostings/%7Bmail_hosting_id%7D/mailboxes",
-      "operationId": "Mail/ServicesAddAMailbox",
-      "summary": "Add a mailbox",
-      "categoryPath": [
-        "Mail Services",
-        "Mailbox management"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "The unique identifier (ID) of the mail hosting to request.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "integer",
-          "schema": {
-            "type": "integer",
-            "example": 66245
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            66245
-          ]
-        },
-        {
-          "name": "with",
-          "in": "query",
-          "required": false,
-          "description": "*Optional* : Allows loading additional data about a resource, which may include related resources.",
-          "style": "form",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "created_at",
-            "enum": [
-              "full_name",
-              "authorized_senders",
-              "blocked_senders",
-              "has_auto_responder",
-              "auto_responder",
-              "redirection",
-              "has_move_spam",
-              "aliases",
-              "last_login",
-              "password_last_changed_at",
-              "created_at",
-              "users",
-              "smtpban",
-              "has_dkim_signature",
-              "is_removable",
-              "auth",
-              "permissions",
-              "has_operation_in_progress",
-              "full_aliases",
-              "mailbox_id",
-              "signature_models"
-            ]
-          },
-          "enumValues": [
-            "full_name",
-            "authorized_senders",
-            "blocked_senders",
-            "has_auto_responder",
-            "auto_responder",
-            "redirection",
-            "has_move_spam",
-            "aliases",
-            "last_login",
-            "password_last_changed_at",
-            "created_at",
-            "users",
-            "smtpban",
-            "has_dkim_signature",
-            "is_removable",
-            "auth",
-            "permissions",
-            "has_operation_in_progress",
-            "full_aliases",
-            "mailbox_id",
-            "signature_models"
-          ],
-          "values": [
-            "full_name",
-            "authorized_senders",
-            "blocked_senders",
-            "has_auto_responder",
-            "auto_responder",
-            "redirection",
-            "has_move_spam",
-            "aliases",
-            "last_login",
-            "password_last_changed_at",
-            "created_at",
-            "users",
-            "smtpban",
-            "has_dkim_signature",
-            "is_removable",
-            "auth",
-            "permissions",
-            "has_operation_in_progress",
-            "full_aliases",
-            "mailbox_id",
-            "signature_models"
-          ],
-          "examples": [
-            "created_at"
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "201",
-        "400"
-      ]
-    }
-  },
-  {
     "operationId": "Mail/ServicesDeleteAMailbox",
     "functionName": "mailServicesdeleteamailbox",
     "originalOperationId": null,
@@ -2043,206 +1877,6 @@ export const mailOperations: readonly OperationMetadata[] = [
     }
   },
   {
-    "operationId": "Mail_ServicesUpdateAMailbox_patch_1_mail_hostings_mail_hosting_id_mailboxes_mailbox_name",
-    "functionName": "mailServicesupdateamailboxPatch1MailHostingsMailHostingIdMailboxesMailboxName",
-    "originalOperationId": "Mail/ServicesUpdateAMailbox",
-    "domain": "mail",
-    "method": "PATCH",
-    "path": "/1/mail_hostings/{mail_hosting_id}/mailboxes/{mailbox_name}",
-    "summary": "Update a mailbox",
-    "description": "Updates a given mailbox.",
-    "tags": [
-      "Mailbox management"
-    ],
-    "mutating": true,
-    "pathParameters": [
-      {
-        "name": "mail_hosting_id",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "mailbox_name",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [
-      "application/json"
-    ],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/patch/1/mail_hostings/%7Bmail_hosting_id%7D/mailboxes/%7Bmailbox_name%7D",
-      "operationId": "Mail/ServicesUpdateAMailbox",
-      "summary": "Update a mailbox",
-      "categoryPath": [
-        "Mail Services",
-        "Mailbox management"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "The unique identifier (ID) of the mail hosting to request.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "integer",
-          "schema": {
-            "type": "integer",
-            "example": 38872
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            38872
-          ]
-        },
-        {
-          "name": "mailbox_name",
-          "in": "path",
-          "required": true,
-          "description": "The username (that is the part before the @) of the email address you want to request.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200",
-        "403",
-        "404",
-        "500"
-      ]
-    }
-  },
-  {
-    "operationId": "Mail/ServicesUpdateAMailbox",
-    "functionName": "mailServicesupdateamailbox",
-    "originalOperationId": null,
-    "domain": "mail",
-    "method": "PUT",
-    "path": "/1/mail_hostings/{mail_hosting_id}/mailboxes/{mailbox_name}",
-    "summary": "Update a mailbox",
-    "description": "Updates a given mailbox.",
-    "tags": [
-      "Mailbox management"
-    ],
-    "mutating": true,
-    "pathParameters": [
-      {
-        "name": "mail_hosting_id",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "mailbox_name",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [
-      "application/json"
-    ],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/put/1/mail_hostings/%7Bmail_hosting_id%7D/mailboxes/%7Bmailbox_name%7D",
-      "operationId": "Mail/ServicesUpdateAMailbox",
-      "summary": "Update a mailbox",
-      "categoryPath": [
-        "Mail Services",
-        "Mailbox management"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "The unique identifier (ID) of the mail hosting to request.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "integer",
-          "schema": {
-            "type": "integer",
-            "example": 59060
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            59060
-          ]
-        },
-        {
-          "name": "mailbox_name",
-          "in": "path",
-          "required": true,
-          "description": "The username (that is the part before the @) of the email address you want to request.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200",
-        "403",
-        "404",
-        "500"
-      ]
-    }
-  },
-  {
     "operationId": "Mail/ServicesListAliases",
     "functionName": "mailServiceslistaliases",
     "originalOperationId": null,
@@ -2274,7 +1908,7 @@ export const mailOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [
       "bearerAuth"
     ],
@@ -2373,7 +2007,7 @@ export const mailOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [
       "bearerAuth"
     ],
@@ -2474,7 +2108,7 @@ export const mailOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [
       "bearerAuth"
     ],
@@ -2578,7 +2212,7 @@ export const mailOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [
       "bearerAuth"
     ],
@@ -5312,127 +4946,6 @@ export const mailOperations: readonly OperationMetadata[] = [
     }
   },
   {
-    "operationId": "Mail/ServicesDeleteAnInvitation",
-    "functionName": "mailServicesdeleteaninvitation",
-    "originalOperationId": null,
-    "domain": "mail",
-    "method": "DELETE",
-    "path": "/1/mail_hostings/{mail_hosting_id}/mailboxes/{mailbox_name}/invitations/{key}",
-    "summary": "Delete an invitation",
-    "description": "Deletes an invitation from a given mailbox.",
-    "tags": [
-      "Mailboxes > Users"
-    ],
-    "mutating": true,
-    "pathParameters": [
-      {
-        "name": "mail_hosting_id",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "mailbox_name",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "key",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/delete/1/mail_hostings/%7Bmail_hosting_id%7D/mailboxes/%7Bmailbox_name%7D/invitations/%7Bkey%7D",
-      "operationId": "Mail/ServicesDeleteAnInvitation",
-      "summary": "Delete an invitation",
-      "categoryPath": [
-        "Mail Services",
-        "Mailboxes",
-        "Users"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "The unique identifier (ID) of the mail hosting to request.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "integer",
-          "schema": {
-            "type": "integer",
-            "example": 71204
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            71204
-          ]
-        },
-        {
-          "name": "mailbox_name",
-          "in": "path",
-          "required": true,
-          "description": "The username (that is the part before the @) of the email address you want to request.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        },
-        {
-          "name": "key",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200",
-        "404",
-        "500"
-      ]
-    }
-  },
-  {
     "operationId": "patch_1_mail_hostings_mail_hosting_id_mailboxes_mailbox_name_invitations_key",
     "functionName": "patch1MailHostingsMailHostingIdMailboxesMailboxNameInvitationsKey",
     "originalOperationId": null,
@@ -5556,16 +5069,16 @@ export const mailOperations: readonly OperationMetadata[] = [
     }
   },
   {
-    "operationId": "Mail/ServicesListAllSignatures",
-    "functionName": "mailServiceslistallsignatures",
+    "operationId": "Mail/ServicesGetLogs",
+    "functionName": "mailServicesgetlogs",
     "originalOperationId": null,
     "domain": "mail",
     "method": "GET",
-    "path": "/1/mail_hostings/{mail_hosting_id}/mailboxes/{mailbox_name}/signatures",
-    "summary": "List all Signatures",
-    "description": "List all signatures for the given Mailbox",
+    "path": "/1/mail_hostings/{mail_hosting_id}/mailboxes/{mailbox_name}/logs/{way}",
+    "summary": "Get logs",
+    "description": "This endpoint allows you to retrieve all the delivery logs for a given mailbox.",
     "tags": [
-      "Mailboxes > Signatures"
+      "Mailboxes > Logs"
     ],
     "mutating": false,
     "pathParameters": [
@@ -5578,11 +5091,110 @@ export const mailOperations: readonly OperationMetadata[] = [
         "name": "mailbox_name",
         "in": "path",
         "required": true
+      },
+      {
+        "name": "way",
+        "in": "path",
+        "required": true
       }
     ],
     "queryParameters": [
       {
-        "name": "with",
+        "name": "date",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "domain",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "end_at",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "page",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "per_page",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "start_at",
+        "in": "query",
+        "required": true
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesGetLogStatus",
+    "functionName": "mailServicesgetlogstatus",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "GET",
+    "path": "/1/mail_hostings/{mail_hosting_id}/mailboxes/{mailbox_name}/logs/{way}/{message_id}",
+    "summary": "Get log status",
+    "description": "This endpoint allows you to retrieve the status of a message for a given mailbox.",
+    "tags": [
+      "Mailboxes > Logs"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "mail_hosting_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "mailbox_name",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "way",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "message_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "date",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "email",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "page",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "per_page",
         "in": "query",
         "required": false
       }
@@ -5597,665 +5209,19 @@ export const mailOperations: readonly OperationMetadata[] = [
     "auth": [
       "bearerAuth"
     ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/get/1/mail_hostings/%7Bmail_hosting_id%7D/mailboxes/%7Bmailbox_name%7D/signatures",
-      "operationId": "Mail/ServicesListAllSignatures",
-      "summary": "List all Signatures",
-      "categoryPath": [
-        "Mail Services",
-        "Mailboxes",
-        "Signatures"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "The unique identifier (ID) of the mail hosting to request.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "integer",
-          "schema": {
-            "type": "integer",
-            "example": 13573
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            13573
-          ]
-        },
-        {
-          "name": "mailbox_name",
-          "in": "path",
-          "required": true,
-          "description": "The username (that is the part before the @) of the email address you want to request.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        },
-        {
-          "name": "with",
-          "in": "query",
-          "required": false,
-          "description": "*Optional* : Allows loading additional data about a resource, which may include related resources.",
-          "style": "form",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "details",
-            "enum": [
-              "all_users",
-              "form_data",
-              "details"
-            ]
-          },
-          "enumValues": [
-            "all_users",
-            "form_data",
-            "details"
-          ],
-          "values": [
-            "all_users",
-            "form_data",
-            "details"
-          ],
-          "examples": [
-            "details"
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200"
-      ]
-    }
+    "docs": null
   },
   {
-    "operationId": "Mail/ServicesCreateSignature",
-    "functionName": "mailServicescreatesignature",
-    "originalOperationId": null,
-    "domain": "mail",
-    "method": "POST",
-    "path": "/1/mail_hostings/{mail_hosting_id}/mailboxes/{mailbox_name}/signatures",
-    "summary": "Create signature",
-    "description": "Create a new signatures for the given MailHosting product",
-    "tags": [
-      "Mailboxes > Signatures"
-    ],
-    "mutating": true,
-    "pathParameters": [
-      {
-        "name": "mail_hosting_id",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "mailbox_name",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [
-      "application/json"
-    ],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/post/1/mail_hostings/%7Bmail_hosting_id%7D/mailboxes/%7Bmailbox_name%7D/signatures",
-      "operationId": "Mail/ServicesCreateSignature",
-      "summary": "Create signature",
-      "categoryPath": [
-        "Mail Services",
-        "Mailboxes",
-        "Signatures"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "The unique identifier (ID) of the mail hosting to request.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "integer",
-          "schema": {
-            "type": "integer",
-            "example": 55680
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            55680
-          ]
-        },
-        {
-          "name": "mailbox_name",
-          "in": "path",
-          "required": true,
-          "description": "The username (that is the part before the @) of the email address you want to request.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200"
-      ]
-    }
-  },
-  {
-    "operationId": "Mail/ServicesDeleteASignature",
-    "functionName": "mailServicesdeleteasignature",
-    "originalOperationId": null,
-    "domain": "mail",
-    "method": "DELETE",
-    "path": "/1/mail_hostings/{mail_hosting_id}/mailboxes/{mailbox_name}/signatures/{signature}",
-    "summary": "Delete a signature",
-    "description": "Delete a given signature",
-    "tags": [
-      "Mailboxes > Signatures"
-    ],
-    "mutating": true,
-    "pathParameters": [
-      {
-        "name": "mail_hosting_id",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "mailbox_name",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "signature",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/delete/1/mail_hostings/%7Bmail_hosting_id%7D/mailboxes/%7Bmailbox_name%7D/signatures/%7Bsignature%7D",
-      "operationId": "Mail/ServicesDeleteASignature",
-      "summary": "Delete a signature",
-      "categoryPath": [
-        "Mail Services",
-        "Mailboxes",
-        "Signatures"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "The unique identifier (ID) of the mail hosting to request.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "integer",
-          "schema": {
-            "type": "integer",
-            "example": 42051
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            42051
-          ]
-        },
-        {
-          "name": "mailbox_name",
-          "in": "path",
-          "required": true,
-          "description": "The username (that is the part before the @) of the email address you want to request.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        },
-        {
-          "name": "signature",
-          "in": "path",
-          "required": true,
-          "description": "The unique identifier (ID) of the signature to request.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "integer",
-          "schema": {
-            "type": "integer",
-            "example": 49747
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            49747
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200",
-        "500"
-      ]
-    }
-  },
-  {
-    "operationId": "Mail/ServicesShowASignature",
-    "functionName": "mailServicesshowasignature",
+    "operationId": "Mail/ServicesCheckIfYouHaveAccessToTheLogs",
+    "functionName": "mailServicescheckifyouhaveaccesstothelogs",
     "originalOperationId": null,
     "domain": "mail",
     "method": "GET",
-    "path": "/1/mail_hostings/{mail_hosting_id}/mailboxes/{mailbox_name}/signatures/{signature}",
-    "summary": "Show a signature",
-    "description": "Show the specified signature from the current mailbox",
+    "path": "/1/mail_hostings/{mail_hosting_id}/mailboxes/{mailbox_name}/logs/has_access",
+    "summary": "Check if you have access to the logs",
+    "description": "This method allows you to check if you have access to the logs. If access is not permitted, it returns an appropriate HTTP error code.",
     "tags": [
-      "Mailboxes > Signatures"
-    ],
-    "mutating": false,
-    "pathParameters": [
-      {
-        "name": "mail_hosting_id",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "mailbox_name",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "signature",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/get/1/mail_hostings/%7Bmail_hosting_id%7D/mailboxes/%7Bmailbox_name%7D/signatures/%7Bsignature%7D",
-      "operationId": "Mail/ServicesShowASignature",
-      "summary": "Show a signature",
-      "categoryPath": [
-        "Mail Services",
-        "Mailboxes",
-        "Signatures"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "The unique identifier (ID) of the mail hosting to request.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "integer",
-          "schema": {
-            "type": "integer",
-            "example": 7337
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            7337
-          ]
-        },
-        {
-          "name": "mailbox_name",
-          "in": "path",
-          "required": true,
-          "description": "The username (that is the part before the @) of the email address you want to request.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        },
-        {
-          "name": "signature",
-          "in": "path",
-          "required": true,
-          "description": "The unique identifier (ID) of the signature to request.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "integer",
-          "schema": {
-            "type": "integer",
-            "example": 95409
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            95409
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200"
-      ]
-    }
-  },
-  {
-    "operationId": "patch_1_mail_hostings_mail_hosting_id_mailboxes_mailbox_name_signatures_signature",
-    "functionName": "patch1MailHostingsMailHostingIdMailboxesMailboxNameSignaturesSignature",
-    "originalOperationId": null,
-    "domain": "mail",
-    "method": "PATCH",
-    "path": "/1/mail_hostings/{mail_hosting_id}/mailboxes/{mailbox_name}/signatures/{signature}",
-    "summary": "Update a specific signature",
-    "description": "Update the specified signature",
-    "tags": [
-      "Mailboxes > Signatures"
-    ],
-    "mutating": true,
-    "pathParameters": [
-      {
-        "name": "mail_hosting_id",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "mailbox_name",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "signature",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [
-      "application/json"
-    ],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/patch/1/mail_hostings/%7Bmail_hosting_id%7D/mailboxes/%7Bmailbox_name%7D/signatures/%7Bsignature%7D",
-      "operationId": null,
-      "summary": "Update a specific signature",
-      "categoryPath": [
-        "Mail Services",
-        "Mailboxes",
-        "Signatures"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "The unique identifier (ID) of the mail hosting to request.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "integer",
-          "schema": {
-            "type": "integer",
-            "example": 86364
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            86364
-          ]
-        },
-        {
-          "name": "mailbox_name",
-          "in": "path",
-          "required": true,
-          "description": "The username (that is the part before the @) of the email address you want to request.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        },
-        {
-          "name": "signature",
-          "in": "path",
-          "required": true,
-          "description": "The unique identifier (ID) of the signature to request.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "integer",
-          "schema": {
-            "type": "integer",
-            "example": 14557
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            14557
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200",
-        "500"
-      ]
-    }
-  },
-  {
-    "operationId": "Mail/ServicesSetDefaultSignature",
-    "functionName": "mailServicessetdefaultsignature",
-    "originalOperationId": null,
-    "domain": "mail",
-    "method": "POST",
-    "path": "/1/mail_hostings/{mail_hosting_id}/mailboxes/{mailbox_name}/signatures/set_defaults",
-    "summary": "Set default signature",
-    "description": "Set default signature for send and reply",
-    "tags": [
-      "Mailboxes > Signatures"
-    ],
-    "mutating": true,
-    "pathParameters": [
-      {
-        "name": "mail_hosting_id",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "mailbox_name",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [
-      "application/json"
-    ],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/post/1/mail_hostings/%7Bmail_hosting_id%7D/mailboxes/%7Bmailbox_name%7D/signatures/set_defaults",
-      "operationId": "Mail/ServicesSetDefaultSignature",
-      "summary": "Set default signature",
-      "categoryPath": [
-        "Mail Services",
-        "Mailboxes",
-        "Signatures"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "The unique identifier (ID) of the mail hosting to request.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "integer",
-          "schema": {
-            "type": "integer",
-            "example": 99061
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            99061
-          ]
-        },
-        {
-          "name": "mailbox_name",
-          "in": "path",
-          "required": true,
-          "description": "The username (that is the part before the @) of the email address you want to request.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200"
-      ]
-    }
-  },
-  {
-    "operationId": "Mail/ServicesListTemplates",
-    "functionName": "mailServiceslisttemplates",
-    "originalOperationId": null,
-    "domain": "mail",
-    "method": "GET",
-    "path": "/1/mail_hostings/{mail_hosting_id}/mailboxes/{mailbox_name}/signatures/templates",
-    "summary": "List templates",
-    "description": "List all templates for specific mailbox",
-    "tags": [
-      "Mailboxes > Signatures"
+      "Mailboxes > Logs"
     ],
     "mutating": false,
     "pathParameters": [
@@ -6281,196 +5247,19 @@ export const mailOperations: readonly OperationMetadata[] = [
     "auth": [
       "bearerAuth"
     ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/get/1/mail_hostings/%7Bmail_hosting_id%7D/mailboxes/%7Bmailbox_name%7D/signatures/templates",
-      "operationId": "Mail/ServicesListTemplates",
-      "summary": "List templates",
-      "categoryPath": [
-        "Mail Services",
-        "Mailboxes",
-        "Signatures"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "The unique identifier (ID) of the mail hosting to request.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "integer",
-          "schema": {
-            "type": "integer",
-            "example": 23400
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            23400
-          ]
-        },
-        {
-          "name": "mailbox_name",
-          "in": "path",
-          "required": true,
-          "description": "The username (that is the part before the @) of the email address you want to request.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200"
-      ]
-    }
+    "docs": null
   },
   {
-    "operationId": "Mail/ServicesShowOneTemplate",
-    "functionName": "mailServicesshowonetemplate",
+    "operationId": "put_1_mail_hostings_mail_hosting_id_mailboxes_mailbox_name_logs_request_access_freemail",
+    "functionName": "put1MailHostingsMailHostingIdMailboxesMailboxNameLogsRequestAccessFreemail",
     "originalOperationId": null,
     "domain": "mail",
-    "method": "GET",
-    "path": "/1/mail_hostings/{mail_hosting_id}/mailboxes/{mailbox_name}/signatures/templates/{signature_template}",
-    "summary": "Show one template",
-    "description": "Return the information of the specified signature template",
+    "method": "PUT",
+    "path": "/1/mail_hostings/{mail_hosting_id}/mailboxes/{mailbox_name}/logs/request_access_freemail",
+    "summary": "Request access to log",
+    "description": "This routes give you the possibility to request the access to the mailbox logs. It alerts the mailbox by sending a mail to it.",
     "tags": [
-      "Mailboxes > Signatures"
-    ],
-    "mutating": false,
-    "pathParameters": [
-      {
-        "name": "mail_hosting_id",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "mailbox_name",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "signature_template",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/get/1/mail_hostings/%7Bmail_hosting_id%7D/mailboxes/%7Bmailbox_name%7D/signatures/templates/%7Bsignature_template%7D",
-      "operationId": "Mail/ServicesShowOneTemplate",
-      "summary": "Show one template",
-      "categoryPath": [
-        "Mail Services",
-        "Mailboxes",
-        "Signatures"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "The unique identifier (ID) of the mail hosting to request.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "integer",
-          "schema": {
-            "type": "integer",
-            "example": 19729
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            19729
-          ]
-        },
-        {
-          "name": "mailbox_name",
-          "in": "path",
-          "required": true,
-          "description": "The unique name of the mailbox.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        },
-        {
-          "name": "signature_template",
-          "in": "path",
-          "required": true,
-          "description": "The unique identifier of the signature template.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200"
-      ]
-    }
-  },
-  {
-    "operationId": "post_1_mail_hostings_mail_hosting_id_mailboxes_mailbox_name_signatures_upload",
-    "functionName": "post1MailHostingsMailHostingIdMailboxesMailboxNameSignaturesUpload",
-    "originalOperationId": null,
-    "domain": "mail",
-    "method": "POST",
-    "path": "/1/mail_hostings/{mail_hosting_id}/mailboxes/{mailbox_name}/signatures/upload",
-    "summary": "Upload image",
-    "description": "Upload an image to prepare for insertion in the signature",
-    "tags": [
-      "Mailboxes > Signatures"
+      "Mailboxes > Logs"
     ],
     "mutating": true,
     "pathParameters": [
@@ -6488,9 +5277,7 @@ export const mailOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [
-      "application/json"
-    ],
+    "requestContentTypes": [],
     "responseContentTypes": [
       "application/json"
     ],
@@ -6498,66 +5285,45 @@ export const mailOperations: readonly OperationMetadata[] = [
     "auth": [
       "bearerAuth"
     ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/post/1/mail_hostings/%7Bmail_hosting_id%7D/mailboxes/%7Bmailbox_name%7D/signatures/upload",
-      "operationId": null,
-      "summary": "Upload image",
-      "categoryPath": [
-        "Mail Services",
-        "Mailboxes",
-        "Signatures"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "The unique identifier (ID) of the mail hosting to request.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "integer",
-          "schema": {
-            "type": "integer",
-            "example": 91987
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            91987
-          ]
-        },
-        {
-          "name": "mailbox_name",
-          "in": "path",
-          "required": true,
-          "description": "The username (that is the part before the @) of the email address you want to request.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200",
-        "500"
-      ]
-    }
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesRequestAccessToLog",
+    "functionName": "mailServicesrequestaccesstolog",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "PUT",
+    "path": "/1/mail_hostings/{mail_hosting_id}/mailboxes/{mailbox_name}/logs/request_access",
+    "summary": "Request access to log",
+    "description": "This routes give you the possibility to request the access to the mailbox logs. It alerts the mailbox by sending a mail to it.",
+    "tags": [
+      "Mailboxes > Logs"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "mail_hosting_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "mailbox_name",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
   },
   {
     "operationId": "Mail/ServicesListAllTheMailingLists",
@@ -7992,2232 +6758,6 @@ export const mailOperations: readonly OperationMetadata[] = [
     }
   },
   {
-    "operationId": "Mail/ServicesListPreferences",
-    "functionName": "mailServiceslistpreferences",
-    "originalOperationId": null,
-    "domain": "mail",
-    "method": "GET",
-    "path": "/1/mail_hostings/{mail_hosting_id}/preferences",
-    "summary": "List preferences",
-    "description": "Returns preferences for given Service Mail",
-    "tags": [
-      "Service Mail > Preferences"
-    ],
-    "mutating": false,
-    "pathParameters": [
-      {
-        "name": "mail_hosting_id",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/get/1/mail_hostings/%7Bmail_hosting_id%7D/preferences",
-      "operationId": "Mail/ServicesListPreferences",
-      "summary": "List preferences",
-      "categoryPath": [
-        "Mail Services",
-        "Service Mail",
-        "Preferences"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "ServiceMail identifier",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "integer",
-          "schema": {
-            "type": "integer",
-            "example": 74580
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            74580
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200"
-      ]
-    }
-  },
-  {
-    "operationId": "Mail/ServicesUpdatePreferences",
-    "functionName": "mailServicesupdatepreferences",
-    "originalOperationId": null,
-    "domain": "mail",
-    "method": "PATCH",
-    "path": "/1/mail_hostings/{mail_hosting_id}/preferences",
-    "summary": "Update preferences",
-    "description": "Update preferences for given service Mail",
-    "tags": [
-      "Service Mail > Preferences"
-    ],
-    "mutating": true,
-    "pathParameters": [
-      {
-        "name": "mail_hosting_id",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [
-      "application/json"
-    ],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/patch/1/mail_hostings/%7Bmail_hosting_id%7D/preferences",
-      "operationId": "Mail/ServicesUpdatePreferences",
-      "summary": "Update preferences",
-      "categoryPath": [
-        "Mail Services",
-        "Service Mail",
-        "Preferences"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200",
-        "404",
-        "500"
-      ]
-    }
-  },
-  {
-    "operationId": "Mail/ServicesListRedirections",
-    "functionName": "mailServiceslistredirections",
-    "originalOperationId": null,
-    "domain": "mail",
-    "method": "GET",
-    "path": "/1/mail_hostings/{mail_hosting_id}/redirections",
-    "summary": "List redirections",
-    "description": "Return redirections for the given mail service",
-    "tags": [
-      "Service Mail > Redirections"
-    ],
-    "mutating": false,
-    "pathParameters": [
-      {
-        "name": "mail_hosting_id",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [
-      {
-        "name": "order_by",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "order_dir",
-        "in": "query",
-        "required": false
-      }
-    ],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/get/1/mail_hostings/%7Bmail_hosting_id%7D/redirections",
-      "operationId": "Mail/ServicesListRedirections",
-      "summary": "List redirections",
-      "categoryPath": [
-        "Mail Services",
-        "Service Mail",
-        "Redirections"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "ServiceMail identifier",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "integer",
-          "schema": {
-            "type": "integer",
-            "example": 44081
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            44081
-          ]
-        },
-        {
-          "name": "order_by",
-          "in": "query",
-          "required": false,
-          "description": "",
-          "style": "form",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "title": "order_by",
-            "enum": [
-              "created_at",
-              "id",
-              "name",
-              "send_confirmation_requests_enabled",
-              "send_confirmation_requests_state",
-              "state",
-              "updated_at"
-            ],
-            "type": "string",
-            "example": "id"
-          },
-          "enumValues": [
-            "created_at",
-            "id",
-            "name",
-            "send_confirmation_requests_enabled",
-            "send_confirmation_requests_state",
-            "state",
-            "updated_at"
-          ],
-          "values": [],
-          "examples": [
-            "id"
-          ]
-        },
-        {
-          "name": "order_dir",
-          "in": "query",
-          "required": false,
-          "description": "",
-          "style": "form",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "title": "order_dir",
-            "enum": [
-              "asc",
-              "desc"
-            ],
-            "type": "string",
-            "example": "desc"
-          },
-          "enumValues": [
-            "asc",
-            "desc"
-          ],
-          "values": [],
-          "examples": [
-            "desc"
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200",
-        "404"
-      ]
-    }
-  },
-  {
-    "operationId": "Mail/ServicesCreateRedirection",
-    "functionName": "mailServicescreateredirection",
-    "originalOperationId": null,
-    "domain": "mail",
-    "method": "POST",
-    "path": "/1/mail_hostings/{mail_hosting_id}/redirections",
-    "summary": "Create redirection",
-    "description": "Create a new redirection with the specified parameters for the current mail service",
-    "tags": [
-      "Service Mail > Redirections"
-    ],
-    "mutating": true,
-    "pathParameters": [
-      {
-        "name": "mail_hosting_id",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [
-      "application/json"
-    ],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/post/1/mail_hostings/%7Bmail_hosting_id%7D/redirections",
-      "operationId": "Mail/ServicesCreateRedirection",
-      "summary": "Create redirection",
-      "categoryPath": [
-        "Mail Services",
-        "Service Mail",
-        "Redirections"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "201",
-        "404"
-      ]
-    }
-  },
-  {
-    "operationId": "Mail/ServicesDeleteRedirection",
-    "functionName": "mailServicesdeleteredirection",
-    "originalOperationId": null,
-    "domain": "mail",
-    "method": "DELETE",
-    "path": "/1/mail_hostings/{mail_hosting_id}/redirections/{redirection_id}",
-    "summary": "Delete redirection",
-    "description": "Delete a redirection from the mail service",
-    "tags": [
-      "Service Mail > Redirections"
-    ],
-    "mutating": true,
-    "pathParameters": [
-      {
-        "name": "mail_hosting_id",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "redirection_id",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/delete/1/mail_hostings/%7Bmail_hosting_id%7D/redirections/%7Bredirection_id%7D",
-      "operationId": "Mail/ServicesDeleteRedirection",
-      "summary": "Delete redirection",
-      "categoryPath": [
-        "Mail Services",
-        "Service Mail",
-        "Redirections"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        },
-        {
-          "name": "redirection_id",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200"
-      ]
-    }
-  },
-  {
-    "operationId": "Mail/ServicesShowDetails",
-    "functionName": "mailServicesshowdetails",
-    "originalOperationId": null,
-    "domain": "mail",
-    "method": "GET",
-    "path": "/1/mail_hostings/{mail_hosting_id}/redirections/{redirection_id}",
-    "summary": "Show details",
-    "description": "Return details about the specified redirections for the given mail service",
-    "tags": [
-      "Service Mail > Redirections"
-    ],
-    "mutating": false,
-    "pathParameters": [
-      {
-        "name": "mail_hosting_id",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "redirection_id",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/get/1/mail_hostings/%7Bmail_hosting_id%7D/redirections/%7Bredirection_id%7D",
-      "operationId": "Mail/ServicesShowDetails",
-      "summary": "Show details",
-      "categoryPath": [
-        "Mail Services",
-        "Service Mail",
-        "Redirections"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        },
-        {
-          "name": "redirection_id",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200"
-      ]
-    }
-  },
-  {
-    "operationId": "Mail/ServicesUpdateRedirection",
-    "functionName": "mailServicesupdateredirection",
-    "originalOperationId": null,
-    "domain": "mail",
-    "method": "PUT",
-    "path": "/1/mail_hostings/{mail_hosting_id}/redirections/{redirection_id}",
-    "summary": "Update redirection",
-    "description": "Update the specified redirection's details",
-    "tags": [
-      "Service Mail > Redirections"
-    ],
-    "mutating": true,
-    "pathParameters": [
-      {
-        "name": "mail_hosting_id",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "redirection_id",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [
-      "application/json"
-    ],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/put/1/mail_hostings/%7Bmail_hosting_id%7D/redirections/%7Bredirection_id%7D",
-      "operationId": "Mail/ServicesUpdateRedirection",
-      "summary": "Update redirection",
-      "categoryPath": [
-        "Mail Services",
-        "Service Mail",
-        "Redirections"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        },
-        {
-          "name": "redirection_id",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200"
-      ]
-    }
-  },
-  {
-    "operationId": "Mail/ServicesEnableRedirection",
-    "functionName": "mailServicesenableredirection",
-    "originalOperationId": null,
-    "domain": "mail",
-    "method": "PUT",
-    "path": "/1/mail_hostings/{mail_hosting_id}/redirections/{redirection_id}/enable",
-    "summary": "Enable redirection",
-    "description": "Activate the specified redirection",
-    "tags": [
-      "Service Mail > Redirections"
-    ],
-    "mutating": true,
-    "pathParameters": [
-      {
-        "name": "mail_hosting_id",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "redirection_id",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/put/1/mail_hostings/%7Bmail_hosting_id%7D/redirections/%7Bredirection_id%7D/enable",
-      "operationId": "Mail/ServicesEnableRedirection",
-      "summary": "Enable redirection",
-      "categoryPath": [
-        "Mail Services",
-        "Service Mail",
-        "Redirections"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "The mail service identifier",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "integer",
-          "schema": {
-            "type": "integer",
-            "example": 34564
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            34564
-          ]
-        },
-        {
-          "name": "redirection_id",
-          "in": "path",
-          "required": true,
-          "description": "The redirection identifier",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200"
-      ]
-    }
-  },
-  {
-    "operationId": "Mail/ServicesSendConfirmationRequest",
-    "functionName": "mailServicessendconfirmationrequest",
-    "originalOperationId": null,
-    "domain": "mail",
-    "method": "PUT",
-    "path": "/1/mail_hostings/{mail_hosting_id}/redirections/{redirection_id}/send-confirmation-requests",
-    "summary": "Send confirmation request",
-    "description": "This routes enables you to send a mail of confirmation for the redirection specified",
-    "tags": [
-      "Service Mail > Redirections"
-    ],
-    "mutating": true,
-    "pathParameters": [
-      {
-        "name": "mail_hosting_id",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "redirection_id",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/put/1/mail_hostings/%7Bmail_hosting_id%7D/redirections/%7Bredirection_id%7D/send-confirmation-requests",
-      "operationId": "Mail/ServicesSendConfirmationRequest",
-      "summary": "Send confirmation request",
-      "categoryPath": [
-        "Mail Services",
-        "Service Mail",
-        "Redirections"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        },
-        {
-          "name": "redirection_id",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200"
-      ]
-    }
-  },
-  {
-    "operationId": "Mail/ServicesRemoveATarget",
-    "functionName": "mailServicesremoveatarget",
-    "originalOperationId": null,
-    "domain": "mail",
-    "method": "DELETE",
-    "path": "/1/mail_hostings/{mail_hosting_id}/redirections/{redirection_id}/targets",
-    "summary": "Remove a target",
-    "description": "Remove one target from the redirection list",
-    "tags": [
-      "Service Mail > Redirections > Target"
-    ],
-    "mutating": true,
-    "pathParameters": [
-      {
-        "name": "mail_hosting_id",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "redirection_id",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/delete/1/mail_hostings/%7Bmail_hosting_id%7D/redirections/%7Bredirection_id%7D/targets",
-      "operationId": "Mail/ServicesRemoveATarget",
-      "summary": "Remove a target",
-      "categoryPath": [
-        "Mail Services",
-        "Service Mail",
-        "Redirections",
-        "Target"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        },
-        {
-          "name": "redirection_id",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200"
-      ]
-    }
-  },
-  {
-    "operationId": "Mail/ServicesGetAllTargets",
-    "functionName": "mailServicesgetalltargets",
-    "originalOperationId": null,
-    "domain": "mail",
-    "method": "GET",
-    "path": "/1/mail_hostings/{mail_hosting_id}/redirections/{redirection_id}/targets",
-    "summary": "Get all targets",
-    "description": "This returns all targets email for the specified redirection",
-    "tags": [
-      "Service Mail > Redirections > Target"
-    ],
-    "mutating": false,
-    "pathParameters": [
-      {
-        "name": "mail_hosting_id",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "redirection_id",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/get/1/mail_hostings/%7Bmail_hosting_id%7D/redirections/%7Bredirection_id%7D/targets",
-      "operationId": "Mail/ServicesGetAllTargets",
-      "summary": "Get all targets",
-      "categoryPath": [
-        "Mail Services",
-        "Service Mail",
-        "Redirections",
-        "Target"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        },
-        {
-          "name": "redirection_id",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200"
-      ]
-    }
-  },
-  {
-    "operationId": "Mail/ServicesAddNewTarget",
-    "functionName": "mailServicesaddnewtarget",
-    "originalOperationId": null,
-    "domain": "mail",
-    "method": "POST",
-    "path": "/1/mail_hostings/{mail_hosting_id}/redirections/{redirection_id}/targets",
-    "summary": "Add new target",
-    "description": "Add a new target email for the specified redirection",
-    "tags": [
-      "Service Mail > Redirections > Target"
-    ],
-    "mutating": true,
-    "pathParameters": [
-      {
-        "name": "mail_hosting_id",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "redirection_id",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [
-      "application/json"
-    ],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/post/1/mail_hostings/%7Bmail_hosting_id%7D/redirections/%7Bredirection_id%7D/targets",
-      "operationId": "Mail/ServicesAddNewTarget",
-      "summary": "Add new target",
-      "categoryPath": [
-        "Mail Services",
-        "Service Mail",
-        "Redirections",
-        "Target"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        },
-        {
-          "name": "redirection_id",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "201"
-      ]
-    }
-  },
-  {
-    "operationId": "Mail/ServicesResendConfirmationEmail",
-    "functionName": "mailServicesresendconfirmationemail",
-    "originalOperationId": null,
-    "domain": "mail",
-    "method": "PUT",
-    "path": "/1/mail_hostings/{mail_hosting_id}/redirections/{redirection_id}/targets/{target_id}/resend-confirmation-request",
-    "summary": "Resend confirmation email",
-    "description": "Resends the confirmation email to the specified target",
-    "tags": [
-      "Service Mail > Redirections > Target"
-    ],
-    "mutating": true,
-    "pathParameters": [
-      {
-        "name": "mail_hosting_id",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "redirection_id",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "target_id",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/put/1/mail_hostings/%7Bmail_hosting_id%7D/redirections/%7Bredirection_id%7D/targets/%7Btarget_id%7D/resend-confirmation-request",
-      "operationId": "Mail/ServicesResendConfirmationEmail",
-      "summary": "Resend confirmation email",
-      "categoryPath": [
-        "Mail Services",
-        "Service Mail",
-        "Redirections",
-        "Target"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        },
-        {
-          "name": "redirection_id",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        },
-        {
-          "name": "target_id",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200",
-        "500"
-      ]
-    }
-  },
-  {
-    "operationId": "Mail/ServicesListAllTemplates",
-    "functionName": "mailServiceslistalltemplates",
-    "originalOperationId": null,
-    "domain": "mail",
-    "method": "GET",
-    "path": "/1/mail_hostings/{mail_hosting_id}/signatures/templates",
-    "summary": "List all Templates",
-    "description": "List all signatures templates for the given Mail Hosting product",
-    "tags": [
-      "Service Mail > Signatures templates"
-    ],
-    "mutating": false,
-    "pathParameters": [
-      {
-        "name": "mail_hosting_id",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [
-      {
-        "name": "with",
-        "in": "query",
-        "required": false
-      }
-    ],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/get/1/mail_hostings/%7Bmail_hosting_id%7D/signatures/templates",
-      "operationId": "Mail/ServicesListAllTemplates",
-      "summary": "List all Templates",
-      "categoryPath": [
-        "Mail Services",
-        "Service Mail",
-        "Signatures templates"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": true,
-      "sortable": true,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [
-        {
-          "name": "countable",
-          "description": "Give the total number of records\n",
-          "values": []
-        },
-        {
-          "name": "paginable",
-          "description": "Group a request's items in pages and define which page you want to display\n",
-          "values": []
-        },
-        {
-          "name": "sortable",
-          "description": "",
-          "values": []
-        }
-      ],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        },
-        {
-          "name": "with",
-          "in": "query",
-          "required": false,
-          "description": "*Optional* : Allows loading additional data about a resource, which may include related resources.",
-          "style": "form",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "form_data",
-            "enum": [
-              "details",
-              "form_data"
-            ]
-          },
-          "enumValues": [
-            "details",
-            "form_data"
-          ],
-          "values": [
-            "details",
-            "form_data"
-          ],
-          "examples": [
-            "form_data"
-          ]
-        },
-        {
-          "name": "return",
-          "in": "query",
-          "required": false,
-          "description": "*Optional* :  If you pass this parameter with the value `total`, then the response will be the number of items in the collection, instead of the items themselves.<br />\nPart of the `total` capacity\n",
-          "style": null,
-          "explode": null,
-          "schemaType": "string",
-          "schema": {
-            "enum": [
-              "total"
-            ],
-            "type": "string",
-            "example": "total"
-          },
-          "enumValues": [
-            "total"
-          ],
-          "values": [],
-          "examples": [
-            "total"
-          ]
-        },
-        {
-          "name": "page",
-          "in": "query",
-          "required": false,
-          "description": "*Optional parameter* that define the page number<br />\nPart of the `pagination` capacity\n",
-          "style": null,
-          "explode": null,
-          "schemaType": "integer",
-          "schema": {
-            "description": "*Optional parameter* that define the page number<br />\nPart of the `pagination` capacity\n",
-            "type": "integer",
-            "default": 1,
-            "example": 31513
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            5,
-            31513
-          ]
-        },
-        {
-          "name": "per_page",
-          "in": "query",
-          "required": false,
-          "description": "*Optional parameter* that define the number of items per page<br />\nPart of the `pagination` capacity\n",
-          "style": null,
-          "explode": null,
-          "schemaType": "integer",
-          "schema": {
-            "description": "*Optional parameter* that define the number of items per page<br />\nPart of the `pagination` capacity\n",
-            "type": "integer",
-            "minimum": 1,
-            "example": 67563
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            10,
-            67563
-          ]
-        },
-        {
-          "name": "order_by",
-          "in": "query",
-          "required": false,
-          "description": "*Optional parameter* that define the field used for sorting<br />\nPart of the `sort` capacity\n",
-          "style": "form",
-          "explode": false,
-          "schemaType": null,
-          "schema": {
-            "description": "*Optional parameter* that define the field used for sorting<br />\nPart of the `sort` capacity\n",
-            "oneOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              }
-            ],
-            "enum": [
-              "name",
-              "status"
-            ]
-          },
-          "enumValues": [
-            "name",
-            "status"
-          ],
-          "values": [],
-          "examples": [
-            "id"
-          ]
-        },
-        {
-          "name": "order",
-          "in": "query",
-          "required": false,
-          "description": "*Optional parameter* that define the default sort order<br />\nPart of the `sort` capacity\n",
-          "style": null,
-          "explode": null,
-          "schemaType": "string",
-          "schema": {
-            "enum": [
-              "asc",
-              "desc"
-            ],
-            "type": "string",
-            "default": "asc",
-            "example": "asc"
-          },
-          "enumValues": [
-            "asc",
-            "desc"
-          ],
-          "values": [],
-          "examples": [
-            "asc"
-          ]
-        },
-        {
-          "name": "order_for",
-          "in": "query",
-          "required": false,
-          "description": "*Optional parameter* that define the sorting order for a field<br />\nBy default **order** is used<br />\nPart of the `sort` capacity\n",
-          "style": "deepObject",
-          "explode": true,
-          "schemaType": "object",
-          "schema": {
-            "description": "*Optional parameter* that define the sorting order for a field<br />\nBy default **order** is used<br />\nPart of the `sort` capacity\n",
-            "type": "object",
-            "enum": [
-              "asc",
-              "desc"
-            ],
-            "example": "order_for[name]=asc"
-          },
-          "enumValues": [
-            "asc",
-            "desc"
-          ],
-          "values": [],
-          "examples": [
-            {
-              "id": "asc"
-            },
-            "order_for[name]=asc"
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200"
-      ]
-    }
-  },
-  {
-    "operationId": "Mail/ServicesCreateATemplate",
-    "functionName": "mailServicescreateatemplate",
-    "originalOperationId": null,
-    "domain": "mail",
-    "method": "POST",
-    "path": "/1/mail_hostings/{mail_hosting_id}/signatures/templates",
-    "summary": "Create a template",
-    "description": "Create a new signatures templates for the given Mail Hosting product",
-    "tags": [
-      "Service Mail > Signatures templates"
-    ],
-    "mutating": true,
-    "pathParameters": [
-      {
-        "name": "mail_hosting_id",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [
-      "application/json"
-    ],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/post/1/mail_hostings/%7Bmail_hosting_id%7D/signatures/templates",
-      "operationId": "Mail/ServicesCreateATemplate",
-      "summary": "Create a template",
-      "categoryPath": [
-        "Mail Services",
-        "Service Mail",
-        "Signatures templates"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "201"
-      ]
-    }
-  },
-  {
-    "operationId": "Mail/ServicesDelete",
-    "functionName": "mailServicesdelete",
-    "originalOperationId": null,
-    "domain": "mail",
-    "method": "DELETE",
-    "path": "/1/mail_hostings/{mail_hosting_id}/signatures/templates/{signature_template}",
-    "summary": "Delete",
-    "description": "Delete the given signature template",
-    "tags": [
-      "Service Mail > Signatures templates"
-    ],
-    "mutating": true,
-    "pathParameters": [
-      {
-        "name": "mail_hosting_id",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "signature_template",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/delete/1/mail_hostings/%7Bmail_hosting_id%7D/signatures/templates/%7Bsignature_template%7D",
-      "operationId": "Mail/ServicesDelete",
-      "summary": "Delete",
-      "categoryPath": [
-        "Mail Services",
-        "Service Mail",
-        "Signatures templates"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        },
-        {
-          "name": "signature_template",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200"
-      ]
-    }
-  },
-  {
-    "operationId": "Mail/ServicesShowASignatureTemplate",
-    "functionName": "mailServicesshowasignaturetemplate",
-    "originalOperationId": null,
-    "domain": "mail",
-    "method": "GET",
-    "path": "/1/mail_hostings/{mail_hosting_id}/signatures/templates/{signature_template}",
-    "summary": "Show a signature template",
-    "description": "Show details about the specified signature template",
-    "tags": [
-      "Service Mail > Signatures templates"
-    ],
-    "mutating": false,
-    "pathParameters": [
-      {
-        "name": "mail_hosting_id",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "signature_template",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [
-      {
-        "name": "with",
-        "in": "query",
-        "required": false
-      }
-    ],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/get/1/mail_hostings/%7Bmail_hosting_id%7D/signatures/templates/%7Bsignature_template%7D",
-      "operationId": "Mail/ServicesShowASignatureTemplate",
-      "summary": "Show a signature template",
-      "categoryPath": [
-        "Mail Services",
-        "Service Mail",
-        "Signatures templates"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        },
-        {
-          "name": "signature_template",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        },
-        {
-          "name": "with",
-          "in": "query",
-          "required": false,
-          "description": "*Optional* : Allows loading additional data about a resource, which may include related resources.",
-          "style": "form",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "form_data",
-            "enum": [
-              "details",
-              "form_data"
-            ]
-          },
-          "enumValues": [
-            "details",
-            "form_data"
-          ],
-          "values": [
-            "details",
-            "form_data"
-          ],
-          "examples": [
-            "form_data"
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200"
-      ]
-    }
-  },
-  {
-    "operationId": "Mail/ServicesUpdate",
-    "functionName": "mailServicesupdate",
-    "originalOperationId": null,
-    "domain": "mail",
-    "method": "PUT",
-    "path": "/1/mail_hostings/{mail_hosting_id}/signatures/templates/{signature_template}",
-    "summary": "Update",
-    "description": "Update a given signature template",
-    "tags": [
-      "Service Mail > Signatures templates"
-    ],
-    "mutating": true,
-    "pathParameters": [
-      {
-        "name": "mail_hosting_id",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "signature_template",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [
-      "application/json"
-    ],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/put/1/mail_hostings/%7Bmail_hosting_id%7D/signatures/templates/%7Bsignature_template%7D",
-      "operationId": "Mail/ServicesUpdate",
-      "summary": "Update",
-      "categoryPath": [
-        "Mail Services",
-        "Service Mail",
-        "Signatures templates"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        },
-        {
-          "name": "signature_template",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200"
-      ]
-    }
-  },
-  {
-    "operationId": "Mail/ServicesCreateASignatureForAllUsers",
-    "functionName": "mailServicescreateasignatureforallusers",
-    "originalOperationId": null,
-    "domain": "mail",
-    "method": "POST",
-    "path": "/1/mail_hostings/{mail_hosting_id}/signatures/templates/{signature_template}/create_signatures",
-    "summary": "Create a signature for all users",
-    "description": "Create a signature for all the users of the mail service conformed to the template specified",
-    "tags": [
-      "Service Mail > Signatures templates"
-    ],
-    "mutating": true,
-    "pathParameters": [
-      {
-        "name": "mail_hosting_id",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "signature_template",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/post/1/mail_hostings/%7Bmail_hosting_id%7D/signatures/templates/%7Bsignature_template%7D/create_signatures",
-      "operationId": "Mail/ServicesCreateASignatureForAllUsers",
-      "summary": "Create a signature for all users",
-      "categoryPath": [
-        "Mail Services",
-        "Service Mail",
-        "Signatures templates"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        },
-        {
-          "name": "signature_template",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200",
-        "404"
-      ]
-    }
-  },
-  {
-    "operationId": "Mail/ServicesShowDefault",
-    "functionName": "mailServicesshowdefault",
-    "originalOperationId": null,
-    "domain": "mail",
-    "method": "GET",
-    "path": "/1/mail_hostings/{mail_hosting_id}/signatures/templates/default",
-    "summary": "Show default",
-    "description": "Return the default signature template if there is one for the specified mail service",
-    "tags": [
-      "Service Mail > Signatures templates"
-    ],
-    "mutating": false,
-    "pathParameters": [
-      {
-        "name": "mail_hosting_id",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [
-      {
-        "name": "with",
-        "in": "query",
-        "required": false
-      }
-    ],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/get/1/mail_hostings/%7Bmail_hosting_id%7D/signatures/templates/default",
-      "operationId": "Mail/ServicesShowDefault",
-      "summary": "Show default",
-      "categoryPath": [
-        "Mail Services",
-        "Service Mail",
-        "Signatures templates"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        },
-        {
-          "name": "with",
-          "in": "query",
-          "required": false,
-          "description": "*Optional* : Allows loading additional data about a resource, which may include related resources.",
-          "style": "form",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "details",
-            "enum": [
-              "details",
-              "form_data"
-            ]
-          },
-          "enumValues": [
-            "details",
-            "form_data"
-          ],
-          "values": [
-            "details",
-            "form_data"
-          ],
-          "examples": [
-            "details"
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200"
-      ]
-    }
-  },
-  {
-    "operationId": "Mail/ServicesUploadImage",
-    "functionName": "mailServicesuploadimage",
-    "originalOperationId": null,
-    "domain": "mail",
-    "method": "POST",
-    "path": "/1/mail_hostings/{mail_hosting_id}/signatures/templates/upload",
-    "summary": "Upload image",
-    "description": "Upload an image to prepare for insertion in the template",
-    "tags": [
-      "Service Mail > Signatures templates"
-    ],
-    "mutating": true,
-    "pathParameters": [
-      {
-        "name": "mail_hosting_id",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [
-      "application/json"
-    ],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/post/1/mail_hostings/%7Bmail_hosting_id%7D/signatures/templates/upload",
-      "operationId": "Mail/ServicesUploadImage",
-      "summary": "Upload image",
-      "categoryPath": [
-        "Mail Services",
-        "Service Mail",
-        "Signatures templates"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "mail_hosting_id",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200",
-        "500"
-      ]
-    }
-  },
-  {
     "operationId": "Mail/ServicesListDeviceByUser",
     "functionName": "mailServiceslistdevicebyuser",
     "originalOperationId": null,
@@ -10245,6 +6785,16 @@ export const mailOperations: readonly OperationMetadata[] = [
     "queryParameters": [
       {
         "name": "with",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "page",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "per_page",
         "in": "query",
         "required": false
       }
@@ -10501,6 +7051,104 @@ export const mailOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "Mail/ServicesListAllAccountsOfAMailServicePaginatedByCursor",
+    "functionName": "mailServiceslistallaccountsofamailservicepaginatedbycursor",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "GET",
+    "path": "/1/mail_hostings/{service_mail}/addresses",
+    "summary": "List all accounts of a mail service, paginated by cursor",
+    "description": "List all accounts (mailboxes and redirections) of a mail service",
+    "tags": [
+      "Addresses"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "cursor",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "filters",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "per_page",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "search",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesExportAllAccountsOfAMailServiceAsCSVStreamedWhilePaginatingElasticsearch",
+    "functionName": "mailServicesexportallaccountsofamailserviceascsvstreamedwhilepaginatingelasticsearch",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "GET",
+    "path": "/1/mail_hostings/{service_mail}/addresses/export",
+    "summary": "Export all accounts of a mail service as CSV, streamed while paginating Elasticsearch",
+    "description": "Export all accounts (mailboxes and redirections) of a mail service as CSV",
+    "tags": [
+      "Addresses"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "filters",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "search",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
     "operationId": "Mail/ServicesCanRotateDkim",
     "functionName": "mailServicescanrotatedkim",
     "originalOperationId": null,
@@ -10654,6 +7302,47 @@ export const mailOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "Mail/ServicesAddAMailbox",
+    "functionName": "mailServicesaddamailbox",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "POST",
+    "path": "/1/mail_hostings/{service_mail}/mailboxes",
+    "summary": "Add a mailbox",
+    "description": "Creates a new mailbox in the mail hosting.",
+    "tags": [
+      "Mailbox management"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "with",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
     "operationId": "Mail/ServicesDeleteDeviceAccessesForMailbox",
     "functionName": "mailServicesdeletedeviceaccessesformailbox",
     "originalOperationId": null,
@@ -10784,6 +7473,31 @@ export const mailOperations: readonly OperationMetadata[] = [
       },
       {
         "name": "no_user",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "order",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "order_by",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "order_for",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "page",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "per_page",
         "in": "query",
         "required": false
       },
@@ -11726,6 +8440,31 @@ export const mailOperations: readonly OperationMetadata[] = [
         "name": "with",
         "in": "query",
         "required": false
+      },
+      {
+        "name": "order",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "order_by",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "order_for",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "page",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "per_page",
+        "in": "query",
+        "required": false
       }
     ],
     "headerParameters": [],
@@ -12666,6 +9405,49 @@ export const mailOperations: readonly OperationMetadata[] = [
         "200"
       ]
     }
+  },
+  {
+    "operationId": "delete_1_mail_hostings_service_mail_mailboxes_mailbox_name_accesses_webmail_invitations_invitation_webmail",
+    "functionName": "delete1MailHostingsServiceMailMailboxesMailboxNameAccessesWebmailInvitationsInvitationWebmail",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "DELETE",
+    "path": "/1/mail_hostings/{service_mail}/mailboxes/{mailbox_name}/accesses/webmail/invitations/{invitation_webmail}",
+    "summary": "Delete invitation",
+    "description": "Delete an existing invitation",
+    "tags": [
+      "Mailboxes > Accesses > Invitations"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "mailbox_name",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "invitation_webmail",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
   },
   {
     "operationId": "Mail/ServicesSendWebmailAccessLinkByEmail",
@@ -13991,6 +10773,86 @@ export const mailOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "Mail_ServicesUpdateAMailbox_patch_1_mail_hostings_mail_hosting_id_mailboxes_mailbox_name",
+    "functionName": "mailServicesupdateamailboxPatch1MailHostingsMailHostingIdMailboxesMailboxName",
+    "originalOperationId": "Mail/ServicesUpdateAMailbox",
+    "domain": "mail",
+    "method": "PATCH",
+    "path": "/1/mail_hostings/{service_mail}/mailboxes/{mailbox}",
+    "summary": "Update a mailbox",
+    "description": "Updates a given mailbox.",
+    "tags": [
+      "Mailbox management"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "mailbox",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesUpdateAMailbox",
+    "functionName": "mailServicesupdateamailbox",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "PUT",
+    "path": "/1/mail_hostings/{service_mail}/mailboxes/{mailbox}",
+    "summary": "Update a mailbox",
+    "description": "Updates a given mailbox.",
+    "tags": [
+      "Mailbox management"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "mailbox",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
     "operationId": "Mail/ServicesListEmailImports",
     "functionName": "mailServiceslistemailimports",
     "originalOperationId": null,
@@ -14289,6 +11151,1561 @@ export const mailOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "Mail/ServicesListAllEmailSnippets",
+    "functionName": "mailServiceslistallemailsnippets",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "GET",
+    "path": "/1/mail_hostings/{service_mail}/mailboxes/{mailbox}/email-snippets",
+    "summary": "List all email snippets",
+    "description": "List all email snippets for the given mailbox",
+    "tags": [
+      "Service Mail > Mailboxes > Email Snippets"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "mailbox",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "with",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "order",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "order_by",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "order_for",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "page",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "per_page",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesCreateAnEmailSnippet",
+    "functionName": "mailServicescreateanemailsnippet",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "POST",
+    "path": "/1/mail_hostings/{service_mail}/mailboxes/{mailbox}/email-snippets",
+    "summary": "Create an email snippet",
+    "description": "Create a new email snippet for the given mailbox and return the id of the created object.",
+    "tags": [
+      "Service Mail > Mailboxes > Email Snippets"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "mailbox",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesDeleteAnEmailSnippet",
+    "functionName": "mailServicesdeleteanemailsnippet",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "DELETE",
+    "path": "/1/mail_hostings/{service_mail}/mailboxes/{mailbox}/email-snippets/{email_snippet}",
+    "summary": "Delete an email snippet",
+    "description": "Delete the given email snippet",
+    "tags": [
+      "Service Mail > Mailboxes > Email Snippets"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "mailbox",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "email_snippet",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesUpdateAnEmailSnippet",
+    "functionName": "mailServicesupdateanemailsnippet",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "PATCH",
+    "path": "/1/mail_hostings/{service_mail}/mailboxes/{mailbox}/email-snippets/{email_snippet}",
+    "summary": "Update an email snippet",
+    "description": "Update the given email snippet",
+    "tags": [
+      "Service Mail > Mailboxes > Email Snippets"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "mailbox",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "email_snippet",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesRecordEmailSnippetUsage",
+    "functionName": "mailServicesrecordemailsnippetusage",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "POST",
+    "path": "/1/mail_hostings/{service_mail}/mailboxes/{mailbox}/email-snippets/{email_snippet}/usages",
+    "summary": "Record email snippet usage",
+    "description": "Record usage of the given email snippet for the current user",
+    "tags": [
+      "Service Mail > Mailboxes > Email Snippets > Usages"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "mailbox",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "email_snippet",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesDeleteAnInvitation",
+    "functionName": "mailServicesdeleteaninvitation",
+    "originalOperationId": "Mail/ServicesDeleteInvitation",
+    "domain": "mail",
+    "method": "DELETE",
+    "path": "/1/mail_hostings/{service_mail}/mailboxes/{mailbox}/invitations/{invitation_webmail}",
+    "summary": "Delete invitation",
+    "description": "Delete an existing invitation",
+    "tags": [
+      "Mailboxes > Accesses > Invitations"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "mailbox",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "invitation_webmail",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": true,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesListAllSignatures",
+    "functionName": "mailServiceslistallsignatures",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "GET",
+    "path": "/1/mail_hostings/{service_mail}/mailboxes/{mailbox}/signatures",
+    "summary": "List all Signatures",
+    "description": "List all signatures for the given Mailbox",
+    "tags": [
+      "Mailboxes > Signatures"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "mailbox",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "with",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesCreateSignature",
+    "functionName": "mailServicescreatesignature",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "POST",
+    "path": "/1/mail_hostings/{service_mail}/mailboxes/{mailbox}/signatures",
+    "summary": "Create signature",
+    "description": "Create a new signatures for the given MailHosting product",
+    "tags": [
+      "Mailboxes > Signatures"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "mailbox",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesDeleteASignature",
+    "functionName": "mailServicesdeleteasignature",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "DELETE",
+    "path": "/1/mail_hostings/{service_mail}/mailboxes/{mailbox}/signatures/{signature}",
+    "summary": "Delete a signature",
+    "description": "Delete a given signature",
+    "tags": [
+      "Mailboxes > Signatures"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "mailbox",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "signature",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesShowASignature",
+    "functionName": "mailServicesshowasignature",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "GET",
+    "path": "/1/mail_hostings/{service_mail}/mailboxes/{mailbox}/signatures/{signature}",
+    "summary": "Show a signature",
+    "description": "Show the specified signature from the current mailbox",
+    "tags": [
+      "Mailboxes > Signatures"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "mailbox",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "signature",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "patch_1_mail_hostings_mail_hosting_id_mailboxes_mailbox_name_signatures_signature",
+    "functionName": "patch1MailHostingsMailHostingIdMailboxesMailboxNameSignaturesSignature",
+    "originalOperationId": "Mail/ServicesUpdateASpecificSignature",
+    "domain": "mail",
+    "method": "PATCH",
+    "path": "/1/mail_hostings/{service_mail}/mailboxes/{mailbox}/signatures/{signature}",
+    "summary": "Update a specific signature",
+    "description": "Update the specified signature",
+    "tags": [
+      "Mailboxes > Signatures"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "mailbox",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "signature",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesUpdateASpecificSignature",
+    "functionName": "mailServicesupdateaspecificsignature",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "PUT",
+    "path": "/1/mail_hostings/{service_mail}/mailboxes/{mailbox}/signatures/{signature}",
+    "summary": "Update a specific signature",
+    "description": "Update the specified signature",
+    "tags": [
+      "Mailboxes > Signatures"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "mailbox",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "signature",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesUpdateTheSpecifiedSignature",
+    "functionName": "mailServicesupdatethespecifiedsignature",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "PUT",
+    "path": "/1/mail_hostings/{service_mail}/mailboxes/{mailbox}/signatures/{signature}/verify",
+    "summary": "Update the specified signature",
+    "description": "Update the specific signature",
+    "tags": [
+      "Mailboxes > Signatures"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "mailbox",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "signature",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesSetDefaultSignature",
+    "functionName": "mailServicessetdefaultsignature",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "POST",
+    "path": "/1/mail_hostings/{service_mail}/mailboxes/{mailbox}/signatures/set_defaults",
+    "summary": "Set default signature",
+    "description": "Set default signature for send and reply",
+    "tags": [
+      "Mailboxes > Signatures"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "mailbox",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesListTemplates",
+    "functionName": "mailServiceslisttemplates",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "GET",
+    "path": "/1/mail_hostings/{service_mail}/mailboxes/{mailbox}/signatures/templates",
+    "summary": "List templates",
+    "description": "List all templates for specific mailbox",
+    "tags": [
+      "Mailboxes > Signatures"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "mailbox",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesShowOneTemplate",
+    "functionName": "mailServicesshowonetemplate",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "GET",
+    "path": "/1/mail_hostings/{service_mail}/mailboxes/{mailbox}/signatures/templates/{signature_template}",
+    "summary": "Show one template",
+    "description": "Return the information of the specified signature template",
+    "tags": [
+      "Mailboxes > Signatures"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "mailbox",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "signature_template",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "post_1_mail_hostings_mail_hosting_id_mailboxes_mailbox_name_signatures_upload",
+    "functionName": "post1MailHostingsMailHostingIdMailboxesMailboxNameSignaturesUpload",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "POST",
+    "path": "/1/mail_hostings/{service_mail}/mailboxes/{mailbox}/signatures/upload",
+    "summary": "Upload image",
+    "description": "Upload an image to prepare for insertion in the signature",
+    "tags": [
+      "Mailboxes > Signatures"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "mailbox",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesListPreferences",
+    "functionName": "mailServiceslistpreferences",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "GET",
+    "path": "/1/mail_hostings/{service_mail}/preferences",
+    "summary": "List preferences",
+    "description": "Returns preferences for given Service Mail",
+    "tags": [
+      "Service Mail > Preferences"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesUpdatePreferences",
+    "functionName": "mailServicesupdatepreferences",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "PATCH",
+    "path": "/1/mail_hostings/{service_mail}/preferences",
+    "summary": "Update preferences",
+    "description": "Update preferences for given service Mail",
+    "tags": [
+      "Service Mail > Preferences"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesListRedirections",
+    "functionName": "mailServiceslistredirections",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "GET",
+    "path": "/1/mail_hostings/{service_mail}/redirections",
+    "summary": "List redirections",
+    "description": "Return redirections for the given mail service",
+    "tags": [
+      "Service Mail > Redirections"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "search",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesCreateRedirection",
+    "functionName": "mailServicescreateredirection",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "POST",
+    "path": "/1/mail_hostings/{service_mail}/redirections",
+    "summary": "Create redirection",
+    "description": "Create a new redirection with the specified parameters for the current mail service",
+    "tags": [
+      "Service Mail > Redirections"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesDeleteRedirection",
+    "functionName": "mailServicesdeleteredirection",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "DELETE",
+    "path": "/1/mail_hostings/{service_mail}/redirections/{redirection_id}",
+    "summary": "Delete redirection",
+    "description": "Delete a redirection from the mail service",
+    "tags": [
+      "Service Mail > Redirections"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "redirection_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesShowDetails",
+    "functionName": "mailServicesshowdetails",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "GET",
+    "path": "/1/mail_hostings/{service_mail}/redirections/{redirection_id}",
+    "summary": "Show details",
+    "description": "Return details about the specified redirections for the given mail service",
+    "tags": [
+      "Service Mail > Redirections"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "redirection_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesUpdateRedirection",
+    "functionName": "mailServicesupdateredirection",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "PUT",
+    "path": "/1/mail_hostings/{service_mail}/redirections/{redirection_id}",
+    "summary": "Update redirection",
+    "description": "Update the specified redirection's details",
+    "tags": [
+      "Service Mail > Redirections"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "redirection_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesEnableRedirection",
+    "functionName": "mailServicesenableredirection",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "PUT",
+    "path": "/1/mail_hostings/{service_mail}/redirections/{redirection_id}/enable",
+    "summary": "Enable redirection",
+    "description": "Activate the specified redirection",
+    "tags": [
+      "Service Mail > Redirections"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "redirection_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesSendConfirmationRequest",
+    "functionName": "mailServicessendconfirmationrequest",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "PUT",
+    "path": "/1/mail_hostings/{service_mail}/redirections/{redirection_id}/send-confirmation-requests",
+    "summary": "Send confirmation request",
+    "description": "This routes enables you to send a mail of confirmation for the redirection specified",
+    "tags": [
+      "Service Mail > Redirections"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "redirection_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesGetAllTargets",
+    "functionName": "mailServicesgetalltargets",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "GET",
+    "path": "/1/mail_hostings/{service_mail}/redirections/{redirection_id}/targets",
+    "summary": "Get all targets",
+    "description": "This returns all targets email for the specified redirection",
+    "tags": [
+      "Service Mail > Redirections > Target"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "redirection_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesAddNewTarget",
+    "functionName": "mailServicesaddnewtarget",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "POST",
+    "path": "/1/mail_hostings/{service_mail}/redirections/{redirection_id}/targets",
+    "summary": "Add new target",
+    "description": "Add a new target email for the specified redirection",
+    "tags": [
+      "Service Mail > Redirections > Target"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "redirection_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesRemoveATarget",
+    "functionName": "mailServicesremoveatarget",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "DELETE",
+    "path": "/1/mail_hostings/{service_mail}/redirections/{redirection_id}/targets/{redirection_target_id}",
+    "summary": "Remove a target",
+    "description": "Remove one target from the redirection list",
+    "tags": [
+      "Service Mail > Redirections > Target"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "redirection_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "redirection_target_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesResendConfirmationEmail",
+    "functionName": "mailServicesresendconfirmationemail",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "PUT",
+    "path": "/1/mail_hostings/{service_mail}/redirections/{redirection_id}/targets/{target_id}/resend-confirmation-request",
+    "summary": "Resend confirmation email",
+    "description": "Resends the confirmation email to the specified target",
+    "tags": [
+      "Service Mail > Redirections > Target"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "redirection_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "target_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesListAllTemplates",
+    "functionName": "mailServiceslistalltemplates",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "GET",
+    "path": "/1/mail_hostings/{service_mail}/signatures/templates",
+    "summary": "List all Templates",
+    "description": "List all signatures templates for the given Mail Hosting product",
+    "tags": [
+      "Service Mail > Signatures templates"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "with",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesCreateATemplate",
+    "functionName": "mailServicescreateatemplate",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "POST",
+    "path": "/1/mail_hostings/{service_mail}/signatures/templates",
+    "summary": "Create a template",
+    "description": "Create a new signatures templates for the given Mail Hosting product",
+    "tags": [
+      "Service Mail > Signatures templates"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesDelete",
+    "functionName": "mailServicesdelete",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "DELETE",
+    "path": "/1/mail_hostings/{service_mail}/signatures/templates/{signature_template}",
+    "summary": "Delete",
+    "description": "Delete the given signature template",
+    "tags": [
+      "Service Mail > Signatures templates"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "signature_template",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesShowASignatureTemplate",
+    "functionName": "mailServicesshowasignaturetemplate",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "GET",
+    "path": "/1/mail_hostings/{service_mail}/signatures/templates/{signature_template}",
+    "summary": "Show a signature template",
+    "description": "Show details about the specified signature template",
+    "tags": [
+      "Service Mail > Signatures templates"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "signature_template",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "with",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesUpdate",
+    "functionName": "mailServicesupdate",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "PUT",
+    "path": "/1/mail_hostings/{service_mail}/signatures/templates/{signature_template}",
+    "summary": "Update",
+    "description": "Update a given signature template",
+    "tags": [
+      "Service Mail > Signatures templates"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "signature_template",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesCreateASignatureForAllUsers",
+    "functionName": "mailServicescreateasignatureforallusers",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "POST",
+    "path": "/1/mail_hostings/{service_mail}/signatures/templates/{signature_template}/create_signatures",
+    "summary": "Create a signature for all users",
+    "description": "Create a signature for all the users of the mail service conformed to the template specified",
+    "tags": [
+      "Service Mail > Signatures templates"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "signature_template",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesShowDefault",
+    "functionName": "mailServicesshowdefault",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "GET",
+    "path": "/1/mail_hostings/{service_mail}/signatures/templates/default",
+    "summary": "Show default",
+    "description": "Return the default signature template if there is one for the specified mail service",
+    "tags": [
+      "Service Mail > Signatures templates"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "with",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesUploadImage",
+    "functionName": "mailServicesuploadimage",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "POST",
+    "path": "/1/mail_hostings/{service_mail}/signatures/templates/upload",
+    "summary": "Upload image",
+    "description": "Upload an image to prepare for insertion in the template",
+    "tags": [
+      "Service Mail > Signatures templates"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
     "operationId": "Mail/ServicesDeleteDevicesForCurrentUser",
     "functionName": "mailServicesdeletedevicesforcurrentuser",
     "originalOperationId": null,
@@ -14355,6 +12772,16 @@ export const mailOperations: readonly OperationMetadata[] = [
     "queryParameters": [
       {
         "name": "with",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "page",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "per_page",
         "in": "query",
         "required": false
       }
@@ -14679,6 +13106,16 @@ export const mailOperations: readonly OperationMetadata[] = [
         "name": "with",
         "in": "query",
         "required": false
+      },
+      {
+        "name": "page",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "per_page",
+        "in": "query",
+        "required": false
       }
     ],
     "headerParameters": [],
@@ -14832,7 +13269,7 @@ export const mailOperations: readonly OperationMetadata[] = [
     "originalOperationId": null,
     "domain": "mail",
     "method": "GET",
-    "path": "/1/mail_hostings/accesses/webmail/accounts/{account_id}/teams/{team_id}",
+    "path": "/1/mail_hostings/accesses/webmail/accounts/{account}/teams/{team_id}",
     "summary": "List of team accesses for a team",
     "description": "Returns list of team accesses for a team",
     "tags": [
@@ -14841,12 +13278,12 @@ export const mailOperations: readonly OperationMetadata[] = [
     "mutating": false,
     "pathParameters": [
       {
-        "name": "account_id",
+        "name": "team_id",
         "in": "path",
         "required": true
       },
       {
-        "name": "team_id",
+        "name": "account",
         "in": "path",
         "required": true
       }
@@ -14854,6 +13291,16 @@ export const mailOperations: readonly OperationMetadata[] = [
     "queryParameters": [
       {
         "name": "with",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "page",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "per_page",
         "in": "query",
         "required": false
       }
@@ -14868,171 +13315,7 @@ export const mailOperations: readonly OperationMetadata[] = [
     "auth": [
       "bearerAuth"
     ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/get/1/mail_hostings/accesses/webmail/accounts/%7Baccount_id%7D/teams/%7Bteam_id%7D",
-      "operationId": "Mail/ServicesListOfTeamAccessesForATeam",
-      "summary": "List of team accesses for a team",
-      "categoryPath": [
-        "Mail Services",
-        "Mailboxes",
-        "Accesses",
-        "Webmail",
-        "Team"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": true,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [
-        {
-          "name": "countable",
-          "description": "Give the total number of records\n",
-          "values": []
-        },
-        {
-          "name": "paginable",
-          "description": "Group a request's items in pages and define which page you want to display\n",
-          "values": []
-        }
-      ],
-      "parameters": [
-        {
-          "name": "account_id",
-          "in": "path",
-          "required": true,
-          "description": "The unique identifier (ID) of the account to request.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "integer",
-          "schema": {
-            "type": "integer",
-            "example": 90757
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            90757
-          ]
-        },
-        {
-          "name": "team_id",
-          "in": "path",
-          "required": true,
-          "description": "The unique identifier (ID) of the user to request.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "integer",
-          "schema": {
-            "type": "integer",
-            "example": 538
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            538
-          ]
-        },
-        {
-          "name": "with",
-          "in": "query",
-          "required": false,
-          "description": "*Optional* : Allows loading additional data about a resource, which may include related resources.",
-          "style": "form",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "mailbox",
-            "enum": [
-              "mailbox",
-              "ksuite"
-            ]
-          },
-          "enumValues": [
-            "mailbox",
-            "ksuite"
-          ],
-          "values": [
-            "mailbox",
-            "ksuite"
-          ],
-          "examples": [
-            "mailbox"
-          ]
-        },
-        {
-          "name": "return",
-          "in": "query",
-          "required": false,
-          "description": "*Optional* :  If you pass this parameter with the value `total`, then the response will be the number of items in the collection, instead of the items themselves.<br />\nPart of the `total` capacity\n",
-          "style": null,
-          "explode": null,
-          "schemaType": "string",
-          "schema": {
-            "enum": [
-              "total"
-            ],
-            "type": "string",
-            "example": "total"
-          },
-          "enumValues": [
-            "total"
-          ],
-          "values": [],
-          "examples": [
-            "total"
-          ]
-        },
-        {
-          "name": "page",
-          "in": "query",
-          "required": false,
-          "description": "*Optional parameter* that define the page number<br />\nPart of the `pagination` capacity\n",
-          "style": null,
-          "explode": null,
-          "schemaType": "integer",
-          "schema": {
-            "description": "*Optional parameter* that define the page number<br />\nPart of the `pagination` capacity\n",
-            "type": "integer",
-            "default": 1,
-            "example": 79378
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            5,
-            79378
-          ]
-        },
-        {
-          "name": "per_page",
-          "in": "query",
-          "required": false,
-          "description": "*Optional parameter* that define the number of items per page<br />\nPart of the `pagination` capacity\n",
-          "style": null,
-          "explode": null,
-          "schemaType": "integer",
-          "schema": {
-            "description": "*Optional parameter* that define the number of items per page<br />\nPart of the `pagination` capacity\n",
-            "type": "integer",
-            "minimum": 1,
-            "example": 79087
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            10,
-            79087
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200"
-      ]
-    }
+    "docs": null
   },
   {
     "operationId": "Mail/ServicesListOfAccessesForAnAccountAndAUser",
@@ -15040,7 +13323,7 @@ export const mailOperations: readonly OperationMetadata[] = [
     "originalOperationId": null,
     "domain": "mail",
     "method": "GET",
-    "path": "/1/mail_hostings/accesses/webmail/accounts/{account_id}/users/{user_id}",
+    "path": "/1/mail_hostings/accesses/webmail/accounts/{account}/users/{user_id}",
     "summary": "List of accesses for an account and a user",
     "description": "Returns list of accesses for an account and a user",
     "tags": [
@@ -15049,12 +13332,12 @@ export const mailOperations: readonly OperationMetadata[] = [
     "mutating": false,
     "pathParameters": [
       {
-        "name": "account_id",
+        "name": "user_id",
         "in": "path",
         "required": true
       },
       {
-        "name": "user_id",
+        "name": "account",
         "in": "path",
         "required": true
       }
@@ -15062,6 +13345,16 @@ export const mailOperations: readonly OperationMetadata[] = [
     "queryParameters": [
       {
         "name": "with",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "page",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "per_page",
         "in": "query",
         "required": false
       }
@@ -15076,176 +13369,7 @@ export const mailOperations: readonly OperationMetadata[] = [
     "auth": [
       "bearerAuth"
     ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/get/1/mail_hostings/accesses/webmail/accounts/%7Baccount_id%7D/users/%7Buser_id%7D",
-      "operationId": "Mail/ServicesListOfAccessesForAnAccountAndAUser",
-      "summary": "List of accesses for an account and a user",
-      "categoryPath": [
-        "Mail Services",
-        "Mailboxes",
-        "Accesses",
-        "Webmail"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": true,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [
-        {
-          "name": "countable",
-          "description": "Give the total number of records\n",
-          "values": []
-        },
-        {
-          "name": "paginable",
-          "description": "Group a request's items in pages and define which page you want to display\n",
-          "values": []
-        }
-      ],
-      "parameters": [
-        {
-          "name": "account_id",
-          "in": "path",
-          "required": true,
-          "description": "The unique identifier (ID) of the account to request.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "integer",
-          "schema": {
-            "type": "integer",
-            "example": 47702
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            47702
-          ]
-        },
-        {
-          "name": "user_id",
-          "in": "path",
-          "required": true,
-          "description": "The unique identifier (ID) of the user to request.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "integer",
-          "schema": {
-            "type": "integer",
-            "example": 55456
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            55456
-          ]
-        },
-        {
-          "name": "with",
-          "in": "query",
-          "required": false,
-          "description": "*Optional* : Allows loading additional data about a resource, which may include related resources.",
-          "style": "form",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "mailbox",
-            "enum": [
-              "mailbox",
-              "ksuite",
-              "access_rights",
-              "has_multi_password"
-            ]
-          },
-          "enumValues": [
-            "mailbox",
-            "ksuite",
-            "access_rights",
-            "has_multi_password"
-          ],
-          "values": [
-            "mailbox",
-            "ksuite",
-            "access_rights",
-            "has_multi_password"
-          ],
-          "examples": [
-            "mailbox"
-          ]
-        },
-        {
-          "name": "return",
-          "in": "query",
-          "required": false,
-          "description": "*Optional* :  If you pass this parameter with the value `total`, then the response will be the number of items in the collection, instead of the items themselves.<br />\nPart of the `total` capacity\n",
-          "style": null,
-          "explode": null,
-          "schemaType": "string",
-          "schema": {
-            "enum": [
-              "total"
-            ],
-            "type": "string",
-            "example": "total"
-          },
-          "enumValues": [
-            "total"
-          ],
-          "values": [],
-          "examples": [
-            "total"
-          ]
-        },
-        {
-          "name": "page",
-          "in": "query",
-          "required": false,
-          "description": "*Optional parameter* that define the page number<br />\nPart of the `pagination` capacity\n",
-          "style": null,
-          "explode": null,
-          "schemaType": "integer",
-          "schema": {
-            "description": "*Optional parameter* that define the page number<br />\nPart of the `pagination` capacity\n",
-            "type": "integer",
-            "default": 1,
-            "example": 27585
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            5,
-            27585
-          ]
-        },
-        {
-          "name": "per_page",
-          "in": "query",
-          "required": false,
-          "description": "*Optional parameter* that define the number of items per page<br />\nPart of the `pagination` capacity\n",
-          "style": null,
-          "explode": null,
-          "schemaType": "integer",
-          "schema": {
-            "description": "*Optional parameter* that define the number of items per page<br />\nPart of the `pagination` capacity\n",
-            "type": "integer",
-            "minimum": 1,
-            "example": 57757
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            10,
-            57757
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200"
-      ]
-    }
+    "docs": null
   },
   {
     "operationId": "Mail/ServicesDeleteAccessToAMailboxForTheCurrentUser",
@@ -15395,6 +13519,546 @@ export const mailOperations: readonly OperationMetadata[] = [
       ],
       "responseStatuses": [
         "200",
+        "404"
+      ]
+    }
+  },
+  {
+    "operationId": "Mail/ServicesCheckRightOnSeveralMailboxes",
+    "functionName": "mailServicescheckrightonseveralmailboxes",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "POST",
+    "path": "/1/mail_hostings/mailboxes/permissions/check",
+    "summary": "Check right on several mailboxes",
+    "description": "User check if the user has the named right across all the specified mailboxes",
+    "tags": [
+      "Mailboxes > Accesses > Webmail"
+    ],
+    "mutating": true,
+    "pathParameters": [],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Mail/ServicesListMailboxAliasesV2",
+    "functionName": "mailServiceslistmailboxaliasesv2",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "GET",
+    "path": "/2/mail_hostings/{service_mail}/mailboxes/{mailbox}/aliases",
+    "summary": "List mailbox aliases",
+    "description": "Returns list of aliases for the mailbox specified",
+    "tags": [
+      "Mailboxes > Aliases"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "mailbox",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "search",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": {
+      "url": "https://developer.infomaniak.com/docs/api/get/2/mail_hostings/%7Bservice_mail%7D/mailboxes/%7Bmailbox%7D/aliases",
+      "operationId": "Mail/ServicesListMailboxAliasesV2",
+      "summary": "List mailbox aliases",
+      "categoryPath": [
+        "Mail Services",
+        "Mailboxes",
+        "Aliases"
+      ],
+      "staff": false,
+      "beta": false,
+      "publicCloud": false,
+      "paginable": true,
+      "sortable": true,
+      "authUser": true,
+      "version": 2,
+      "capabilities": [
+        {
+          "name": "countable",
+          "description": "Give the total number of records\n",
+          "values": []
+        },
+        {
+          "name": "paginable",
+          "description": "Group a request's items in pages and define which page you want to display\n",
+          "values": []
+        },
+        {
+          "name": "sortable",
+          "description": "",
+          "values": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "service_mail",
+          "in": "path",
+          "required": true,
+          "description": "The unique identifier (ID) of the mail hosting to request.",
+          "style": "simple",
+          "explode": true,
+          "schemaType": "integer",
+          "schema": {
+            "type": "integer",
+            "example": 78163
+          },
+          "enumValues": [],
+          "values": [],
+          "examples": [
+            78163
+          ]
+        },
+        {
+          "name": "mailbox",
+          "in": "path",
+          "required": true,
+          "description": "The username (that is the part before the @) of the email address you want to request.",
+          "style": "simple",
+          "explode": true,
+          "schemaType": "string",
+          "schema": {
+            "type": "string",
+            "example": "example"
+          },
+          "enumValues": [],
+          "values": [],
+          "examples": [
+            "example"
+          ]
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "required": false,
+          "description": "",
+          "style": "form",
+          "explode": true,
+          "schemaType": "string",
+          "schema": {
+            "title": "search",
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string",
+            "example": "example"
+          },
+          "enumValues": [],
+          "values": [],
+          "examples": [
+            "example"
+          ]
+        },
+        {
+          "name": "return",
+          "in": "query",
+          "required": false,
+          "description": "*Optional* :  If you pass this parameter with the value `total`, then the response will be the number of items in the collection, instead of the items themselves.<br />\nPart of the `total` capacity\n",
+          "style": null,
+          "explode": null,
+          "schemaType": "string",
+          "schema": {
+            "enum": [
+              "total"
+            ],
+            "type": "string",
+            "example": "total"
+          },
+          "enumValues": [
+            "total"
+          ],
+          "values": [],
+          "examples": [
+            "total"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "description": "*Optional parameter* that define the page number<br />\nPart of the `pagination` capacity\n",
+          "style": null,
+          "explode": null,
+          "schemaType": "integer",
+          "schema": {
+            "description": "*Optional parameter* that define the page number<br />\nPart of the `pagination` capacity\n",
+            "type": "integer",
+            "default": 1,
+            "example": 45533
+          },
+          "enumValues": [],
+          "values": [],
+          "examples": [
+            5,
+            45533
+          ]
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "required": false,
+          "description": "*Optional parameter* that define the number of items per page<br />\nPart of the `pagination` capacity\n",
+          "style": null,
+          "explode": null,
+          "schemaType": "integer",
+          "schema": {
+            "description": "*Optional parameter* that define the number of items per page<br />\nPart of the `pagination` capacity\n",
+            "type": "integer",
+            "minimum": 1,
+            "example": 39712
+          },
+          "enumValues": [],
+          "values": [],
+          "examples": [
+            10,
+            39712
+          ]
+        },
+        {
+          "name": "order_by",
+          "in": "query",
+          "required": false,
+          "description": "*Optional parameter* that define the field used for sorting<br />\nPart of the `sort` capacity\n",
+          "style": "form",
+          "explode": false,
+          "schemaType": null,
+          "schema": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "enumValues": [],
+          "values": [],
+          "examples": [
+            "id"
+          ]
+        },
+        {
+          "name": "order",
+          "in": "query",
+          "required": false,
+          "description": "*Optional parameter* that define the default sort order<br />\nPart of the `sort` capacity\n",
+          "style": null,
+          "explode": null,
+          "schemaType": "string",
+          "schema": {
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "type": "string",
+            "default": "asc",
+            "example": "asc"
+          },
+          "enumValues": [
+            "asc",
+            "desc"
+          ],
+          "values": [],
+          "examples": [
+            "asc"
+          ]
+        },
+        {
+          "name": "order_for",
+          "in": "query",
+          "required": false,
+          "description": "*Optional parameter* that define the sorting order for a field<br />\nBy default **order** is used<br />\nPart of the `sort` capacity\n",
+          "style": "deepObject",
+          "explode": true,
+          "schemaType": "object",
+          "schema": {
+            "description": "*Optional parameter* that define the sorting order for a field<br />\nBy default **order** is used<br />\nPart of the `sort` capacity\n",
+            "type": "object",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "example": "desc"
+          },
+          "enumValues": [
+            "asc",
+            "desc"
+          ],
+          "values": [],
+          "examples": [
+            {
+              "id": "asc"
+            },
+            "desc"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200"
+      ]
+    }
+  },
+  {
+    "operationId": "Mail/ServicesCreateMailboxAliasesV2",
+    "functionName": "mailServicescreatemailboxaliasesv2",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "POST",
+    "path": "/2/mail_hostings/{service_mail}/mailboxes/{mailbox}/aliases",
+    "summary": "Create mailbox aliases",
+    "description": "Create an alias for the mailbox specified",
+    "tags": [
+      "Mailboxes > Aliases"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "mailbox",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": {
+      "url": "https://developer.infomaniak.com/docs/api/post/2/mail_hostings/%7Bservice_mail%7D/mailboxes/%7Bmailbox%7D/aliases",
+      "operationId": "Mail/ServicesCreateMailboxAliasesV2",
+      "summary": "Create mailbox aliases",
+      "categoryPath": [
+        "Mail Services",
+        "Mailboxes",
+        "Aliases"
+      ],
+      "staff": false,
+      "beta": false,
+      "publicCloud": false,
+      "paginable": null,
+      "sortable": null,
+      "authUser": true,
+      "version": 2,
+      "capabilities": [],
+      "parameters": [
+        {
+          "name": "service_mail",
+          "in": "path",
+          "required": true,
+          "description": "The unique identifier (ID) of the mail hosting to request.",
+          "style": "simple",
+          "explode": true,
+          "schemaType": "integer",
+          "schema": {
+            "type": "integer",
+            "example": 26993
+          },
+          "enumValues": [],
+          "values": [],
+          "examples": [
+            26993
+          ]
+        },
+        {
+          "name": "mailbox",
+          "in": "path",
+          "required": true,
+          "description": "The username (that is the part before the @) of the email address you want to request.",
+          "style": "simple",
+          "explode": true,
+          "schemaType": "string",
+          "schema": {
+            "type": "string",
+            "example": "example"
+          },
+          "enumValues": [],
+          "values": [],
+          "examples": [
+            "example"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "201",
+        "401",
+        "403",
+        "404",
+        "409",
+        "422",
+        "500"
+      ]
+    }
+  },
+  {
+    "operationId": "Mail/ServicesDeleteMailboxAliasesV2",
+    "functionName": "mailServicesdeletemailboxaliasesv2",
+    "originalOperationId": null,
+    "domain": "mail",
+    "method": "DELETE",
+    "path": "/2/mail_hostings/{service_mail}/mailboxes/{mailbox}/aliases/{alias}",
+    "summary": "Delete mailbox aliases",
+    "description": "Delete an alias for the mailbox specified",
+    "tags": [
+      "Mailboxes > Aliases"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "service_mail",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "alias",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "mailbox",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": {
+      "url": "https://developer.infomaniak.com/docs/api/delete/2/mail_hostings/%7Bservice_mail%7D/mailboxes/%7Bmailbox%7D/aliases/%7Balias%7D",
+      "operationId": "Mail/ServicesDeleteMailboxAliasesV2",
+      "summary": "Delete mailbox aliases",
+      "categoryPath": [
+        "Mail Services",
+        "Mailboxes",
+        "Aliases"
+      ],
+      "staff": false,
+      "beta": false,
+      "publicCloud": false,
+      "paginable": null,
+      "sortable": null,
+      "authUser": true,
+      "version": 2,
+      "capabilities": [],
+      "parameters": [
+        {
+          "name": "service_mail",
+          "in": "path",
+          "required": true,
+          "description": "The unique identifier (ID) of the mail hosting to request.",
+          "style": "simple",
+          "explode": true,
+          "schemaType": "integer",
+          "schema": {
+            "type": "integer",
+            "example": 28756
+          },
+          "enumValues": [],
+          "values": [],
+          "examples": [
+            28756
+          ]
+        },
+        {
+          "name": "alias",
+          "in": "path",
+          "required": true,
+          "description": "The alias to remove.",
+          "style": "simple",
+          "explode": true,
+          "schemaType": "string",
+          "schema": {
+            "type": "string",
+            "example": "example"
+          },
+          "enumValues": [],
+          "values": [],
+          "examples": [
+            "example"
+          ]
+        },
+        {
+          "name": "mailbox",
+          "in": "path",
+          "required": true,
+          "description": "",
+          "style": "simple",
+          "explode": true,
+          "schemaType": "string",
+          "schema": {
+            "type": "string",
+            "example": "example"
+          },
+          "enumValues": [],
+          "values": [],
+          "examples": [
+            "example"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "403",
         "404"
       ]
     }

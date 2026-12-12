@@ -14,10 +14,10 @@ import {
 describe("operation catalog", () => {
   it("lists generated domains and operations", () => {
     expect(listDomains()).toHaveLength(17);
-    expect(listDomains()).toContainEqual({ domain: "kdrive", operationCount: 188 });
-    expect(listOperations()).toHaveLength(1429);
+    expect(listDomains()).toContainEqual({ domain: "kdrive", operationCount: 192 });
+    expect(listOperations()).toHaveLength(1634);
     expect(operationCatalog.listDomains()).toBe(listDomains());
-    expect(operationCatalog.listOperations()).toHaveLength(1429);
+    expect(operationCatalog.listOperations()).toHaveLength(1634);
   });
 
   it("filters operations by domain, domains, method, mutating flag, and deprecated flag", () => {
@@ -48,7 +48,7 @@ describe("operation catalog", () => {
       "Mail_ServicesUpdateAMailbox_patch_1_mail_hostings_mail_hosting_id_mailboxes_mailbox_name",
     ]);
     expect(docsUrlMatches.map((operation) => operation.operationId)).toEqual(["get_1_kmeet_rooms_room_id_settings"]);
-    expect(emptySearch).toHaveLength(1429);
+    expect(emptySearch).toHaveLength(1634);
   });
 
   it("gets and describes operations by normalized operation ID", () => {
