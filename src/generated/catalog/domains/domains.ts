@@ -685,6 +685,156 @@ export const domainsOperations: readonly OperationMetadata[] = [
     "docs": null
   },
   {
+    "operationId": "Domain/&/ZoneCreateEmailContactVerificationRequestV2",
+    "functionName": "domainZonecreateemailcontactverificationrequestv2",
+    "originalOperationId": null,
+    "domain": "domains",
+    "method": "POST",
+    "path": "/2/domains/accounts/{account}/contacts/emails/verifications",
+    "summary": "Create Email Contact Verification Request",
+    "description": "Create an email contact verification request",
+    "tags": [
+      "Domain > Contact > Verification"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "account",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Domain/&/ZoneResendEmailContactVerificationRequestV2",
+    "functionName": "domainZoneresendemailcontactverificationrequestv2",
+    "originalOperationId": null,
+    "domain": "domains",
+    "method": "POST",
+    "path": "/2/domains/accounts/{account}/contacts/emails/verifications/{uuid}/resend",
+    "summary": "Resend Email Contact Verification Request",
+    "description": "Resend an email contact verification request from uuid",
+    "tags": [
+      "Domain > Contact > Verification"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "account",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "uuid",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Domain/&/ZoneVerifyEmailContactVerificationRequestV2",
+    "functionName": "domainZoneverifyemailcontactverificationrequestv2",
+    "originalOperationId": null,
+    "domain": "domains",
+    "method": "POST",
+    "path": "/2/domains/accounts/{account}/contacts/emails/verifications/{uuid}/verify",
+    "summary": "Verify Email Contact Verification Request",
+    "description": "Verify an email contact verification request with a token",
+    "tags": [
+      "Domain > Contact > Verification"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "account",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "uuid",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Domain/&/ZoneCreatePhoneContactVerificationRequestV2",
+    "functionName": "domainZonecreatephonecontactverificationrequestv2",
+    "originalOperationId": null,
+    "domain": "domains",
+    "method": "POST",
+    "path": "/2/domains/accounts/{account}/contacts/phones/verifications",
+    "summary": "Create Phone Contact Verification Request",
+    "description": "Create a phone contact verification request",
+    "tags": [
+      "Domain > Contact > Verification"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "account",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
     "operationId": "Domain/&/ZoneCreateDomainV2",
     "functionName": "domainZonecreatedomainv2",
     "originalOperationId": null,
@@ -1330,6 +1480,11 @@ export const domainsOperations: readonly OperationMetadata[] = [
     "pathParameters": [],
     "queryParameters": [
       {
+        "name": "with",
+        "in": "query",
+        "required": false
+      },
+      {
         "name": "account_id",
         "in": "query",
         "required": false
@@ -1351,6 +1506,11 @@ export const domainsOperations: readonly OperationMetadata[] = [
       },
       {
         "name": "order_dir",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "resale_status",
         "in": "query",
         "required": false
       },
@@ -2213,6 +2373,11 @@ export const domainsOperations: readonly OperationMetadata[] = [
         "name": "groups",
         "in": "query",
         "required": false
+      },
+      {
+        "name": "search",
+        "in": "query",
+        "required": false
       }
     ],
     "headerParameters": [],
@@ -2940,6 +3105,41 @@ export const domainsOperations: readonly OperationMetadata[] = [
         "404"
       ]
     }
+  },
+  {
+    "operationId": "Domain/&/ZoneFlatifyZoneV2",
+    "functionName": "domainZoneflatifyzonev2",
+    "originalOperationId": null,
+    "domain": "domains",
+    "method": "POST",
+    "path": "/2/zones/{zone}/flatify",
+    "summary": "Flatify zone",
+    "description": "Flatify a given zone<br/>\nMove all records of the delegated sub zones to the root of the given zone, then delete the delegated sub zones.\nOnly the sub zones given in the sub_zones payload, with their own sub zones, are flatified when provided",
+    "tags": [
+      "Zone"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "zone",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
   },
   {
     "operationId": "Domain/&/ZoneListDnsRecordsV2",

@@ -1,6 +1,7 @@
 import { listDomains } from "../catalog/operation-catalog.js";
 import { InfomaniakError } from "../client/errors.js";
 import type { MailDraftPayload, MailMoveMessagesPayload } from "../client/mail-application.js";
+import { mailAliasActions } from "./mail-alias-actions.js";
 import {
   booleanParam,
   buildUploadFileRequest,
@@ -350,6 +351,16 @@ const staticActions: readonly DomainActionDefinition[] = [
     description: "Verify one kDrive drive identifier and read its metadata.",
     input: [field("drive_id", "number", true, "Drive identifier.")],
     buildRequest: (input, signal) => withSignal({ path: { drive_id: requiredInteger(input, "drive_id") } }, signal),
+  }),
+  operationAction({
+    domain: "kdrive",
+    action: "getFileHash",
+    operationId: "kDriveHashV3",
+    summary: "Read a kDrive file content hash.",
+    description: "Read the hash and nullable multipart chunk size using the kDrive v3 route.",
+    input: [field("drive_id", "number", true, "Drive identifier."), field("file_id", "number", true, "File identifier.")],
+    buildRequest: (input, signal) =>
+      withSignal({ path: { drive_id: requiredInteger(input, "drive_id"), file_id: requiredInteger(input, "file_id") } }, signal),
   }),
   operationAction({
     domain: "kdrive",
@@ -920,7 +931,7 @@ const staticActions: readonly DomainActionDefinition[] = [
   }),
 ];
 
-const domainActions = Object.freeze([...staticActions, ...discoveryActions()].sort((left, right) => left.id.localeCompare(right.id)));
+const domainActions = Object.freeze([...staticActions, ...mailAliasActions, ...discoveryActions()].sort((left, right) => left.id.localeCompare(right.id)));
 const actionById = new Map(domainActions.map((action) => [action.id, action]));
 const actionDomains = new Set(listDomains().map((domain) => domain.domain));
 
