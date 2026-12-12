@@ -9,7 +9,7 @@ This is an unofficial community project and is not affiliated with Infomaniak.
 ## Highlights
 
 - TypeScript-first SDK for Node.js 22+ and ESM.
-- Generated coverage for all 1,429 operations in the committed Infomaniak OpenAPI spec.
+- Generated coverage for all 1,634 operations in the committed Infomaniak OpenAPI spec.
 - Domain clients for `kdrive`, `mail`, `kchat`, `newsletter`, `publicCloud`, `video`, `vod`, `radio`, `domains`, `account`, `profile`, `ai`, `kmeet`, `swissBackup`, `urlShortener`, `etickets`, and shared `core` operations.
 - Searchable operation catalog with docs-enriched metadata from a committed Infomaniak Developer Portal snapshot.
 - Resource discovery helpers for common opaque IDs such as kDrive drive IDs.
@@ -128,6 +128,10 @@ const directory = await client.workflows.run({
 
 File integrity and mailbox alias workflows use the current public routes. Use `kdrive/getFileHash` with `drive_id` and `file_id` to read the v3 hash and nullable multipart chunk size. Use `mail/listMailboxAliases`, `mail/createMailboxAlias`, and `mail/deleteMailboxAlias` with `service_mail` and `mailbox`. Listing accepts `page`, `per_page`, and `search`. Create and delete also require `alias`.
 
+Use `mail/listDeliveryLogs` with `service_mail`, the mailbox username, `direction` (`sent` or `received`), and the `start_at` and `end_at` Unix timestamps in seconds. It checks access before fetching one page. `mail/listEmailSnippets` reads a page of saved snippets for the same mailbox.
+
+Other read workflows include `core/searchFaqs`, `core/getFaq`, FAQ discovery by service slug, account-wide Public Cloud and S3 inventory, S3 region and pricing catalogs, Media Converter packs and account inventory, `account/listTeamUserRoles`, and kDrive category and activity lists. Use `client.workflows.listActions()` to discover them and `client.workflows.describeAction()` to see their inputs.
+
 Workflow actions are intentionally small and typed. Each action exposes required inputs, operation IDs, and mutating metadata. Actions may call generated OpenAPI operations, the reviewed `mail.application` surface, or SDK discovery helpers, but they still use the same injected `fetch` and no-network test rules as the rest of the SDK.
 
 ## Mail Application API
@@ -227,7 +231,7 @@ npm run check:docs
 
 ## Testing
 
-Tests and CI must not perform real network calls. Runtime HTTP goes through injected or mocked `fetch`.
+Unit tests and CI run offline. Runtime HTTP goes through injected or mocked `fetch`.
 
 ```bash
 npm run check:no-network
@@ -243,6 +247,15 @@ The full release gate is:
 ```bash
 npm run ci
 ```
+
+To run read-only integration checks from a source checkout, set an authorized `INFOMANIAK_TOKEN` and invoke the live smoke runner explicitly.
+
+```bash
+npm run smoke:live
+npm run smoke:live -- mail
+```
+
+The optional group is `mail`, `faq`, `cloud`, `account`, or `kdrive`. The runner discovers fixtures visible to the token and checks response shapes without printing identifiers or payloads. The Mail group also runs delivery-log listing through the OpenClaw workflow tool.
 
 ## Security
 
