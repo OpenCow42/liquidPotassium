@@ -4,19 +4,19 @@ import type { DomainMetadata } from "./types.js";
 export const domains = [
   {
     "domain": "account",
-    "operationCount": 38
+    "operationCount": 43
   },
   {
     "domain": "ai",
-    "operationCount": 16
+    "operationCount": 17
   },
   {
     "domain": "core",
-    "operationCount": 23
+    "operationCount": 28
   },
   {
     "domain": "domains",
-    "operationCount": 36
+    "operationCount": 41
   },
   {
     "domain": "etickets",
@@ -28,7 +28,7 @@ export const domains = [
   },
   {
     "domain": "kdrive",
-    "operationCount": 188
+    "operationCount": 192
   },
   {
     "domain": "kmeet",
@@ -36,23 +36,23 @@ export const domains = [
   },
   {
     "domain": "mail",
-    "operationCount": 125
+    "operationCount": 144
   },
   {
     "domain": "newsletter",
-    "operationCount": 77
+    "operationCount": 78
   },
   {
     "domain": "profile",
-    "operationCount": 20
+    "operationCount": 18
   },
   {
     "domain": "publicCloud",
-    "operationCount": 74
+    "operationCount": 126
   },
   {
     "domain": "radio",
-    "operationCount": 157
+    "operationCount": 206
   },
   {
     "domain": "swissBackup",
@@ -68,6 +68,6 @@ export const domains = [
   },
   {
     "domain": "vod",
-    "operationCount": 364
+    "operationCount": 430
   }
 ] as const satisfies readonly DomainMetadata[];

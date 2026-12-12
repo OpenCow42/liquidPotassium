@@ -5,12 +5,12 @@ export const aiOperations: readonly OperationMetadata[] = [
   {
     "operationId": "AI/ToolsListAllYourLLMAPI",
     "functionName": "aiToolslistallyourllmapi",
-    "originalOperationId": null,
+    "originalOperationId": "AI/ServicesListAllProducts",
     "domain": "ai",
     "method": "GET",
     "path": "/1/ai",
-    "summary": "List all your LLM API",
-    "description": "List all AI products where you have a technical right",
+    "summary": "List all products",
+    "description": "List all the *AI Services* products to which you have access.",
     "tags": [
       "Product management"
     ],
@@ -50,7 +50,7 @@ export const aiOperations: readonly OperationMetadata[] = [
   {
     "operationId": "AI/ToolsListAllConsumptions",
     "functionName": "aiToolslistallconsumptions",
-    "originalOperationId": null,
+    "originalOperationId": "AI/ServicesListAllConsumptions",
     "domain": "ai",
     "method": "GET",
     "path": "/1/ai/{product_id}/consumptions",
@@ -67,7 +67,23 @@ export const aiOperations: readonly OperationMetadata[] = [
         "required": true
       }
     ],
-    "queryParameters": [],
+    "queryParameters": [
+      {
+        "name": "page",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "perPage",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "return",
+        "in": "query",
+        "required": false
+      }
+    ],
     "headerParameters": [],
     "cookieParameters": [],
     "requestContentTypes": [],
@@ -338,12 +354,12 @@ export const aiOperations: readonly OperationMetadata[] = [
   {
     "operationId": "AI/ToolsCustomizingRealisticHumanPhotos",
     "functionName": "aiToolscustomizingrealistichumanphotos",
-    "originalOperationId": null,
+    "originalOperationId": "AI/ServicesCustomizingRealisticHumanPhotos",
     "domain": "ai",
     "method": "POST",
     "path": "/1/ai/{product_id}/images/generations/photo_maker",
     "summary": "Customizing Realistic Human Photos",
-    "description": "To stylize the image, make sure to use the **class word** corresponding to the image you want to customize,\nfollowed by the **trigger word** `img`, for instance:<br>\n• man img<br>\n• woman img<br>\n• girl img<br>\n<br>\nExample prompt:<br>\n&gt; *Instagram photo, portrait photo of a woman img, colorful, perfect face, natural skin, hard shadows, film grain*\n<br><br>\nUpload the images of the individual you wish to customize.<br>\nWhile a single image is sufficient, providing additional images can yield better results.<br>\nMake sure that the face occupies the majority of the uploaded image.<br>",
+    "description": "To stylize the image, make sure to use the **class word** corresponding to the image you want to customize,\nfollowed by the **trigger word** `img`, for instance:<br>\n• man img<br>\n• woman img<br>\n• girl img<br>\n<br>\nExample prompt:<br>\n&gt; *Instagram photo, portrait photo of a woman img, colorful, perfect face, natural skin, hard shadows, film grain*\n<br><br>\nUpload the images of the individual you wish to customize.<br>\nWhile a single image is sufficient, providing additional images can yield better results.<br>\nMake sure that the face occupies the majority of the uploaded image.<br>\n<br><br>\nYou can get the rate-limit level of each of your products with the `rate_limit.image` field of [GET `/1/ai`](/docs/api/get/1/ai).<br>\nThe effective limit and the remaining requests are also returned in the `X-RateLimit-Limit` and `X-RateLimit-Remaining` response headers of each call.<br>\nOnce the rate-limit has been reached, a **429 Too Many Requests** is returned and the header `Retry-After` gives the number of seconds to wait before being allowed to make requests again.",
     "tags": [
       "Usage > V1 > Images"
     ],
@@ -412,12 +428,12 @@ export const aiOperations: readonly OperationMetadata[] = [
   {
     "operationId": "AI/ToolsCreateTranscription",
     "functionName": "aiToolscreatetranscription",
-    "originalOperationId": null,
+    "originalOperationId": "AI/ServicesCreateTranscription",
     "domain": "ai",
     "method": "POST",
     "path": "/1/ai/{product_id}/openai/audio/transcriptions",
     "summary": "Create transcription",
-    "description": "Transcribes audio into the input language.\n<br>\nThe input format is the same as OpenAI,\nsee the [OpenAI documentation](https://platform.openai.com/docs/api-reference/audio/createTranscription).\n<br>\nThis route is asynchronous, use<br>\n• [GET `/1/ai/{product_id}/results/{batch_id}`](/docs/api/get/1/ai/{product_id}/results/{batch_id}) to get the result<br>\n• [GET `/1/ai/{product_id}/results/{batch_id}/download`](/docs/api/get/1/ai/{product_id}/results/{batch_id}/download) to download the output once done<br>",
+    "description": "Transcribes audio into the input language.\n<br>\nThe input format is the same as OpenAI,\nsee the [OpenAI documentation](https://platform.openai.com/docs/api-reference/audio/createTranscription).\n<br>\nThis route is asynchronous, use<br>\n• [GET `/1/ai/{product_id}/results/{batch_id}`](/docs/api/get/1/ai/{product_id}/results/{batch_id}) to get the result<br>\n• [GET `/1/ai/{product_id}/results/{batch_id}/download`](/docs/api/get/1/ai/{product_id}/results/{batch_id}/download) to download the output once done<br>\n<br><br>\nYou can get the rate-limit level of each of your products with the `rate_limit.stt` field of [GET `/1/ai`](/docs/api/get/1/ai).<br>\nThe effective limit and the remaining requests are also returned in the `X-RateLimit-Limit` and `X-RateLimit-Remaining` response headers of each call.<br>\nOnce the rate-limit has been reached, a **429 Too Many Requests** is returned and the header `Retry-After` gives the number of seconds to wait before being allowed to make requests again.",
     "tags": [
       "Usage > V1 > OpenAI-compatible"
     ],
@@ -484,88 +500,14 @@ export const aiOperations: readonly OperationMetadata[] = [
     }
   },
   {
-    "operationId": "AI/ToolsCreateChatCompletiondeprecated",
-    "functionName": "aiToolscreatechatcompletiondeprecated",
-    "originalOperationId": null,
-    "domain": "ai",
-    "method": "POST",
-    "path": "/1/ai/{product_id}/openai/chat/completions",
-    "summary": "Create chat completion (deprecated)",
-    "description": "**Deprecated route:** please use the new full OpenAI-compliant route\n[POST `/2/ai/{product_id}/openai/v1/chat/completions`](/docs/api/post/2/ai/%7Bproduct_id%7D/openai/v1/chat/completions)\n<br><br>\nCreates a model response for the given chat conversation.<br>\nThe input and output format are the same as OpenAI API.\n<br><br>\nSupported language are: English, German, Spanish, French, Italian. And limited capabilities in Portuguese, Polish, Dutch, Romanian, Czech, Swedish.\n<br><br>\nBy default, the number of requests per minute is rate limited.\nIf you wish to know the rate limite or increase this limit, please contact our support team for assistance.\n<br><br>\nSome models are in **beta** and may being subject to changes,\nuse [GET `/1/ai/models`](/docs/api/get/1/ai/models) to check what model are in **beta**\nand see our [General Terms and Conditions](https://www.infomaniak.com/gtl/rgpd.documents).",
-    "tags": [
-      "Usage > V1 > OpenAI-compatible"
-    ],
-    "mutating": true,
-    "pathParameters": [
-      {
-        "name": "product_id",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [
-      "application/json"
-    ],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": true,
-    "auth": [],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/post/1/ai/%7Bproduct_id%7D/openai/chat/completions",
-      "operationId": "AI/ToolsCreateChatCompletiondeprecated",
-      "summary": "Create chat completion (deprecated)",
-      "categoryPath": [
-        "AI Tools",
-        "Usage",
-        "V1",
-        "OpenAI-compatible"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "product_id",
-          "in": "path",
-          "required": true,
-          "description": "*AI Tools* product identifier: use [GET `/1/ai`](/docs/api/get/1/ai) to retrieve your product identifier.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "integer",
-          "schema": {
-            "type": "integer",
-            "example": 88721
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            88721
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200"
-      ]
-    }
-  },
-  {
     "operationId": "AI/ToolsCreateImage",
     "functionName": "aiToolscreateimage",
-    "originalOperationId": null,
+    "originalOperationId": "AI/ServicesCreateImage",
     "domain": "ai",
     "method": "POST",
     "path": "/1/ai/{product_id}/openai/images/generations",
     "summary": "Create image",
-    "description": "Creates an image given a prompt.<br>\nThis route is mostly OpenAI-compliant, see the [OpenAI documentation](https://platform.openai.com/docs/api-reference/images/create).<br>\nSupports English primarily, with limited understanding of French (FR), German (DE), Spanish (ES), and Italian (IT).",
+    "description": "Creates an image given a prompt.<br>\nThis route is mostly OpenAI-compliant, see the [OpenAI documentation](https://platform.openai.com/docs/api-reference/images/create).<br>\nSupports English primarily, with limited understanding of French (FR), German (DE), Spanish (ES), and Italian (IT).\n<br><br>\nYou can get the rate-limit level of each of your products with the `rate_limit.image` field of [GET `/1/ai`](/docs/api/get/1/ai).<br>\nThe effective limit and the remaining requests are also returned in the `X-RateLimit-Limit` and `X-RateLimit-Remaining` response headers of each call.<br>\nOnce the rate-limit has been reached, a **429 Too Many Requests** is returned and the header `Retry-After` gives the number of seconds to wait before being allowed to make requests again.",
     "tags": [
       "Usage > V1 > OpenAI-compatible"
     ],
@@ -634,7 +576,7 @@ export const aiOperations: readonly OperationMetadata[] = [
   {
     "operationId": "AI/ToolsListModelsdeprecated",
     "functionName": "aiToolslistmodelsdeprecated",
-    "originalOperationId": null,
+    "originalOperationId": "AI/ServicesListModelsdeprecated",
     "domain": "ai",
     "method": "GET",
     "path": "/1/ai/{product_id}/openai/models",
@@ -704,83 +646,9 @@ export const aiOperations: readonly OperationMetadata[] = [
     }
   },
   {
-    "operationId": "AI/ToolsCreateEmbeddingsdeprecated",
-    "functionName": "aiToolscreateembeddingsdeprecated",
-    "originalOperationId": null,
-    "domain": "ai",
-    "method": "POST",
-    "path": "/1/ai/{product_id}/openai/v1/embeddings",
-    "summary": "Create embeddings (deprecated)",
-    "description": "**Deprecated route:** please use the new full OpenAI-compliant route\n[POST `/2/ai/{product_id}/openai/v1/embeddings`](/docs/api/post/2/ai/{product_id}/openai/v1/embeddings)\n<br><br>\nSome models are in **beta** and may being subject to changes,\nuse [GET `/1/ai/models`](/docs/api/get/1/ai/models) to check what model are in **beta**\nand see our [General Terms and Conditions](https://www.infomaniak.com/gtl/rgpd.documents).",
-    "tags": [
-      "Usage > V1 > OpenAI-compatible"
-    ],
-    "mutating": true,
-    "pathParameters": [
-      {
-        "name": "product_id",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [
-      "application/json"
-    ],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": true,
-    "auth": [],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/post/1/ai/%7Bproduct_id%7D/openai/v1/embeddings",
-      "operationId": "AI/ToolsCreateEmbeddingsdeprecated",
-      "summary": "Create embeddings (deprecated)",
-      "categoryPath": [
-        "AI Tools",
-        "Usage",
-        "V1",
-        "OpenAI-compatible"
-      ],
-      "staff": false,
-      "beta": false,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "product_id",
-          "in": "path",
-          "required": true,
-          "description": "*AI Tools* product identifier: use [GET `/1/ai`](/docs/api/get/1/ai) to retrieve your product identifier.",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "integer",
-          "schema": {
-            "type": "integer",
-            "example": 89841
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            89841
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200"
-      ]
-    }
-  },
-  {
     "operationId": "AI/ToolsGetTheResultOfAnAsyncModelBatch",
     "functionName": "aiToolsgettheresultofanasyncmodelbatch",
-    "originalOperationId": null,
+    "originalOperationId": "AI/ServicesGetTheResultOfAnAsyncModelBatch",
     "domain": "ai",
     "method": "GET",
     "path": "/1/ai/{product_id}/results/{batch_id}",
@@ -874,7 +742,7 @@ export const aiOperations: readonly OperationMetadata[] = [
   {
     "operationId": "AI/ToolsDownloadTheOutputResultOfAnAsyncModelBatch",
     "functionName": "aiToolsdownloadtheoutputresultofanasyncmodelbatch",
-    "originalOperationId": null,
+    "originalOperationId": "AI/ServicesDownloadTheOutputResultOfAnAsyncModelBatch",
     "domain": "ai",
     "method": "GET",
     "path": "/1/ai/{product_id}/results/{batch_id}/download",
@@ -968,7 +836,7 @@ export const aiOperations: readonly OperationMetadata[] = [
   {
     "operationId": "AI/ToolsListModels",
     "functionName": "aiToolslistmodels",
-    "originalOperationId": null,
+    "originalOperationId": "AI/ServicesListModels",
     "domain": "ai",
     "method": "GET",
     "path": "/1/ai/models",
@@ -979,7 +847,28 @@ export const aiOperations: readonly OperationMetadata[] = [
     ],
     "mutating": false,
     "pathParameters": [],
-    "queryParameters": [],
+    "queryParameters": [
+      {
+        "name": "has_endpoint",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "has_endpoint_contains",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "name_contains",
+        "in": "query",
+        "required": false
+      }
+    ],
     "headerParameters": [],
     "cookieParameters": [],
     "requestContentTypes": [],
@@ -1108,14 +997,109 @@ export const aiOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "AI/ServicesCreateMessageV2",
+    "functionName": "aiServicescreatemessagev2",
+    "originalOperationId": null,
+    "domain": "ai",
+    "method": "POST",
+    "path": "/2/ai/{product_id}/anthropic/v1/messages",
+    "summary": "Create message",
+    "description": "Anthropic (Claude) compatible endpoint to create a message, see the [Claude documentation](https://platform.claude.com/docs/en/api/messages/create).\n<br><br>\nList of models available on this endpoint could be retrieved with<br>\n• [GET `/2/ai/{product_id}/anthropic/v1/models`](/docs/api/get/2/ai/{product_id}/anthropic/v1/models) (Anthropic-compatible endpoint)<br>\n• [GET `/1/ai/models?with=endpoints&has_endpoint=post/2/ai/{product_id}/anthropic/v1/messages`](/docs/api/get/1/ai/models) (Infomaniak-specific endpoint with more information: pricing, endpoints, etc.)<br>\n<br><br>\nSome models are in **beta** and may be subject to changes,\nuse [GET `/1/ai/models`](/docs/api/get/1/ai/models) to check which models are in **beta**\nand see our [General Terms and Conditions](https://www.infomaniak.com/gtl/rgpd.documents).\n<br><br>\nYou can get the rate-limit level of each of your products with the `rate_limit.llm` field of [GET `/1/ai`](/docs/api/get/1/ai).<br>\nThe effective limit and the remaining requests are also returned in the `X-RateLimit-Limit` and `X-RateLimit-Remaining` response headers of each call.<br>\nOnce the rate-limit has been reached, a **429 Too Many Requests** is returned and the header `Retry-After` gives the number of seconds to wait before being allowed to make requests again.",
+    "tags": [
+      "Usage > V2 > Anthropic-compatible"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "product_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
+    "operationId": "get_2_ai_product_id_anthropic_v1_models",
+    "functionName": "get2AiProductIdAnthropicV1Models",
+    "originalOperationId": null,
+    "domain": "ai",
+    "method": "GET",
+    "path": "/2/ai/{product_id}/anthropic/v1/models",
+    "summary": "List models",
+    "description": "Anthropic compatible models list, see the [Anthropic documentation](https://platform.claude.com/docs/en/api/http/beta/models/list).\n<br><br>\nLists the currently available models on Anthropic-compatible endpoints,\n*i.e.* those with base URI `/2/ai/{product_id}/anthropic/`,\nand provides basic information about each one such as the *max token* or the support of the thinking.\n<br><br>\nSome models are in **beta** and may be subject to changes,\nuse [GET `/1/ai/models`](/docs/api/get/1/ai/models) to check which models are in **beta**\nand see our [General Terms and Conditions](https://www.infomaniak.com/gtl/rgpd.documents).",
+    "tags": [
+      "Usage > V2 > Anthropic-compatible"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "product_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
+    "operationId": "AI/ServicesListModelsV2",
+    "functionName": "aiServiceslistmodelsv2",
+    "originalOperationId": null,
+    "domain": "ai",
+    "method": "GET",
+    "path": "/2/ai/{product_id}/cohere/v1/models",
+    "summary": "List models",
+    "description": "Cohere compatible models list, see the [Cohere documentation](https://docs.cohere.com/reference/list-models).\n<br><br>\nLists the currently available models, and provides basic information about each one such as the owner and availability.\n<br><br>\nSome models are in **beta** and may be subject to changes,\nuse [GET `/1/ai/models`](/docs/api/get/1/ai/models) to check which models are in **beta**\nand see our [General Terms and Conditions](https://www.infomaniak.com/gtl/rgpd.documents).",
+    "tags": [
+      "Usage > V2 > Cohere-compatible"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "product_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
     "operationId": "AI/ToolsCreateRerankingsV2",
     "functionName": "aiToolscreatererankingsv2",
-    "originalOperationId": null,
+    "originalOperationId": "AI/ServicesCreateRerankingsV2",
     "domain": "ai",
     "method": "POST",
     "path": "/2/ai/{product_id}/cohere/v2/rerank",
     "summary": "Create rerankings",
-    "description": "This endpoint takes in a query and a list of texts and produces an ordered array with each text assigned a relevance score.<br>\nIt is intended to be *Cohere*-compliant, see their documentation: [Cohere: Rerank API (v2)](https://docs.Cohere.com/reference/rerank).<br>\nThe main discrepancy with the *Cohere* standard is on consumptions data:\nwhile the *Cohere* standard is to return the object `meta`,\nthis endpoint returns an object `usage` that is closer to *OpenAI* endpoints,\nespecially the embedding one.",
+    "description": "This endpoint takes in a query and a list of texts and produces an ordered array with each text assigned a relevance score.<br>\nIt is intended to be *Cohere*-compliant, see their documentation: [Cohere: Rerank API (v2)](https://docs.Cohere.com/reference/rerank).<br>\n<br>\nList of models available on this endpoint could be retrieved with<br>\n• [GET `/2/ai/{product_id}/cohere/v1/models`](/docs/api/get/2/ai/{product_id}/cohere/v1/models) (Cohere-compatible endpoint)<br>\n• [GET `/1/ai/models?with=endpoints&has_endpoint=post/2/ai/{product_id}/cohere/v2/rerank`](/docs/api/get/1/ai/models) (Infomaniak-specific endpoint with more information: pricing, endpoints, etc.)<br>\n<br>\nThe main discrepancy with the *Cohere* standard is on consumptions data:\nwhile the *Cohere* standard is to return the object `meta`,\nthis endpoint returns an object `usage` that is closer to *OpenAI* endpoints,\nespecially the embedding one.\n<br><br>\nYou can get the rate-limit level of each of your products with the `rate_limit.reranker` field of [GET `/1/ai`](/docs/api/get/1/ai).<br>\nThe effective limit and the remaining requests are also returned in the `X-RateLimit-Limit` and `X-RateLimit-Remaining` response headers of each call.<br>\nOnce the rate-limit has been reached, a **429 Too Many Requests** is returned and the header `Retry-After` gives the number of seconds to wait before being allowed to make requests again.",
     "tags": [
       "Usage > V2 > Cohere-compatible"
     ],
@@ -1184,12 +1168,12 @@ export const aiOperations: readonly OperationMetadata[] = [
   {
     "operationId": "AI/ToolsCreateChatCompletionV2",
     "functionName": "aiToolscreatechatcompletionv2",
-    "originalOperationId": null,
+    "originalOperationId": "AI/ServicesCreateChatCompletionV2",
     "domain": "ai",
     "method": "POST",
     "path": "/2/ai/{product_id}/openai/v1/chat/completions",
     "summary": "Create chat completion",
-    "description": "OpenAI compatible chat completion, see the <a href=\"https://platform.openai.com/docs/api-reference/chat/create\">OpenAI documentation</a>.\n<br><br>\nMultimodal (eg text and image) and function calling are available depending on the model.\n<br><br>\nList of models available on this endpoint could be retrieve with [GET `/2/ai/{product_id}/openai/v1/models`](/docs/api/get/2/ai/{product_id}/openai/v1/models).\n<br><br>\nSome models are in **beta** and may being subject to changes,\nuse [GET `/1/ai/models`](/docs/api/get/1/ai/models) to check what model are in **beta**\nand see our [General Terms and Conditions](https://www.infomaniak.com/gtl/rgpd.documents).",
+    "description": "OpenAI compatible chat completion, see the <a href=\"https://platform.openai.com/docs/api-reference/chat/create\">OpenAI documentation</a>.\n<br><br>\nMultimodal (eg text and image) and function calling are available depending on the model.\n<br><br>\nList of models available on this endpoint could be retrieved with<br>\n• [GET `/2/ai/{product_id}/openai/v1/models`](/docs/api/get/2/ai/{product_id}/openai/v1/models) (OpenAI-compatible endpoint)<br>\n• [GET `/1/ai/models?with=endpoints&has_endpoint=post/2/ai/{product_id}/openai/v1/chat/completions`](/docs/api/get/1/ai/models) (Infomaniak-specific endpoint with more information: pricing, endpoints, etc.)<br>\n<br><br>\nSome models are in **beta** and may be subject to changes,\nuse [GET `/1/ai/models`](/docs/api/get/1/ai/models) to check which models are in **beta**\nand see our [General Terms and Conditions](https://www.infomaniak.com/gtl/rgpd.documents).\n<br><br>\nYou can get the rate-limit level of each of your products with the `rate_limit.llm` field of [GET `/1/ai`](/docs/api/get/1/ai).<br>\nThe effective limit and the remaining requests are also returned in the `X-RateLimit-Limit` and `X-RateLimit-Remaining` response headers of each call.<br>\nOnce the rate-limit has been reached, a **429 Too Many Requests** is returned and the header `Retry-After` gives the number of seconds to wait before being allowed to make requests again.",
     "tags": [
       "Usage > V2 > OpenAI-compatible"
     ],
@@ -1258,12 +1242,12 @@ export const aiOperations: readonly OperationMetadata[] = [
   {
     "operationId": "AI/ToolsCreateCompletionV2",
     "functionName": "aiToolscreatecompletionv2",
-    "originalOperationId": null,
+    "originalOperationId": "AI/ServicesCreateCompletionV2",
     "domain": "ai",
     "method": "POST",
     "path": "/2/ai/{product_id}/openai/v1/completions",
     "summary": "Create completion",
-    "description": "OpenAI compatible completion, see the [OpenAI documentation](https://developers.openai.com/api/reference/resources/completions/methods/create).\n<br><br>\nSome models are in **beta** and may being subject to changes,\nuse [GET `/1/ai/models`](/docs/api/get/1/ai/models) to check what model are in **beta**\nand see our [General Terms and Conditions](https://www.infomaniak.com/gtl/rgpd.documents).\n<br><br>\nList of models available on this endpoint could be retrieve with [GET `/2/ai/{product_id}/openai/v1/models`](/docs/api/get/2/ai/{product_id}/openai/v1/models).",
+    "description": "OpenAI compatible completion, see the [OpenAI documentation](https://developers.openai.com/api/reference/resources/completions/methods/create).\n<br><br>\nList of models available on this endpoint could be retrieved with<br>\n• [GET `/2/ai/{product_id}/openai/v1/models`](/docs/api/get/2/ai/{product_id}/openai/v1/models) (OpenAI-compatible endpoint)<br>\n• [GET `/1/ai/models?with=endpoints&has_endpoint=post/2/ai/{product_id}/openai/v1/completions`](/docs/api/get/1/ai/models) (Infomaniak-specific endpoint with more information: pricing, endpoints, etc.)<br>\n<br><br>\nSome models are in **beta** and may be subject to changes,\nuse [GET `/1/ai/models`](/docs/api/get/1/ai/models) to check which models are in **beta**\nand see our [General Terms and Conditions](https://www.infomaniak.com/gtl/rgpd.documents).\n<br><br>\nYou can get the rate-limit level of each of your products with the `rate_limit.llm` field of [GET `/1/ai`](/docs/api/get/1/ai).<br>\nThe effective limit and the remaining requests are also returned in the `X-RateLimit-Limit` and `X-RateLimit-Remaining` response headers of each call.<br>\nOnce the rate-limit has been reached, a **429 Too Many Requests** is returned and the header `Retry-After` gives the number of seconds to wait before being allowed to make requests again.",
     "tags": [
       "Usage > V2 > OpenAI-compatible"
     ],
@@ -1332,12 +1316,12 @@ export const aiOperations: readonly OperationMetadata[] = [
   {
     "operationId": "AI/ToolsCreateEmbeddingsV2",
     "functionName": "aiToolscreateembeddingsv2",
-    "originalOperationId": null,
+    "originalOperationId": "AI/ServicesCreateEmbeddingsV2",
     "domain": "ai",
     "method": "POST",
     "path": "/2/ai/{product_id}/openai/v1/embeddings",
     "summary": "Create embeddings",
-    "description": "OpenAI compatible embeddings, see the [OpenAI documentation](https://platform.openai.com/docs/api-reference/embeddings/create).\n<br><br>\nCreates an embedding vector representing the input text.\n<br><br>\nSome models are in **beta** and may being subject to changes,\nuse [GET `/1/ai/models`](/docs/api/get/1/ai/models) to check what model are in **beta**\nand see our [General Terms and Conditions](https://www.infomaniak.com/gtl/rgpd.documents).",
+    "description": "OpenAI compatible embeddings, see the [OpenAI documentation](https://platform.openai.com/docs/api-reference/embeddings/create).\n<br><br>\nCreates an embedding vector representing the input text.\n<br><br>\nList of models available on this endpoint could be retrieved with<br>\n• [GET `/2/ai/{product_id}/openai/v1/models`](/docs/api/get/2/ai/{product_id}/openai/v1/models) (OpenAI-compatible endpoint)<br>\n• [GET `/1/ai/models?with=endpoints&has_endpoint=post/2/ai/{product_id}/openai/v1/embeddings`](/docs/api/get/1/ai/models) (Infomaniak-specific endpoint with more information: pricing, endpoints, etc.)<br>\n<br><br>\nSome models are in **beta** and may be subject to changes,\nuse [GET `/1/ai/models`](/docs/api/get/1/ai/models) to check which models are in **beta**\nand see our [General Terms and Conditions](https://www.infomaniak.com/gtl/rgpd.documents).\n<br><br>\nYou can get the rate-limit level of each of your products with the `rate_limit.embedding` field of [GET `/1/ai`](/docs/api/get/1/ai).<br>\nThe effective limit and the remaining requests are also returned in the `X-RateLimit-Limit` and `X-RateLimit-Remaining` response headers of each call.<br>\nOnce the rate-limit has been reached, a **429 Too Many Requests** is returned and the header `Retry-After` gives the number of seconds to wait before being allowed to make requests again.",
     "tags": [
       "Usage > V2 > OpenAI-compatible"
     ],
@@ -1411,7 +1395,7 @@ export const aiOperations: readonly OperationMetadata[] = [
     "method": "GET",
     "path": "/2/ai/{product_id}/openai/v1/models",
     "summary": "List models",
-    "description": "OpenAI compatible models list, see the <a href=\"https://platform.openai.com/docs/api-reference/models/list\">OpenAI documentation</a>.\n<br><br>\nLists the currently available models, and provides basic information about each one such as the owner and availability.\n<br><br>\nSome models are in **beta** and may being subject to changes,\nuse [GET `/1/ai/models`](/docs/api/get/1/ai/models) to check what model are in **beta**\nand see our [General Terms and Conditions](https://www.infomaniak.com/gtl/rgpd.documents).",
+    "description": "OpenAI compatible models list, see the <a href=\"https://platform.openai.com/docs/api-reference/models/list\">OpenAI documentation</a>.\n<br><br>\nLists the currently available models, and provides basic information about each one such as the owner and availability.\n<br><br>\nSome models are in **beta** and may be subject to changes,\nuse [GET `/1/ai/models`](/docs/api/get/1/ai/models) to check which models are in **beta**\nand see our [General Terms and Conditions](https://www.infomaniak.com/gtl/rgpd.documents).",
     "tags": [
       "Usage > V2 > OpenAI-compatible"
     ],

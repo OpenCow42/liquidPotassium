@@ -126,11 +126,13 @@ const directory = await client.workflows.run({
 });
 ```
 
+File integrity and mailbox alias workflows use the current public routes. Use `kdrive/getFileHash` with `drive_id` and `file_id` to read the v3 hash and nullable multipart chunk size. Use `mail/listMailboxAliases`, `mail/createMailboxAlias`, and `mail/deleteMailboxAlias` with `service_mail` and `mailbox`. Listing accepts `page`, `per_page`, and `search`. Create and delete also require `alias`.
+
 Workflow actions are intentionally small and typed. Each action exposes required inputs, operation IDs, and mutating metadata. Actions may call generated OpenAPI operations, the reviewed `mail.application` surface, or SDK discovery helpers, but they still use the same injected `fetch` and no-network test rules as the rest of the SDK.
 
 ## Mail Application API
 
-The generated `mail` domain covers public Mail Hosting/admin routes under `/1/mail_hostings/**`.
+The generated `mail` domain covers public Mail Hosting/admin routes under `/1/mail_hostings/**` and `/2/mail_hostings/**`.
 
 Mailbox consumption uses Infomaniak's Mail application API at `https://mail.infomaniak.com/api`, which is not present in the committed public OpenAPI spec. Those reviewed routes are exposed separately:
 

@@ -1,3 +1,5 @@
+import { publishedOperationIds } from "./published-operation-ids.js";
+
 export const HTTP_METHODS = ["get", "post", "put", "patch", "delete", "head", "options", "trace"] as const;
 
 export type HttpMethod = (typeof HTTP_METHODS)[number];
@@ -32,7 +34,7 @@ const domainRules: DomainRule[] = [
   { domain: "kchat", pattern: /^\/api\/v4(?:\/|$)/ },
   { domain: "kdrive", pattern: /^\/(?:2|3)\/drive(?:\/|$)/ },
   { domain: "kdrive", pattern: /^\/2\/app\/\{drive_id\}\/share(?:\/|$)/ },
-  { domain: "mail", pattern: /^\/1\/mail_hostings(?:\/|$)/ },
+  { domain: "mail", pattern: /^\/(?:1|2)\/mail_hostings(?:\/|$)/ },
   { domain: "kmeet", pattern: /^\/1\/kmeet(?:\/|$)/ },
   { domain: "newsletter", pattern: /^\/1\/newsletters(?:\/|$)/ },
   { domain: "publicCloud", pattern: /^\/1\/public_clouds(?:\/|$)/ },
@@ -49,7 +51,7 @@ const domainRules: DomainRule[] = [
   {
     domain: "core",
     pattern:
-      /^\/(?:1\/(?:actions|async\/tasks|countries|languages|products|timezones|app-information|my_ksuite)|2\/events)(?:\/|$)/,
+      /^\/(?:1\/(?:actions|async\/tasks|countries|languages|products|timezones|app-information|my_ksuite)|2\/(?:events|faqs))(?:\/|$)/,
   },
 ];
 
@@ -174,7 +176,17 @@ function normalizeCompositions(value: unknown, report: NormalizationReport, path
 
   for (const key of ["allOf", "oneOf", "anyOf"]) {
     const composition = value[key];
-    if (composition === undefined || Array.isArray(composition)) {
+    if (composition === undefined) {
+      continue;
+    }
+    if (Array.isArray(composition)) {
+      if (value.type === "string" && composition.some((member) => typeof member === "string")) {
+        value[key] = composition.map((member) => typeof member === "string" ? { const: member } : member);
+        report.repairs.push({
+          kind: "composition.stringLiterals",
+          detail: `Converted literal strings in ${path.concat(key).join("/")} to constant schemas`,
+        });
+      }
       continue;
     }
     if (!isJsonObject(composition)) {
@@ -281,6 +293,15 @@ function normalizeSchemaProperties(value: unknown, report: NormalizationReport, 
 function normalizeOperations(spec: JsonObject, report: NormalizationReport): void {
   const paths = asObject(spec.paths, "paths");
   const seenOperationIds = new Map<string, string>();
+  const reservedOperationIds = new Map<string, string>();
+
+  for (const [path, value] of Object.entries(paths)) {
+    for (const method of Object.keys(asObject(value, `paths.${path}`))) {
+      const source = `${method.toUpperCase()} ${path}`;
+      const published = publishedOperationIds[`${method} ${path}`];
+      if (published) reservedOperationIds.set(published, source);
+    }
+  }
 
   for (const [path, pathItemValue] of Object.entries(paths)) {
     const pathItem = asObject(pathItemValue, `paths.${path}`);
@@ -290,6 +311,16 @@ function normalizeOperations(spec: JsonObject, report: NormalizationReport): voi
       }
 
       const operation = asObject(operationValue, `${method.toUpperCase()} ${path}`);
+      const parameters = asOptionalObject(operation.parameters);
+      if (parameters) {
+        operation.parameters = Object.values(parameters);
+        report.repairs.push({
+          kind: "parameters.objectToArray",
+          path,
+          method,
+          detail: `Converted object-shaped parameters for ${method.toUpperCase()} ${path} to an array`,
+        });
+      }
       const domain = assignDomain(path);
       if (!domain) {
         report.warnings.push({ kind: "domain", path, method, detail: `No domain rule matched ${method.toUpperCase()} ${path}` });
@@ -303,7 +334,7 @@ function normalizeOperations(spec: JsonObject, report: NormalizationReport): voi
       report.operationCount += 1;
 
       normalizeTags(operation, path, method, report);
-      normalizeOperationId(operation, path, method, seenOperationIds, report);
+      normalizeOperationId(operation, path, method, seenOperationIds, reservedOperationIds, report);
     }
   }
 }
@@ -329,19 +360,24 @@ function normalizeOperationId(
   path: string,
   method: string,
   seenOperationIds: Map<string, string>,
+  reservedOperationIds: Map<string, string>,
   report: NormalizationReport,
 ): void {
   const original = typeof operation.operationId === "string" && operation.operationId.trim() ? operation.operationId.trim() : undefined;
   const source = `${method.toUpperCase()} ${path}`;
-  let next = original ?? syntheticOperationId(method, path);
+  const published = publishedOperationIds[`${method} ${path}`];
+  let next = published ?? original ?? syntheticOperationId(method, path);
 
-  if (!original) {
+  if (published && published !== original) {
+    operation["x-infomaniak-original-operationId"] = original ?? null;
+    report.repairs.push({ kind: "operationId.published", path, method, detail: `Retained published operationId ${published} for ${source}` });
+  } else if (!original) {
     operation["x-infomaniak-original-operationId"] = null;
     report.repairs.push({ kind: "operationId.missing", path, method, detail: `Generated operationId ${next} for ${source}` });
   }
 
-  const firstSeen = seenOperationIds.get(next);
-  if (firstSeen) {
+  const firstSeen = seenOperationIds.get(next) ?? reservedOperationIds.get(next);
+  if (firstSeen && firstSeen !== source) {
     operation["x-infomaniak-original-operationId"] = original ?? null;
     next = `${sanitizeIdentifier(next)}_${syntheticOperationId(method, path)}`;
     report.repairs.push({
