@@ -881,7 +881,13 @@ export const accountOperations: readonly OperationMetadata[] = [
         "required": true
       }
     ],
-    "queryParameters": [],
+    "queryParameters": [
+      {
+        "name": "with",
+        "in": "query",
+        "required": false
+      }
+    ],
     "headerParameters": [],
     "cookieParameters": [],
     "requestContentTypes": [],
@@ -3394,6 +3400,118 @@ export const accountOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "Core/ResourcesListTeamUserRoles",
+    "functionName": "coreResourceslistteamuserroles",
+    "originalOperationId": null,
+    "domain": "account",
+    "method": "GET",
+    "path": "/1/accounts/{account}/ksuite/teams/users-teams",
+    "summary": "List Team User Roles",
+    "description": "List all user_id / role_id pairs for every Team of a given Account.",
+    "tags": [
+      "User Management > Teams"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "account",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Core/ResourcesDisplayAProduct",
+    "functionName": "coreResourcesdisplayaproduct",
+    "originalOperationId": null,
+    "domain": "account",
+    "method": "GET",
+    "path": "/1/accounts/{account}/products/{product}",
+    "summary": "Display a product",
+    "description": "Returns a variety of information about a single Product specified by the requested unique identifier.",
+    "tags": [
+      "Products"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "account",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "product",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "with",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Core/ResourcesListTeamsByAssignments",
+    "functionName": "coreResourceslistteamsbyassignments",
+    "originalOperationId": null,
+    "domain": "account",
+    "method": "POST",
+    "path": "/1/accounts/{account}/products/assignments",
+    "summary": "List Teams by Assignments",
+    "description": "List the Teams linked to the given assignments for a given Account.",
+    "tags": [
+      "User Management > Teams > Assignments"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "account",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
     "operationId": "Core/ResourcesCreateATag",
     "functionName": "coreResourcescreateatag",
     "originalOperationId": null,
@@ -3697,6 +3815,11 @@ export const accountOperations: readonly OperationMetadata[] = [
       },
       {
         "name": "search",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "view",
         "in": "query",
         "required": false
       }
@@ -4162,7 +4285,13 @@ export const accountOperations: readonly OperationMetadata[] = [
         "required": true
       }
     ],
-    "queryParameters": [],
+    "queryParameters": [
+      {
+        "name": "mode",
+        "in": "query",
+        "required": false
+      }
+    ],
     "headerParameters": [],
     "cookieParameters": [],
     "requestContentTypes": [],
@@ -4492,6 +4621,95 @@ export const accountOperations: readonly OperationMetadata[] = [
         "500"
       ]
     }
+  },
+  {
+    "operationId": "Core/ResourcesRemoveAssignmentFromTeam",
+    "functionName": "coreResourcesremoveassignmentfromteam",
+    "originalOperationId": null,
+    "domain": "account",
+    "method": "DELETE",
+    "path": "/1/accounts/{account}/teams/{team}/assignments",
+    "summary": "Remove Assignment from Team",
+    "description": "Remove an assignment from a given Team.",
+    "tags": [
+      "User Management > Teams > Assignments"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "account",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "team",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "team_assignment_id",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "team_assignment_type",
+        "in": "query",
+        "required": true
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "Core/ResourcesAddAssignmentToTeam",
+    "functionName": "coreResourcesaddassignmenttoteam",
+    "originalOperationId": null,
+    "domain": "account",
+    "method": "POST",
+    "path": "/1/accounts/{account}/teams/{team}/assignments",
+    "summary": "Add Assignment to Team",
+    "description": "Add an assignment to a given Team.",
+    "tags": [
+      "User Management > Teams > Assignments"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "account",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "team",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
   },
   {
     "operationId": "Core/ResourcesRemoveUsersFromTeam",

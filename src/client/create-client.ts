@@ -3,6 +3,7 @@ import { operations } from "../generated/catalog/operations.js";
 import { createResourceDiscovery, type ResourceDiscovery } from "../discovery/resource-discovery.js";
 import { createDomainWorkflowClient, type DomainWorkflowClient } from "../workflows/domain-actions.js";
 import type { OperationMetadata } from "../generated/catalog/types.js";
+import { publishedPathParameterAliases } from "../openapi/published-operation-ids.js";
 import type { GeneratedOperationClient, OperationRequest } from "./generated-operation-client.js";
 import { InfomaniakError, InfomaniakOperationError } from "./errors.js";
 import { createKchatWebSocketClient, type KchatWebSocketClient, type KchatWebSocketConstructor } from "./kchat-websocket.js";
@@ -72,6 +73,7 @@ export function createInfomaniakClient(config: InfomaniakClientConfig = {}): Inf
       }
       return requestPath(fetchImpl, config, operation.path, {
         ...request,
+        ...(request?.path ? { path: translatePublishedPathParameters(operationId, request.path) } : {}),
         method: operation.method,
         operationId,
         requestContentTypes: operation.requestContentTypes,
@@ -122,6 +124,12 @@ export function createInfomaniakClient(config: InfomaniakClientConfig = {}): Inf
     workflows,
     request: (path, options) => requestPath(fetchImpl, config, path, options),
   };
+}
+
+function translatePublishedPathParameters(operationId: string, path: Record<string, unknown>): Record<string, unknown> {
+  const aliases = publishedPathParameterAliases[operationId];
+  if (!aliases) return path;
+  return { ...Object.fromEntries(Object.entries(aliases).map(([name, previous]) => [name, path[previous]])), ...path };
 }
 
 async function requestPath(
