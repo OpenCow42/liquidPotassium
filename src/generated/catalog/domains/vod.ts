@@ -5,14 +5,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_category",
     "functionName": "get1VodCategory",
-    "originalOperationId": null,
+    "originalOperationId": "VODListsAllAvailableCategories",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/category",
     "summary": "Lists all available categories.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Channel"
     ],
     "mutating": false,
     "pathParameters": [],
@@ -53,23 +53,17 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel",
     "functionName": "get1VodChannel",
-    "originalOperationId": null,
+    "originalOperationId": "VODListChannels",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel",
     "summary": "List channels",
-    "description": "",
+    "description": "Lists all available channels.",
     "tags": [
-      "untagged"
+      "V2 > Channel"
     ],
     "mutating": false,
-    "pathParameters": [
-      {
-        "name": "channel",
-        "in": "path",
-        "required": true
-      }
-    ],
+    "pathParameters": [],
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
@@ -124,12 +118,12 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel",
     "functionName": "get1VodChannelChannel",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetChannel",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}",
-    "summary": "Returns a channel.",
-    "description": "",
+    "summary": "Get channel",
+    "description": "Returns a channel.",
     "tags": [
       "V2 > Channel"
     ],
@@ -194,14 +188,45 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "VODUpdateChannel",
+    "functionName": "vodupdatechannel",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "PATCH",
+    "path": "/1/vod/channel/{channel}",
+    "summary": "Update channel",
+    "description": "Updates a channel.",
+    "tags": [
+      "V2 > Channel"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
     "operationId": "put_1_vod_channel_channel",
     "functionName": "put1VodChannelChannel",
-    "originalOperationId": null,
+    "originalOperationId": "VODUpdateChannel",
     "domain": "vod",
     "method": "PUT",
     "path": "/1/vod/channel/{channel}",
-    "summary": "Updates a channel.",
-    "description": "",
+    "summary": "Update channel",
+    "description": "Updates a channel.",
     "tags": [
       "V2 > Channel"
     ],
@@ -268,14 +293,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "delete_1_vod_channel_channel_browse",
     "functionName": "delete1VodChannelChannelBrowse",
-    "originalOperationId": null,
+    "originalOperationId": "VODMovesOneOrManyMediasfoldersToTrash",
     "domain": "vod",
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/browse",
     "summary": "Moves one or many medias/folders to trash.",
-    "description": "Moves one or many medias/folders to trash.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Browse"
     ],
     "mutating": true,
     "pathParameters": [
@@ -288,9 +313,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [
-      "application/json"
-    ],
+    "requestContentTypes": [],
     "responseContentTypes": [
       "application/json"
     ],
@@ -343,14 +366,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_browse",
     "functionName": "get1VodChannelChannelBrowse",
-    "originalOperationId": null,
+    "originalOperationId": "VODListsAllChildrenOfTheChannelsRootFolder",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/browse",
     "summary": "Lists all children of the channel's root folder.",
-    "description": "Lists all children of the channel's root folder.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Browse"
     ],
     "mutating": false,
     "pathParameters": [
@@ -419,14 +442,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "delete_1_vod_channel_channel_browse_file",
     "functionName": "delete1VodChannelChannelBrowseFile",
-    "originalOperationId": null,
+    "originalOperationId": "VODMovesAMediafolderToTrash",
     "domain": "vod",
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/browse/{file}",
     "summary": "Moves a media/folder to trash.",
-    "description": "Moves a media/folder to trash.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Browse"
     ],
     "mutating": true,
     "pathParameters": [
@@ -515,14 +538,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_browse_file",
     "functionName": "get1VodChannelChannelBrowseFile",
-    "originalOperationId": null,
+    "originalOperationId": "VODListsAllChildrenOfAGivenFolder",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/browse/{file}",
     "summary": "Lists all children of a given folder.",
-    "description": "Lists all children of a given folder.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Browse"
     ],
     "mutating": false,
     "pathParameters": [
@@ -612,16 +635,16 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
-    "operationId": "put_1_vod_channel_channel_browse_file",
-    "functionName": "put1VodChannelChannelBrowseFile",
+    "operationId": "VODUpdatesAMediafolder",
+    "functionName": "vodupdatesamediafolder",
     "originalOperationId": null,
     "domain": "vod",
-    "method": "PUT",
+    "method": "PATCH",
     "path": "/1/vod/channel/{channel}/browse/{file}",
     "summary": "Updates a media/folder.",
-    "description": "Updates a media/folder.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Browse"
     ],
     "mutating": true,
     "pathParameters": [
@@ -639,9 +662,43 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [
+    "requestContentTypes": [],
+    "responseContentTypes": [
       "application/json"
     ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
+    "operationId": "put_1_vod_channel_channel_browse_file",
+    "functionName": "put1VodChannelChannelBrowseFile",
+    "originalOperationId": "VODUpdatesAMediafolder",
+    "domain": "vod",
+    "method": "PUT",
+    "path": "/1/vod/channel/{channel}/browse/{file}",
+    "summary": "Updates a media/folder.",
+    "description": "",
+    "tags": [
+      "V2 > Browse"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "file",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
     "responseContentTypes": [
       "application/json"
     ],
@@ -715,14 +772,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_browse_file_breadcrumb",
     "functionName": "get1VodChannelChannelBrowseFileBreadcrumb",
-    "originalOperationId": null,
+    "originalOperationId": "VODReturnsTheBreadcrumbOfTheMediafolderUpToRootAncestor",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/browse/{file}/breadcrumb",
     "summary": "Returns the breadcrumb of the media/folder up to root ancestor.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Browse"
     ],
     "mutating": false,
     "pathParameters": [
@@ -786,14 +843,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_browse_file_copy",
     "functionName": "post1VodChannelChannelBrowseFileCopy",
-    "originalOperationId": null,
+    "originalOperationId": "VODDuplicatesAMediafolderToAGivenFolder",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/browse/{file}/copy",
     "summary": "Duplicates a media/folder to a given folder.",
-    "description": "Duplicates a media/folder to a given folder.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Browse"
     ],
     "mutating": true,
     "pathParameters": [
@@ -811,9 +868,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [
-      "application/json"
-    ],
+    "requestContentTypes": [],
     "responseContentTypes": [
       "application/json"
     ],
@@ -887,7 +942,7 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_browse_file_export",
     "functionName": "post1VodChannelChannelBrowseFileExport",
-    "originalOperationId": null,
+    "originalOperationId": "VODExportsAMediaToAnExternalPlatform",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/browse/{file}/export",
@@ -981,14 +1036,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_browse_file_move",
     "functionName": "post1VodChannelChannelBrowseFileMove",
-    "originalOperationId": null,
+    "originalOperationId": "VODMovesAMediafolderToAGivenFolder",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/browse/{file}/move",
     "summary": "Moves a media/folder to a given folder.",
-    "description": "Moves a media/folder to a given folder.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Browse"
     ],
     "mutating": true,
     "pathParameters": [
@@ -1006,9 +1061,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [
-      "application/json"
-    ],
+    "requestContentTypes": [],
     "responseContentTypes": [
       "application/json"
     ],
@@ -1082,14 +1135,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_browse_file_tree",
     "functionName": "get1VodChannelChannelBrowseFileTree",
-    "originalOperationId": null,
+    "originalOperationId": "VODReturnsTheTreeOfTheFolderWithAllItsChildrenRecursively",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/browse/{file}/tree",
     "summary": "Returns the tree of the folder with all its children, recursively.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Browse"
     ],
     "mutating": false,
     "pathParameters": [
@@ -1153,14 +1206,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_browse_breadcrumb",
     "functionName": "get1VodChannelChannelBrowseBreadcrumb",
-    "originalOperationId": null,
+    "originalOperationId": "VODReturnsTheBreadcrumbOfTheMediafolderUpToRootAncestor",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/browse/breadcrumb",
     "summary": "Returns the breadcrumb of the media/folder up to root ancestor.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Browse"
     ],
     "mutating": false,
     "pathParameters": [
@@ -1224,14 +1277,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_browse_copy",
     "functionName": "post1VodChannelChannelBrowseCopy",
-    "originalOperationId": null,
+    "originalOperationId": "VODDuplicatesOneOrManyMediasfoldersToAGivenFolder",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/browse/copy",
     "summary": "Duplicates one or many medias/folders to a given folder.",
-    "description": "Duplicates one or many medias/folders to a given folder.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Browse"
     ],
     "mutating": true,
     "pathParameters": [
@@ -1244,9 +1297,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [
-      "application/json"
-    ],
+    "requestContentTypes": [],
     "responseContentTypes": [
       "application/json"
     ],
@@ -1301,7 +1352,7 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_browse_export",
     "functionName": "post1VodChannelChannelBrowseExport",
-    "originalOperationId": null,
+    "originalOperationId": "VODExportsOneOrManyMediasToAnExternalPlatform",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/browse/export",
@@ -1374,14 +1425,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_browse_move",
     "functionName": "post1VodChannelChannelBrowseMove",
-    "originalOperationId": null,
+    "originalOperationId": "VODMovesOneOrManyMediasfoldersToAGivenFolder",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/browse/move",
     "summary": "Moves one or many medias/folders to a given folder.",
-    "description": "Moves one or many medias/folders to a given folder.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Browse"
     ],
     "mutating": true,
     "pathParameters": [
@@ -1394,9 +1445,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [
-      "application/json"
-    ],
+    "requestContentTypes": [],
     "responseContentTypes": [
       "application/json"
     ],
@@ -1451,14 +1500,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "delete_1_vod_channel_channel_browse_trash",
     "functionName": "delete1VodChannelChannelBrowseTrash",
-    "originalOperationId": null,
+    "originalOperationId": "VODDeletesOneOrManyMediasfoldersFromTrashPermanently",
     "domain": "vod",
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/browse/trash",
     "summary": "Deletes one or many medias/folders from trash, permanently.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Browse"
     ],
     "mutating": true,
     "pathParameters": [
@@ -1524,14 +1573,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_browse_trash",
     "functionName": "get1VodChannelChannelBrowseTrash",
-    "originalOperationId": null,
+    "originalOperationId": "VODListsAllMediasfoldersInTrash",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/browse/trash",
     "summary": "Lists all medias/folders in trash.",
-    "description": "Lists all medias/folders in trash.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Browse"
     ],
     "mutating": false,
     "pathParameters": [
@@ -1599,14 +1648,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "delete_1_vod_channel_channel_browse_trash_file",
     "functionName": "delete1VodChannelChannelBrowseTrashFile",
-    "originalOperationId": null,
+    "originalOperationId": "VODDeletesAMediafolderFromTrashPermanently",
     "domain": "vod",
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/browse/trash/{file}",
     "summary": "Deletes a media/folder from trash, permanently.",
-    "description": "Deletes a media/folder from trash, permanently.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Browse"
     ],
     "mutating": true,
     "pathParameters": [
@@ -1695,14 +1744,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_browse_trash_file_restore",
     "functionName": "post1VodChannelChannelBrowseTrashFileRestore",
-    "originalOperationId": null,
+    "originalOperationId": "VODRestoresAMediafolderFromTrashToItsOriginalLocation",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/browse/trash/{file}/restore",
     "summary": "Restores a media/folder from trash to its original location.",
-    "description": "Restores a media/folder from trash to its original location.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Browse"
     ],
     "mutating": true,
     "pathParameters": [
@@ -1794,7 +1843,7 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "delete_1_vod_channel_channel_browse_trash_restore",
     "functionName": "delete1VodChannelChannelBrowseTrashRestore",
-    "originalOperationId": null,
+    "originalOperationId": "VODRestoresOneOrManyMediasfoldersFromTrashToTheirOriginalLocation",
     "domain": "vod",
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/browse/trash/restore",
@@ -1867,14 +1916,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_browse_tree",
     "functionName": "get1VodChannelChannelBrowseTree",
-    "originalOperationId": null,
+    "originalOperationId": "VODReturnsTheTreeOfTheFolderWithAllItsChildrenRecursively",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/browse/tree",
     "summary": "Returns the tree of the folder with all its children, recursively.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Browse"
     ],
     "mutating": false,
     "pathParameters": [
@@ -1936,16 +1985,16 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
-    "operationId": "put_1_vod_channel_channel_browse_update",
-    "functionName": "put1VodChannelChannelBrowseUpdate",
+    "operationId": "VODUpdatesOneOrManyMediasfolders",
+    "functionName": "vodupdatesoneormanymediasfolders",
     "originalOperationId": null,
     "domain": "vod",
-    "method": "PUT",
+    "method": "PATCH",
     "path": "/1/vod/channel/{channel}/browse/update",
     "summary": "Updates one or many medias/folders.",
-    "description": "Updates one or many medias/folders.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Browse"
     ],
     "mutating": true,
     "pathParameters": [
@@ -1958,9 +2007,38 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [
+    "requestContentTypes": [],
+    "responseContentTypes": [
       "application/json"
     ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
+    "operationId": "put_1_vod_channel_channel_browse_update",
+    "functionName": "put1VodChannelChannelBrowseUpdate",
+    "originalOperationId": "VODUpdatesOneOrManyMediasfolders",
+    "domain": "vod",
+    "method": "PUT",
+    "path": "/1/vod/channel/{channel}/browse/update",
+    "summary": "Updates one or many medias/folders.",
+    "description": "",
+    "tags": [
+      "V2 > Browse"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
     "responseContentTypes": [
       "application/json"
     ],
@@ -2015,14 +2093,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "delete_1_vod_channel_channel_callback",
     "functionName": "delete1VodChannelChannelCallback",
-    "originalOperationId": null,
+    "originalOperationId": "VODDeletesOneOrManyCallbacks",
     "domain": "vod",
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/callback",
     "summary": "Deletes one or many callbacks.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Callback"
     ],
     "mutating": true,
     "pathParameters": [
@@ -2088,14 +2166,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_callback",
     "functionName": "get1VodChannelChannelCallback",
-    "originalOperationId": null,
+    "originalOperationId": "VODListsAllCallbacks",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/callback",
     "summary": "Lists all callbacks.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Callback"
     ],
     "mutating": false,
     "pathParameters": [
@@ -2159,16 +2237,16 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
-    "operationId": "post_1_vod_channel_channel_callback",
-    "functionName": "post1VodChannelChannelCallback",
+    "operationId": "VODUpdatesOneOrManyCallbacks",
+    "functionName": "vodupdatesoneormanycallbacks",
     "originalOperationId": null,
     "domain": "vod",
-    "method": "POST",
+    "method": "PATCH",
     "path": "/1/vod/channel/{channel}/callback",
-    "summary": "Creates a new callback.",
+    "summary": "Updates one or many callbacks.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Callback"
     ],
     "mutating": true,
     "pathParameters": [
@@ -2182,6 +2260,39 @@ export const vodOperations: readonly OperationMetadata[] = [
     "headerParameters": [],
     "cookieParameters": [],
     "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
+    "operationId": "post_1_vod_channel_channel_callback",
+    "functionName": "post1VodChannelChannelCallback",
+    "originalOperationId": "VODCreatesANewCallback",
+    "domain": "vod",
+    "method": "POST",
+    "path": "/1/vod/channel/{channel}/callback",
+    "summary": "Creates a new callback.",
+    "description": "",
+    "tags": [
+      "V2 > Callback"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
     "responseContentTypes": [
       "application/json"
     ],
@@ -2233,14 +2344,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "put_1_vod_channel_channel_callback",
     "functionName": "put1VodChannelChannelCallback",
-    "originalOperationId": null,
+    "originalOperationId": "VODUpdatesOneOrManyCallbacks",
     "domain": "vod",
     "method": "PUT",
     "path": "/1/vod/channel/{channel}/callback",
     "summary": "Updates one or many callbacks.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Callback"
     ],
     "mutating": true,
     "pathParameters": [
@@ -2306,14 +2417,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "delete_1_vod_channel_channel_callback_callback",
     "functionName": "delete1VodChannelChannelCallbackCallback",
-    "originalOperationId": null,
+    "originalOperationId": "VODDeletesACallback",
     "domain": "vod",
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/callback/{callback}",
     "summary": "Deletes a callback.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Callback"
     ],
     "mutating": true,
     "pathParameters": [
@@ -2400,14 +2511,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_callback_callback",
     "functionName": "get1VodChannelChannelCallbackCallback",
-    "originalOperationId": null,
+    "originalOperationId": "VODReturnsACallback",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/callback/{callback}",
     "summary": "Returns a callback.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Callback"
     ],
     "mutating": false,
     "pathParameters": [
@@ -2493,16 +2604,16 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
-    "operationId": "put_1_vod_channel_channel_callback_callback",
-    "functionName": "put1VodChannelChannelCallbackCallback",
+    "operationId": "VODUpdatesACallback",
+    "functionName": "vodupdatesacallback",
     "originalOperationId": null,
     "domain": "vod",
-    "method": "PUT",
+    "method": "PATCH",
     "path": "/1/vod/channel/{channel}/callback/{callback}",
     "summary": "Updates a callback.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Callback"
     ],
     "mutating": true,
     "pathParameters": [
@@ -2520,7 +2631,47 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
+    "operationId": "put_1_vod_channel_channel_callback_callback",
+    "functionName": "put1VodChannelChannelCallbackCallback",
+    "originalOperationId": "VODUpdatesACallback",
+    "domain": "vod",
+    "method": "PUT",
+    "path": "/1/vod/channel/{channel}/callback/{callback}",
+    "summary": "Updates a callback.",
+    "description": "",
+    "tags": [
+      "V2 > Callback"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "callback",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
     "responseContentTypes": [
       "application/json"
     ],
@@ -2590,14 +2741,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "delete_1_vod_channel_channel_callback_log",
     "functionName": "delete1VodChannelChannelCallbackLog",
-    "originalOperationId": null,
+    "originalOperationId": "VODDeletesOneOrManyCallbackLogs",
     "domain": "vod",
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/callback/log",
     "summary": "Deletes one or many callback logs.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > CallbackLog"
     ],
     "mutating": true,
     "pathParameters": [
@@ -2663,14 +2814,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_callback_log",
     "functionName": "get1VodChannelChannelCallbackLog",
-    "originalOperationId": null,
+    "originalOperationId": "VODListsAllCallbackLogs",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/callback/log",
     "summary": "Lists all callback logs.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > CallbackLog"
     ],
     "mutating": false,
     "pathParameters": [
@@ -2736,14 +2887,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "delete_1_vod_channel_channel_callback_log_callbackLog",
     "functionName": "delete1VodChannelChannelCallbackLogCallbacklog",
-    "originalOperationId": null,
+    "originalOperationId": "VODDeletesACallbackLog",
     "domain": "vod",
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/callback/log/{callbackLog}",
     "summary": "Deletes a callback log.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > CallbackLog"
     ],
     "mutating": true,
     "pathParameters": [
@@ -2830,14 +2981,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_callback_log_callbackLog",
     "functionName": "get1VodChannelChannelCallbackLogCallbacklog",
-    "originalOperationId": null,
+    "originalOperationId": "VODReturnsACallbackLog",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/callback/log/{callbackLog}",
     "summary": "Returns a callback log.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > CallbackLog"
     ],
     "mutating": false,
     "pathParameters": [
@@ -2925,14 +3076,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_disk_usage",
     "functionName": "get1VodChannelChannelDiskUsage",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetChannelDiskUsage",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/disk-usage",
-    "summary": "Returns the disk usage (in bytes) for the given channel.",
-    "description": "",
+    "summary": "Get channel disk usage",
+    "description": "Returns the disk usage (in bytes) for the given channel.",
     "tags": [
-      "untagged"
+      "V2 > Channel"
     ],
     "mutating": false,
     "pathParameters": [
@@ -2996,14 +3147,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "delete_1_vod_channel_channel_encoding",
     "functionName": "delete1VodChannelChannelEncoding",
-    "originalOperationId": null,
+    "originalOperationId": "VODDeletesOneOrManyPlayers",
     "domain": "vod",
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/encoding",
     "summary": "Deletes one or many players.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Encoding"
     ],
     "mutating": true,
     "pathParameters": [
@@ -3067,14 +3218,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_encoding",
     "functionName": "get1VodChannelChannelEncoding",
-    "originalOperationId": null,
+    "originalOperationId": "VODListsAllEncodings",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/encoding",
     "summary": "Lists all encodings.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Encoding"
     ],
     "mutating": false,
     "pathParameters": [
@@ -3140,14 +3291,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_encoding",
     "functionName": "post1VodChannelChannelEncoding",
-    "originalOperationId": null,
+    "originalOperationId": "VODCreatesANewEncoding",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/encoding",
     "summary": "Creates a new encoding.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Encoding"
     ],
     "mutating": true,
     "pathParameters": [
@@ -3213,14 +3364,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "delete_1_vod_channel_channel_encoding_encoding",
     "functionName": "delete1VodChannelChannelEncodingEncoding",
-    "originalOperationId": null,
+    "originalOperationId": "VODDeletesAnEncoding",
     "domain": "vod",
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/encoding/{encoding}",
     "summary": "Deletes an encoding.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Encoding"
     ],
     "mutating": true,
     "pathParameters": [
@@ -3308,14 +3459,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_encoding_encoding",
     "functionName": "get1VodChannelChannelEncodingEncoding",
-    "originalOperationId": null,
+    "originalOperationId": "VODReturnsAnEncoding",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/encoding/{encoding}",
     "summary": "Returns an encoding.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Encoding"
     ],
     "mutating": false,
     "pathParameters": [
@@ -3401,16 +3552,52 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "VODUpdatesAnEncoding",
+    "functionName": "vodupdatesanencoding",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "PATCH",
+    "path": "/1/vod/channel/{channel}/encoding/{encoding}",
+    "summary": "Updates an encoding.",
+    "description": "",
+    "tags": [
+      "V2 > Encoding"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "encoding",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
     "operationId": "put_1_vod_channel_channel_encoding_encoding",
     "functionName": "put1VodChannelChannelEncodingEncoding",
-    "originalOperationId": null,
+    "originalOperationId": "VODUpdatesAnEncoding",
     "domain": "vod",
     "method": "PUT",
     "path": "/1/vod/channel/{channel}/encoding/{encoding}",
     "summary": "Updates an encoding.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Encoding"
     ],
     "mutating": true,
     "pathParameters": [
@@ -3498,14 +3685,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_folder",
     "functionName": "get1VodChannelChannelFolder",
-    "originalOperationId": null,
+    "originalOperationId": "VODListAllFolders",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/folder",
     "summary": "List all folders.",
-    "description": "List all folders.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Folder"
     ],
     "mutating": false,
     "pathParameters": [
@@ -3515,13 +3702,7 @@ export const vodOperations: readonly OperationMetadata[] = [
         "required": true
       }
     ],
-    "queryParameters": [
-      {
-        "name": "with",
-        "in": "query",
-        "required": false
-      }
-    ],
+    "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
     "requestContentTypes": [],
@@ -3617,14 +3798,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_folder",
     "functionName": "post1VodChannelChannelFolder",
-    "originalOperationId": null,
+    "originalOperationId": "VODCreatesANewFolderInTheChannelsRootFolder",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/folder",
     "summary": "Creates a new folder in the channel's root folder.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Folder"
     ],
     "mutating": true,
     "pathParameters": [
@@ -3637,7 +3818,9 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
     "responseContentTypes": [
       "application/json"
     ],
@@ -3688,14 +3871,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "delete_1_vod_channel_channel_folder_folder",
     "functionName": "delete1VodChannelChannelFolderFolder",
-    "originalOperationId": null,
+    "originalOperationId": "VODDeletesAFolderWithAllItsChildrenRecursively",
     "domain": "vod",
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/folder/{folder}",
     "summary": "Deletes a folder with all its children, recursively.",
-    "description": "Deletes a folder with all its children, recursively.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Folder"
     ],
     "mutating": true,
     "pathParameters": [
@@ -3784,14 +3967,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_folder_folder",
     "functionName": "get1VodChannelChannelFolderFolder",
-    "originalOperationId": null,
+    "originalOperationId": "VODReturnsAFolder",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/folder/{folder}",
     "summary": "Returns a folder.",
-    "description": "Returns a folder.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Folder"
     ],
     "mutating": false,
     "pathParameters": [
@@ -3806,18 +3989,7 @@ export const vodOperations: readonly OperationMetadata[] = [
         "required": true
       }
     ],
-    "queryParameters": [
-      {
-        "name": "with",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$folder, new OptionsHttp($request",
-        "in": "query",
-        "required": true
-      }
-    ],
+    "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
     "requestContentTypes": [],
@@ -3948,16 +4120,54 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "VODUpdatesAFolder",
+    "functionName": "vodupdatesafolder",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "PATCH",
+    "path": "/1/vod/channel/{channel}/folder/{folder}",
+    "summary": "Updates a folder.",
+    "description": "",
+    "tags": [
+      "V2 > Folder"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "folder",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
     "operationId": "post_1_vod_channel_channel_folder_folder",
     "functionName": "post1VodChannelChannelFolderFolder",
-    "originalOperationId": null,
+    "originalOperationId": "VODCreatesANewFolderInTheParentFolder",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/folder/{folder}",
     "summary": "Creates a new folder in the parent folder.",
-    "description": "Creates a new folder in the parent folder.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Folder"
     ],
     "mutating": true,
     "pathParameters": [
@@ -4051,14 +4261,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "put_1_vod_channel_channel_folder_folder",
     "functionName": "put1VodChannelChannelFolderFolder",
-    "originalOperationId": null,
+    "originalOperationId": "VODUpdatesAFolder",
     "domain": "vod",
     "method": "PUT",
     "path": "/1/vod/channel/{channel}/folder/{folder}",
     "summary": "Updates a folder.",
-    "description": "Updates a folder.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Folder"
     ],
     "mutating": true,
     "pathParameters": [
@@ -4152,14 +4362,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "delete_1_vod_channel_channel_folder_folder_encoding",
     "functionName": "delete1VodChannelChannelFolderFolderEncoding",
-    "originalOperationId": null,
+    "originalOperationId": "VODRemoveEncodingsFromFolder",
     "domain": "vod",
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/folder/{folder}/encoding",
     "summary": "Remove encodings from folder",
-    "description": "",
+    "description": "Removes one or many given encodings from a folder.->remove logo from folder",
     "tags": [
-      "untagged"
+      "V2 > Folder"
     ],
     "mutating": true,
     "pathParameters": [
@@ -4246,14 +4456,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_folder_folder_encoding",
     "functionName": "post1VodChannelChannelFolderFolderEncoding",
-    "originalOperationId": null,
+    "originalOperationId": "VODAddsOneOrManyGivenEncodingsToAFolder",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/folder/{folder}/encoding",
     "summary": "Adds one or many given encodings to a folder.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Folder"
     ],
     "mutating": true,
     "pathParameters": [
@@ -4271,7 +4481,9 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
     "responseContentTypes": [
       "application/json"
     ],
@@ -4340,14 +4552,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "delete_1_vod_channel_channel_folder_folder_encoding_encoding",
     "functionName": "delete1VodChannelChannelFolderFolderEncodingEncoding",
-    "originalOperationId": null,
+    "originalOperationId": "VODRemovesAnEncodingFromAFolder",
     "domain": "vod",
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/folder/{folder}/encoding/{encoding}",
     "summary": "Removes an encoding from a folder.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Folder"
     ],
     "mutating": true,
     "pathParameters": [
@@ -4457,14 +4669,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_folder_folder_encoding_encoding",
     "functionName": "post1VodChannelChannelFolderFolderEncodingEncoding",
-    "originalOperationId": null,
+    "originalOperationId": "VODAppendsAnEncodingToAFolder",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/folder/{folder}/encoding/{encoding}",
     "summary": "Appends an encoding to a folder.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Folder"
     ],
     "mutating": true,
     "pathParameters": [
@@ -4487,7 +4699,9 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
     "responseContentTypes": [
       "application/json"
     ],
@@ -4575,14 +4789,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "delete_1_vod_channel_channel_folder_folder_logo",
     "functionName": "delete1VodChannelChannelFolderFolderLogo",
-    "originalOperationId": null,
+    "originalOperationId": "VODDeleteLogoFromFolder",
     "domain": "vod",
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/folder/{folder}/logo",
-    "summary": "delete logo",
-    "description": "",
+    "summary": "delete logo from folder",
+    "description": "delete logo",
     "tags": [
-      "untagged"
+      "V2 > Folder"
     ],
     "mutating": true,
     "pathParameters": [
@@ -4669,14 +4883,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_folder_folder_logo_logo",
     "functionName": "post1VodChannelChannelFolderFolderLogoLogo",
-    "originalOperationId": null,
+    "originalOperationId": "VODAddLogoToAFolder",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/folder/{folder}/logo/{logo}",
     "summary": "add logo to a folder",
-    "description": "",
+    "description": "add logo to a folder",
     "tags": [
-      "untagged"
+      "V2 > Folder"
     ],
     "mutating": true,
     "pathParameters": [
@@ -4699,7 +4913,9 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
     "responseContentTypes": [
       "application/json"
     ],
@@ -4786,14 +5002,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_folder_folder_playlist",
     "functionName": "get1VodChannelChannelFolderFolderPlaylist",
-    "originalOperationId": null,
+    "originalOperationId": "VODListsAllPlaylistsHavingAGivenFolderAttached",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/folder/{folder}/playlist",
     "summary": "Lists all playlists having a given folder attached.",
-    "description": "Lists all playlists having a given folder attached.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Folder"
     ],
     "mutating": false,
     "pathParameters": [
@@ -4808,13 +5024,7 @@ export const vodOperations: readonly OperationMetadata[] = [
         "required": true
       }
     ],
-    "queryParameters": [
-      {
-        "name": "with",
-        "in": "query",
-        "required": false
-      }
-    ],
+    "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
     "requestContentTypes": [],
@@ -4926,7 +5136,7 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_folder_folder_user_activity_log",
     "functionName": "get1VodChannelChannelFolderFolderUserActivityLog",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetFolderUserActivityLog",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/folder/{folder}/user-activity-log",
@@ -5020,14 +5230,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_folder_root",
     "functionName": "get1VodChannelChannelFolderRoot",
-    "originalOperationId": null,
+    "originalOperationId": "VODReturnsTheChannelsRootFolder",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/folder/root",
     "summary": "Returns the channel's root folder.",
-    "description": "Returns the channel's root folder.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Folder"
     ],
     "mutating": false,
     "pathParameters": [
@@ -5037,13 +5247,7 @@ export const vodOperations: readonly OperationMetadata[] = [
         "required": true
       }
     ],
-    "queryParameters": [
-      {
-        "name": "with",
-        "in": "query",
-        "required": false
-      }
-    ],
+    "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
     "requestContentTypes": [],
@@ -5139,14 +5343,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_ftp_user",
     "functionName": "get1VodChannelChannelFtpUser",
-    "originalOperationId": null,
+    "originalOperationId": "VODListsAllFTPUsers",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/ftp/user",
     "summary": "Lists all FTP users.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > FtpUser"
     ],
     "mutating": false,
     "pathParameters": [
@@ -5212,14 +5416,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_ftp_user",
     "functionName": "post1VodChannelChannelFtpUser",
-    "originalOperationId": null,
+    "originalOperationId": "VODCreatesANewFTPUser",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/ftp/user",
     "summary": "Creates a new FTP user.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > FtpUser"
     ],
     "mutating": true,
     "pathParameters": [
@@ -5232,7 +5436,9 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
     "responseContentTypes": [
       "application/json"
     ],
@@ -5283,14 +5489,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "delete_1_vod_channel_channel_ftp_user_ftpUser",
     "functionName": "delete1VodChannelChannelFtpUserFtpuser",
-    "originalOperationId": null,
+    "originalOperationId": "VODDeletesAFTPUser",
     "domain": "vod",
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/ftp/user/{ftpUser}",
     "summary": "Deletes a FTP user.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > FtpUser"
     ],
     "mutating": true,
     "pathParameters": [
@@ -5377,14 +5583,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_ftp_user_ftpUser",
     "functionName": "get1VodChannelChannelFtpUserFtpuser",
-    "originalOperationId": null,
+    "originalOperationId": "VODReturnsAFTPUser",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/ftp/user/{ftpUser}",
     "summary": "Returns a FTP user.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > FtpUser"
     ],
     "mutating": false,
     "pathParameters": [
@@ -5470,16 +5676,16 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
-    "operationId": "put_1_vod_channel_channel_ftp_user_ftpUser",
-    "functionName": "put1VodChannelChannelFtpUserFtpuser",
+    "operationId": "VODUpdatesAFTPUser",
+    "functionName": "vodupdatesaftpuser",
     "originalOperationId": null,
     "domain": "vod",
-    "method": "PUT",
+    "method": "PATCH",
     "path": "/1/vod/channel/{channel}/ftp/user/{ftpUser}",
     "summary": "Updates a FTP user.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > FtpUser"
     ],
     "mutating": true,
     "pathParameters": [
@@ -5497,7 +5703,47 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
+    "operationId": "put_1_vod_channel_channel_ftp_user_ftpUser",
+    "functionName": "put1VodChannelChannelFtpUserFtpuser",
+    "originalOperationId": "VODUpdatesAFTPUser",
+    "domain": "vod",
+    "method": "PUT",
+    "path": "/1/vod/channel/{channel}/ftp/user/{ftpUser}",
+    "summary": "Updates a FTP user.",
+    "description": "",
+    "tags": [
+      "V2 > FtpUser"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "ftpUser",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
     "responseContentTypes": [
       "application/json"
     ],
@@ -5565,87 +5811,16 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
-    "operationId": "get_1_vod_channel_channel_journal",
-    "functionName": "get1VodChannelChannelJournal",
-    "originalOperationId": null,
-    "domain": "vod",
-    "method": "GET",
-    "path": "/1/vod/channel/{channel}/journal",
-    "summary": "Lists all event.",
-    "description": "",
-    "tags": [
-      "untagged"
-    ],
-    "mutating": false,
-    "pathParameters": [
-      {
-        "name": "channel",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/journal",
-      "operationId": null,
-      "summary": "Lists all event",
-      "categoryPath": [
-        "VOD",
-        "V2",
-        "Channel"
-      ],
-      "staff": false,
-      "beta": true,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": null,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "channel",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "object",
-          "schema": {
-            "type": "object",
-            "example": []
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            []
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200"
-      ]
-    }
-  },
-  {
     "operationId": "delete_1_vod_channel_channel_logo",
     "functionName": "delete1VodChannelChannelLogo",
-    "originalOperationId": null,
+    "originalOperationId": "VODDeletesLogos",
     "domain": "vod",
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/logo",
     "summary": "Deletes logos",
-    "description": "",
+    "description": "deletes logos",
     "tags": [
-      "untagged"
+      "V2 > Logo"
     ],
     "mutating": true,
     "pathParameters": [
@@ -5709,14 +5884,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_logo",
     "functionName": "get1VodChannelChannelLogo",
-    "originalOperationId": null,
+    "originalOperationId": "VODListLogos",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/logo",
     "summary": "List logos",
-    "description": "",
+    "description": "Get list of logos",
     "tags": [
-      "untagged"
+      "V2 > Logo"
     ],
     "mutating": false,
     "pathParameters": [
@@ -5780,14 +5955,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_logo",
     "functionName": "post1VodChannelChannelLogo",
-    "originalOperationId": null,
+    "originalOperationId": "VODCreateALogo",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/logo",
     "summary": "Create a logo",
-    "description": "",
+    "description": "create a logo",
     "tags": [
-      "untagged"
+      "V2 > Logo"
     ],
     "mutating": true,
     "pathParameters": [
@@ -5800,7 +5975,9 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
     "responseContentTypes": [
       "application/json"
     ],
@@ -5851,14 +6028,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "delete_1_vod_channel_channel_logo_logo",
     "functionName": "delete1VodChannelChannelLogoLogo",
-    "originalOperationId": null,
+    "originalOperationId": "VODDeleteLogo",
     "domain": "vod",
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/logo/{logo}",
     "summary": "Delete logo",
-    "description": "",
+    "description": "delete logo",
     "tags": [
-      "untagged"
+      "V2 > Logo"
     ],
     "mutating": true,
     "pathParameters": [
@@ -5945,14 +6122,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_logo_logo",
     "functionName": "get1VodChannelChannelLogoLogo",
-    "originalOperationId": null,
+    "originalOperationId": "VODDisplayLogo",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/logo/{logo}",
     "summary": "Display logo",
-    "description": "",
+    "description": "display logo",
     "tags": [
-      "untagged"
+      "V2 > Logo"
     ],
     "mutating": false,
     "pathParameters": [
@@ -6037,16 +6214,16 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
-    "operationId": "put_1_vod_channel_channel_logo_logo",
-    "functionName": "put1VodChannelChannelLogoLogo",
+    "operationId": "VODUpdatesLogo",
+    "functionName": "vodupdateslogo",
     "originalOperationId": null,
     "domain": "vod",
-    "method": "PUT",
+    "method": "PATCH",
     "path": "/1/vod/channel/{channel}/logo/{logo}",
     "summary": "Updates logo",
-    "description": "",
+    "description": "updates logo",
     "tags": [
-      "untagged"
+      "V2 > Logo"
     ],
     "mutating": true,
     "pathParameters": [
@@ -6064,7 +6241,47 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
+    "operationId": "put_1_vod_channel_channel_logo_logo",
+    "functionName": "put1VodChannelChannelLogoLogo",
+    "originalOperationId": "VODUpdatesLogo",
+    "domain": "vod",
+    "method": "PUT",
+    "path": "/1/vod/channel/{channel}/logo/{logo}",
+    "summary": "Updates logo",
+    "description": "updates logo",
+    "tags": [
+      "V2 > Logo"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "logo",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
     "responseContentTypes": [
       "application/json"
     ],
@@ -6133,14 +6350,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_logo_logo_attach",
     "functionName": "post1VodChannelChannelLogoLogoAttach",
-    "originalOperationId": null,
+    "originalOperationId": "VODAttachLogo",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/logo/{logo}/attach",
-    "summary": "Sets a logo either for media or folders",
-    "description": "",
+    "summary": "Attach logo",
+    "description": "Sets a logo either for media or folders",
     "tags": [
-      "untagged"
+      "V2 > Logo"
     ],
     "mutating": true,
     "pathParameters": [
@@ -6227,14 +6444,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_logo_detach",
     "functionName": "post1VodChannelChannelLogoDetach",
-    "originalOperationId": null,
+    "originalOperationId": "VODDetachLogo",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/logo/detach",
     "summary": "Detach logo",
-    "description": "",
+    "description": "detach logo from medias or folders",
     "tags": [
-      "untagged"
+      "V2 > Logo"
     ],
     "mutating": true,
     "pathParameters": [
@@ -6299,14 +6516,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_media",
     "functionName": "get1VodChannelChannelMedia",
-    "originalOperationId": null,
+    "originalOperationId": "VODListsAllMedias",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/media",
     "summary": "Lists all medias.",
-    "description": "Lists all medias.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Media"
     ],
     "mutating": false,
     "pathParameters": [
@@ -6316,13 +6533,7 @@ export const vodOperations: readonly OperationMetadata[] = [
         "required": true
       }
     ],
-    "queryParameters": [
-      {
-        "name": "with",
-        "in": "query",
-        "required": false
-      }
-    ],
+    "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
     "requestContentTypes": [],
@@ -6434,16 +6645,47 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "VODUpdatesOneOrManyMedias",
+    "functionName": "vodupdatesoneormanymedias",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "PATCH",
+    "path": "/1/vod/channel/{channel}/media",
+    "summary": "Updates one or many medias.",
+    "description": "",
+    "tags": [
+      "V2 > Media"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
     "operationId": "put_1_vod_channel_channel_media",
     "functionName": "put1VodChannelChannelMedia",
-    "originalOperationId": null,
+    "originalOperationId": "VODUpdatesOneOrManyMedias",
     "domain": "vod",
     "method": "PUT",
     "path": "/1/vod/channel/{channel}/media",
     "summary": "Updates one or many medias.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Media"
     ],
     "mutating": true,
     "pathParameters": [
@@ -6509,14 +6751,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "delete_1_vod_channel_channel_media_media",
     "functionName": "delete1VodChannelChannelMediaMedia",
-    "originalOperationId": null,
+    "originalOperationId": "VODDeletesAMedia",
     "domain": "vod",
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/media/{media}",
     "summary": "Deletes a media.",
-    "description": "Deletes a media.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Media"
     ],
     "mutating": true,
     "pathParameters": [
@@ -6605,14 +6847,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_media_media",
     "functionName": "get1VodChannelChannelMediaMedia",
-    "originalOperationId": null,
+    "originalOperationId": "VODReturnsAMedia",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/media/{media}",
     "summary": "Returns a media.",
-    "description": "Returns a media.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Media"
     ],
     "mutating": false,
     "pathParameters": [
@@ -6627,18 +6869,7 @@ export const vodOperations: readonly OperationMetadata[] = [
         "required": true
       }
     ],
-    "queryParameters": [
-      {
-        "name": "with",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$media, new OptionsHttp($request",
-        "in": "query",
-        "required": true
-      }
-    ],
+    "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
     "requestContentTypes": [],
@@ -6787,16 +7018,54 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "VODUpdatesAMedia",
+    "functionName": "vodupdatesamedia",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "PATCH",
+    "path": "/1/vod/channel/{channel}/media/{media}",
+    "summary": "Updates a media.",
+    "description": "",
+    "tags": [
+      "V2 > Media"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "media",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
     "operationId": "put_1_vod_channel_channel_media_media",
     "functionName": "put1VodChannelChannelMediaMedia",
-    "originalOperationId": null,
+    "originalOperationId": "VODUpdatesAMedia",
     "domain": "vod",
     "method": "PUT",
     "path": "/1/vod/channel/{channel}/media/{media}",
     "summary": "Updates a media.",
-    "description": "Updates a media.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Media"
     ],
     "mutating": true,
     "pathParameters": [
@@ -6888,16 +7157,366 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "VODDeletesOneOrManyAnnotations",
+    "functionName": "voddeletesoneormanyannotations",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "DELETE",
+    "path": "/1/vod/channel/{channel}/media/{media}/annotation",
+    "summary": "Deletes one or many annotations.",
+    "description": "",
+    "tags": [
+      "V2 > Others"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "media",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
+    "operationId": "VODListsAllAnnotationOfAGivenMedia",
+    "functionName": "vodlistsallannotationofagivenmedia",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "GET",
+    "path": "/1/vod/channel/{channel}/media/{media}/annotation",
+    "summary": "Lists all annotation of a given media.",
+    "description": "",
+    "tags": [
+      "V2 > Others"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "media",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
+    "operationId": "VODUpdatesOneOrManyAnnotations_patch_1_vod_channel_channel_media_media_annotation",
+    "functionName": "vodupdatesoneormanyannotationsPatch1VodChannelChannelMediaMediaAnnotation",
+    "originalOperationId": "VODUpdatesOneOrManyAnnotations",
+    "domain": "vod",
+    "method": "PATCH",
+    "path": "/1/vod/channel/{channel}/media/{media}/annotation",
+    "summary": "Updates one or many annotations.",
+    "description": "",
+    "tags": [
+      "V2 > Others"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "media",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
+    "operationId": "VODCreatesANewAnnotationToAGivenMedia",
+    "functionName": "vodcreatesanewannotationtoagivenmedia",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "POST",
+    "path": "/1/vod/channel/{channel}/media/{media}/annotation",
+    "summary": "Creates a new annotation to a given media.",
+    "description": "",
+    "tags": [
+      "V2 > Others"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "media",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
+    "operationId": "VODUpdatesOneOrManyAnnotations",
+    "functionName": "vodupdatesoneormanyannotations",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "PUT",
+    "path": "/1/vod/channel/{channel}/media/{media}/annotation",
+    "summary": "Updates one or many annotations.",
+    "description": "",
+    "tags": [
+      "V2 > Others"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "media",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
+    "operationId": "VODDeletesAnAnnotation",
+    "functionName": "voddeletesanannotation",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "DELETE",
+    "path": "/1/vod/channel/{channel}/media/{media}/annotation/{annotation}",
+    "summary": "Deletes an annotation.",
+    "description": "",
+    "tags": [
+      "V2 > Others"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "media",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "annotation",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
+    "operationId": "VODReturnsAnAnnotation",
+    "functionName": "vodreturnsanannotation",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "GET",
+    "path": "/1/vod/channel/{channel}/media/{media}/annotation/{annotation}",
+    "summary": "Returns an annotation.",
+    "description": "",
+    "tags": [
+      "V2 > Others"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "media",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "annotation",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
+    "operationId": "VODUpdatesAnAnnotation_patch_1_vod_channel_channel_media_media_annotation_annotation",
+    "functionName": "vodupdatesanannotationPatch1VodChannelChannelMediaMediaAnnotationAnnotation",
+    "originalOperationId": "VODUpdatesAnAnnotation",
+    "domain": "vod",
+    "method": "PATCH",
+    "path": "/1/vod/channel/{channel}/media/{media}/annotation/{annotation}",
+    "summary": "Updates an annotation.",
+    "description": "",
+    "tags": [
+      "V2 > Others"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "media",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "annotation",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
+    "operationId": "VODUpdatesAnAnnotation",
+    "functionName": "vodupdatesanannotation",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "PUT",
+    "path": "/1/vod/channel/{channel}/media/{media}/annotation/{annotation}",
+    "summary": "Updates an annotation.",
+    "description": "",
+    "tags": [
+      "V2 > Others"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "media",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "annotation",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
     "operationId": "delete_1_vod_channel_channel_media_media_chapter",
     "functionName": "delete1VodChannelChannelMediaMediaChapter",
-    "originalOperationId": null,
+    "originalOperationId": "VODDeletesOneOrManyChapters",
     "domain": "vod",
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/media/{media}/chapter",
     "summary": "Deletes one or many chapters.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Chapter"
     ],
     "mutating": true,
     "pathParameters": [
@@ -6986,14 +7605,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_media_media_chapter",
     "functionName": "get1VodChannelChannelMediaMediaChapter",
-    "originalOperationId": null,
+    "originalOperationId": "VODListsAllChaptersOfAGivenMedia",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/media/{media}/chapter",
     "summary": "Lists all chapters of a given media.",
-    "description": "Lists all chapters of a given media.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Chapter"
     ],
     "mutating": false,
     "pathParameters": [
@@ -7008,13 +7627,7 @@ export const vodOperations: readonly OperationMetadata[] = [
         "required": true
       }
     ],
-    "queryParameters": [
-      {
-        "name": "with",
-        "in": "query",
-        "required": false
-      }
-    ],
+    "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
     "requestContentTypes": [],
@@ -7114,16 +7727,52 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "VODUpdatesOneOrManyChapters",
+    "functionName": "vodupdatesoneormanychapters",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "PATCH",
+    "path": "/1/vod/channel/{channel}/media/{media}/chapter",
+    "summary": "Updates one or many chapters.",
+    "description": "",
+    "tags": [
+      "V2 > Chapter"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "media",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
     "operationId": "post_1_vod_channel_channel_media_media_chapter",
     "functionName": "post1VodChannelChannelMediaMediaChapter",
-    "originalOperationId": null,
+    "originalOperationId": "VODCreatesANewChapterToAGivenMedia",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/media/{media}/chapter",
     "summary": "Creates a new chapter to a given media.",
-    "description": "Creates a new chapter to a given media.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Chapter"
     ],
     "mutating": true,
     "pathParameters": [
@@ -7217,14 +7866,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "put_1_vod_channel_channel_media_media_chapter",
     "functionName": "put1VodChannelChannelMediaMediaChapter",
-    "originalOperationId": null,
+    "originalOperationId": "VODUpdatesOneOrManyChapters",
     "domain": "vod",
     "method": "PUT",
     "path": "/1/vod/channel/{channel}/media/{media}/chapter",
     "summary": "Updates one or many chapters.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Chapter"
     ],
     "mutating": true,
     "pathParameters": [
@@ -7313,14 +7962,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "delete_1_vod_channel_channel_media_media_chapter_chapter",
     "functionName": "delete1VodChannelChannelMediaMediaChapterChapter",
-    "originalOperationId": null,
+    "originalOperationId": "VODDeletesAChapter",
     "domain": "vod",
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/media/{media}/chapter/{chapter}",
     "summary": "Deletes a chapter.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Chapter"
     ],
     "mutating": true,
     "pathParameters": [
@@ -7430,14 +8079,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_media_media_chapter_chapter",
     "functionName": "get1VodChannelChannelMediaMediaChapterChapter",
-    "originalOperationId": null,
+    "originalOperationId": "VODReturnsAChapter",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/media/{media}/chapter/{chapter}",
     "summary": "Returns a chapter.",
-    "description": "Returns a chapter.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Chapter"
     ],
     "mutating": false,
     "pathParameters": [
@@ -7457,18 +8106,7 @@ export const vodOperations: readonly OperationMetadata[] = [
         "required": true
       }
     ],
-    "queryParameters": [
-      {
-        "name": "with",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$media, $chapter, new OptionsHttp($request",
-        "in": "query",
-        "required": true
-      }
-    ],
+    "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
     "requestContentTypes": [],
@@ -7605,16 +8243,59 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "VODUpdatesAChapter",
+    "functionName": "vodupdatesachapter",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "PATCH",
+    "path": "/1/vod/channel/{channel}/media/{media}/chapter/{chapter}",
+    "summary": "Updates a chapter.",
+    "description": "",
+    "tags": [
+      "V2 > Chapter"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "media",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "chapter",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
     "operationId": "put_1_vod_channel_channel_media_media_chapter_chapter",
     "functionName": "put1VodChannelChannelMediaMediaChapterChapter",
-    "originalOperationId": null,
+    "originalOperationId": "VODUpdatesAChapter",
     "domain": "vod",
     "method": "PUT",
     "path": "/1/vod/channel/{channel}/media/{media}/chapter/{chapter}",
     "summary": "Updates a chapter.",
-    "description": "Updates a chapter.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Chapter"
     ],
     "mutating": true,
     "pathParameters": [
@@ -7732,14 +8413,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_media_media_cut",
     "functionName": "get1VodChannelChannelMediaMediaCut",
-    "originalOperationId": null,
+    "originalOperationId": "VODListMediaCuts",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/media/{media}/cut",
     "summary": "List media cuts",
-    "description": "",
+    "description": "List media cuts",
     "tags": [
-      "untagged"
+      "V2 > Cut"
     ],
     "mutating": false,
     "pathParameters": [
@@ -7826,50 +8507,32 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_media_media_cut",
     "functionName": "post1VodChannelChannelMediaMediaCut",
-    "originalOperationId": null,
+    "originalOperationId": "VODCutAMedia",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/media/{media}/cut",
     "summary": "Cut a media",
     "description": "Cut a media with {\"from\":2,\"duration\":20} in seconds",
     "tags": [
-      "untagged"
+      "V2 > Cut"
     ],
     "mutating": true,
     "pathParameters": [
       {
         "name": "channel",
         "in": "path",
-        "required": false
+        "required": true
       },
       {
         "name": "media",
         "in": "path",
-        "required": false
+        "required": true
       }
     ],
-    "queryParameters": [
-      {
-        "name": "new",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "from",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "duration",
-        "in": "query",
-        "required": false
-      }
-    ],
+    "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [
-      "application/json"
-    ],
+    "requestContentTypes": [],
     "responseContentTypes": [
       "application/json"
     ],
@@ -8005,9 +8668,9 @@ export const vodOperations: readonly OperationMetadata[] = [
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/media/{media}/logo",
     "summary": "Attach logo",
-    "description": "",
+    "description": "detach logo from media",
     "tags": [
-      "untagged"
+      "V2 > Media"
     ],
     "mutating": true,
     "pathParameters": [
@@ -8099,9 +8762,9 @@ export const vodOperations: readonly OperationMetadata[] = [
     "method": "POST",
     "path": "/1/vod/channel/{channel}/media/{media}/logo/{logo}",
     "summary": "Attach logo",
-    "description": "",
+    "description": "attach logo to the media",
     "tags": [
-      "untagged"
+      "V2 > Media"
     ],
     "mutating": true,
     "pathParameters": [
@@ -8124,7 +8787,9 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
     "responseContentTypes": [
       "application/json"
     ],
@@ -8211,14 +8876,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_media_media_playlist",
     "functionName": "get1VodChannelChannelMediaMediaPlaylist",
-    "originalOperationId": null,
+    "originalOperationId": "VODListsAllPlaylistsHavingAGivenMediaAttached",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/media/{media}/playlist",
     "summary": "Lists all playlists having a given media attached.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Media"
     ],
     "mutating": false,
     "pathParameters": [
@@ -8303,16 +8968,52 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "VODGetMediaProcessingProgress",
+    "functionName": "vodgetmediaprocessingprogress",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "GET",
+    "path": "/1/vod/channel/{channel}/media/{media}/progress",
+    "summary": "Get media processing progress",
+    "description": "Get media processing progress",
+    "tags": [
+      "V2 > Media"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "media",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
     "operationId": "delete_1_vod_channel_channel_media_media_subtitle",
     "functionName": "delete1VodChannelChannelMediaMediaSubtitle",
-    "originalOperationId": null,
+    "originalOperationId": "VODDeleteSubtitles",
     "domain": "vod",
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/media/{media}/subtitle",
-    "summary": "Deletes many subtitles.",
-    "description": "",
+    "summary": "Delete subtitles",
+    "description": "Deletes many subtitles.",
     "tags": [
-      "untagged"
+      "V2 > Subtitles"
     ],
     "mutating": true,
     "pathParameters": [
@@ -8401,14 +9102,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_media_media_subtitle",
     "functionName": "get1VodChannelChannelMediaMediaSubtitle",
-    "originalOperationId": null,
+    "originalOperationId": "VODListSubtitles",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/media/{media}/subtitle",
-    "summary": "Lists all subtitles of a given media.",
-    "description": "",
+    "summary": "List subtitles",
+    "description": "Lists all subtitles of a given media.",
     "tags": [
-      "untagged"
+      "V2 > Subtitles"
     ],
     "mutating": false,
     "pathParameters": [
@@ -8494,9 +9195,45 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "VODUpdateSubtitles",
+    "functionName": "vodupdatesubtitles",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "PATCH",
+    "path": "/1/vod/channel/{channel}/media/{media}/subtitle",
+    "summary": "Update subtitles",
+    "description": "Updates one or many subtitle.",
+    "tags": [
+      "V2 > Subtitles"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "media",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
     "operationId": "post_1_vod_channel_channel_media_media_subtitle",
     "functionName": "post1VodChannelChannelMediaMediaSubtitle",
-    "originalOperationId": null,
+    "originalOperationId": "VODGenerateSubtitleFromMedia",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/media/{media}/subtitle",
@@ -8521,7 +9258,9 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
     "responseContentTypes": [
       "application/json"
     ],
@@ -8590,14 +9329,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "put_1_vod_channel_channel_media_media_subtitle",
     "functionName": "put1VodChannelChannelMediaMediaSubtitle",
-    "originalOperationId": null,
+    "originalOperationId": "VODUpdateSubtitles",
     "domain": "vod",
     "method": "PUT",
     "path": "/1/vod/channel/{channel}/media/{media}/subtitle",
-    "summary": "Updates one or many subtitle.",
-    "description": "",
+    "summary": "Update subtitles",
+    "description": "Updates one or many subtitle.",
     "tags": [
-      "untagged"
+      "V2 > Subtitles"
     ],
     "mutating": true,
     "pathParameters": [
@@ -8685,14 +9424,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_media_media_subtitle_language",
     "functionName": "post1VodChannelChannelMediaMediaSubtitleLanguage",
-    "originalOperationId": null,
+    "originalOperationId": "VODCreateSubtitle",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/media/{media}/subtitle/{language}",
-    "summary": "Creates a new subtitle to a given media.",
-    "description": "",
+    "summary": "Create subtitle",
+    "description": "Creates a new subtitle to a given media.",
     "tags": [
-      "untagged"
+      "V2 > Subtitles"
     ],
     "mutating": true,
     "pathParameters": [
@@ -8715,7 +9454,9 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
     "responseContentTypes": [
       "application/json"
     ],
@@ -8803,14 +9544,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_media_media_subtitle_language_import",
     "functionName": "post1VodChannelChannelMediaMediaSubtitleLanguageImport",
-    "originalOperationId": null,
+    "originalOperationId": "VODCreateSubtitleFromFile",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/media/{media}/subtitle/{language}/import",
-    "summary": "Creates a new subtitle to a given media, from a provided file.",
-    "description": "",
+    "summary": "Create subtitle from file",
+    "description": "Creates a new subtitle to a given media, from a provided file.",
     "tags": [
-      "untagged"
+      "V2 > Subtitles"
     ],
     "mutating": true,
     "pathParameters": [
@@ -8833,7 +9574,9 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
     "responseContentTypes": [
       "application/json"
     ],
@@ -8922,14 +9665,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "delete_1_vod_channel_channel_media_media_subtitle_subtitle",
     "functionName": "delete1VodChannelChannelMediaMediaSubtitleSubtitle",
-    "originalOperationId": null,
+    "originalOperationId": "VODDeleteSubtitle",
     "domain": "vod",
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/media/{media}/subtitle/{subtitle}",
-    "summary": "Deletes a subtitle.",
-    "description": "",
+    "summary": "Delete subtitle",
+    "description": "Deletes a subtitle.",
     "tags": [
-      "untagged"
+      "V2 > Subtitles"
     ],
     "mutating": true,
     "pathParameters": [
@@ -9039,14 +9782,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_media_media_subtitle_subtitle",
     "functionName": "get1VodChannelChannelMediaMediaSubtitleSubtitle",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetSubtitle",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/media/{media}/subtitle/{subtitle}",
-    "summary": "Returns a subtitle.",
-    "description": "",
+    "summary": "Get subtitle",
+    "description": "Returns a subtitle.",
     "tags": [
-      "untagged"
+      "V2 > Subtitles"
     ],
     "mutating": false,
     "pathParameters": [
@@ -9154,16 +9897,16 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
-    "operationId": "put_1_vod_channel_channel_media_media_subtitle_subtitle",
-    "functionName": "put1VodChannelChannelMediaMediaSubtitleSubtitle",
+    "operationId": "VODUpdateSubtitle",
+    "functionName": "vodupdatesubtitle",
     "originalOperationId": null,
     "domain": "vod",
-    "method": "PUT",
+    "method": "PATCH",
     "path": "/1/vod/channel/{channel}/media/{media}/subtitle/{subtitle}",
-    "summary": "Updates a subtitle.",
-    "description": "",
+    "summary": "Update subtitle",
+    "description": "Updates a subtitle.",
     "tags": [
-      "untagged"
+      "V2 > Subtitles"
     ],
     "mutating": true,
     "pathParameters": [
@@ -9186,7 +9929,52 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
+    "operationId": "put_1_vod_channel_channel_media_media_subtitle_subtitle",
+    "functionName": "put1VodChannelChannelMediaMediaSubtitleSubtitle",
+    "originalOperationId": "VODUpdateSubtitle",
+    "domain": "vod",
+    "method": "PUT",
+    "path": "/1/vod/channel/{channel}/media/{media}/subtitle/{subtitle}",
+    "summary": "Update subtitle",
+    "description": "Updates a subtitle.",
+    "tags": [
+      "V2 > Subtitles"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "media",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "subtitle",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
     "responseContentTypes": [
       "application/json"
     ],
@@ -9275,14 +10063,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "put_1_vod_channel_channel_media_media_subtitle_subtitle_default",
     "functionName": "put1VodChannelChannelMediaMediaSubtitleSubtitleDefault",
-    "originalOperationId": null,
+    "originalOperationId": "VODSetSubtitleAsDefault",
     "domain": "vod",
     "method": "PUT",
     "path": "/1/vod/channel/{channel}/media/{media}/subtitle/{subtitle}/default",
-    "summary": "set a default subtitle.",
-    "description": "",
+    "summary": "Set subtitle as default",
+    "description": "set a default subtitle.",
     "tags": [
-      "untagged"
+      "V2 > Subtitles"
     ],
     "mutating": true,
     "pathParameters": [
@@ -9305,7 +10093,9 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
     "responseContentTypes": [
       "application/json"
     ],
@@ -9394,7 +10184,7 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_media_media_subtitle_subtitle_summarize",
     "functionName": "get1VodChannelChannelMediaMediaSubtitleSubtitleSummarize",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetSummaryFromSubtitle",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/media/{media}/subtitle/{subtitle}/summarize",
@@ -9511,7 +10301,7 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_media_media_subtitle_subtitle_summarize",
     "functionName": "post1VodChannelChannelMediaMediaSubtitleSubtitleSummarize",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetCustomSummaryFromMedia",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/media/{media}/subtitle/{subtitle}/summarize",
@@ -9541,7 +10331,9 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
     "responseContentTypes": [
       "application/json"
     ],
@@ -9628,7 +10420,7 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_media_media_subtitle_subtitle_translate",
     "functionName": "post1VodChannelChannelMediaMediaSubtitleSubtitleTranslate",
-    "originalOperationId": null,
+    "originalOperationId": "VODTranslateSubtitle",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/media/{media}/subtitle/{subtitle}/translate",
@@ -9748,7 +10540,7 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_media_media_subtitle_summarize",
     "functionName": "get1VodChannelChannelMediaMediaSubtitleSummarize",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetSummaryFromMediaAsDescription",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/media/{media}/subtitle/summarize",
@@ -9842,14 +10634,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_media_media_thumbnail",
     "functionName": "get1VodChannelChannelMediaMediaThumbnail",
-    "originalOperationId": null,
+    "originalOperationId": "VODReturnsTheMediaPoster",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/media/{media}/thumbnail",
     "summary": "Returns the media poster.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Thumbnail"
     ],
     "mutating": false,
     "pathParameters": [
@@ -9936,14 +10728,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_media_media_thumbnail",
     "functionName": "post1VodChannelChannelMediaMediaThumbnail",
-    "originalOperationId": null,
+    "originalOperationId": "VODReplacesTheThumbnailPosterForAGivenMedia",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/media/{media}/thumbnail",
     "summary": "Replaces the thumbnail & poster for a given media",
     "description": "Replaces the thumbnail & poster for a given media  with the file provided in the request as multipart/form-data.",
     "tags": [
-      "untagged"
+      "V2 > Thumbnail"
     ],
     "mutating": true,
     "pathParameters": [
@@ -9958,17 +10750,11 @@ export const vodOperations: readonly OperationMetadata[] = [
         "required": true
       }
     ],
-    "queryParameters": [
-      {
-        "name": "file",
-        "in": "query",
-        "required": true
-      }
-    ],
+    "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
     "requestContentTypes": [
-      "multipart/form-data"
+      "application/json"
     ],
     "responseContentTypes": [
       "application/json"
@@ -10063,14 +10849,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_media_media_thumbstrip",
     "functionName": "post1VodChannelChannelMediaMediaThumbstrip",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetNewThumbstripThumbnailForMediasOlderThan2024AsyncJob",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/media/{media}/thumbstrip",
     "summary": "Get new thumbstrip thumbnail ( for medias older than 2024, async job )",
-    "description": "",
+    "description": "Get thumbstrip",
     "tags": [
-      "untagged"
+      "V2 > Media"
     ],
     "mutating": true,
     "pathParameters": [
@@ -10088,7 +10874,9 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
     "responseContentTypes": [
       "application/json"
     ],
@@ -10158,7 +10946,7 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_media_media_user_activity_log",
     "functionName": "get1VodChannelChannelMediaMediaUserActivityLog",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetMediaUserActivityLog",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/media/{media}/user-activity-log",
@@ -10252,14 +11040,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_media_media_waveform",
     "functionName": "post1VodChannelChannelMediaMediaWaveform",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetNewMorePreciseWaveformForMediasOlderThan2024AsyncJob",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/media/{media}/waveform",
     "summary": "Get new more precise waveform ( for medias older than 2024, async job )",
-    "description": "",
+    "description": "Get waveform",
     "tags": [
-      "untagged"
+      "V2 > Media"
     ],
     "mutating": true,
     "pathParameters": [
@@ -10277,7 +11065,9 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
     "responseContentTypes": [
       "application/json"
     ],
@@ -10354,7 +11144,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "summary": "Deletes one or many players.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Player"
     ],
     "mutating": true,
     "pathParameters": [
@@ -10418,14 +11208,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_player",
     "functionName": "get1VodChannelChannelPlayer",
-    "originalOperationId": null,
+    "originalOperationId": "VODListsAllPlayers",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/player",
     "summary": "Lists all players.",
-    "description": "Lists all players.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Player"
     ],
     "mutating": false,
     "pathParameters": [
@@ -10435,13 +11225,7 @@ export const vodOperations: readonly OperationMetadata[] = [
         "required": true
       }
     ],
-    "queryParameters": [
-      {
-        "name": "with",
-        "in": "query",
-        "required": false
-      }
-    ],
+    "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
     "requestContentTypes": [],
@@ -10543,14 +11327,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_player",
     "functionName": "post1VodChannelChannelPlayer",
-    "originalOperationId": null,
+    "originalOperationId": "VODCreatesANewPlayer",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/player",
     "summary": "Creates a new player.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Player"
     ],
     "mutating": true,
     "pathParameters": [
@@ -10563,7 +11347,9 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
     "responseContentTypes": [
       "application/json"
     ],
@@ -10615,14 +11401,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "delete_1_vod_channel_channel_player_player",
     "functionName": "delete1VodChannelChannelPlayerPlayer",
-    "originalOperationId": null,
+    "originalOperationId": "VODDeletesAPlayer",
     "domain": "vod",
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/player/{player}",
     "summary": "Deletes a player.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Player"
     ],
     "mutating": true,
     "pathParameters": [
@@ -10711,14 +11497,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_player_player",
     "functionName": "get1VodChannelChannelPlayerPlayer",
-    "originalOperationId": null,
+    "originalOperationId": "VODReturnsAPlayer",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/player/{player}",
     "summary": "Returns a player.",
-    "description": "Returns a player.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Player"
     ],
     "mutating": false,
     "pathParameters": [
@@ -10733,18 +11519,7 @@ export const vodOperations: readonly OperationMetadata[] = [
         "required": true
       }
     ],
-    "queryParameters": [
-      {
-        "name": "with",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$player, new OptionsHttp($request",
-        "in": "query",
-        "required": true
-      }
-    ],
+    "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
     "requestContentTypes": [],
@@ -10881,16 +11656,54 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "VODUpdatesAPlayer",
+    "functionName": "vodupdatesaplayer",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "PATCH",
+    "path": "/1/vod/channel/{channel}/player/{player}",
+    "summary": "Updates a player.",
+    "description": "",
+    "tags": [
+      "V2 > Player"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "player",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
     "operationId": "put_1_vod_channel_channel_player_player",
     "functionName": "put1VodChannelChannelPlayerPlayer",
-    "originalOperationId": null,
+    "originalOperationId": "VODUpdatesAPlayer",
     "domain": "vod",
     "method": "PUT",
     "path": "/1/vod/channel/{channel}/player/{player}",
     "summary": "Updates a player.",
-    "description": "Updates a player.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Player"
     ],
     "mutating": true,
     "pathParameters": [
@@ -10984,14 +11797,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "delete_1_vod_channel_channel_player_player_ad",
     "functionName": "delete1VodChannelChannelPlayerPlayerAd",
-    "originalOperationId": null,
+    "originalOperationId": "VODDeletesOneOrManyAds",
     "domain": "vod",
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/player/{player}/ad",
     "summary": "Deletes one or many ads.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Ad"
     ],
     "mutating": true,
     "pathParameters": [
@@ -11078,14 +11891,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_player_player_ad",
     "functionName": "get1VodChannelChannelPlayerPlayerAd",
-    "originalOperationId": null,
+    "originalOperationId": "VODListsAllAds",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/player/{player}/ad",
     "summary": "Lists all ads.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Ad"
     ],
     "mutating": false,
     "pathParameters": [
@@ -11172,14 +11985,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_player_player_ad",
     "functionName": "post1VodChannelChannelPlayerPlayerAd",
-    "originalOperationId": null,
+    "originalOperationId": "VODCreatesANewAd",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/player/{player}/ad",
     "summary": "Creates a new ad.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Ad"
     ],
     "mutating": true,
     "pathParameters": [
@@ -11197,7 +12010,9 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
     "responseContentTypes": [
       "application/json"
     ],
@@ -11266,14 +12081,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "delete_1_vod_channel_channel_player_player_ad_ad",
     "functionName": "delete1VodChannelChannelPlayerPlayerAdAd",
-    "originalOperationId": null,
+    "originalOperationId": "VODDeletesAAd",
     "domain": "vod",
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/player/{player}/ad/{ad}",
     "summary": "Deletes a ad.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Ad"
     ],
     "mutating": true,
     "pathParameters": [
@@ -11383,14 +12198,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_player_player_ad_ad",
     "functionName": "get1VodChannelChannelPlayerPlayerAdAd",
-    "originalOperationId": null,
+    "originalOperationId": "VODReturnsAAd",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/player/{player}/ad/{ad}",
     "summary": "Returns a ad.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Ad"
     ],
     "mutating": false,
     "pathParameters": [
@@ -11498,16 +12313,16 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
-    "operationId": "put_1_vod_channel_channel_player_player_ad_ad",
-    "functionName": "put1VodChannelChannelPlayerPlayerAdAd",
+    "operationId": "VODUpdatesAAd",
+    "functionName": "vodupdatesaad",
     "originalOperationId": null,
     "domain": "vod",
-    "method": "PUT",
+    "method": "PATCH",
     "path": "/1/vod/channel/{channel}/player/{player}/ad/{ad}",
     "summary": "Updates a ad.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Ad"
     ],
     "mutating": true,
     "pathParameters": [
@@ -11530,7 +12345,52 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
+    "operationId": "put_1_vod_channel_channel_player_player_ad_ad",
+    "functionName": "put1VodChannelChannelPlayerPlayerAdAd",
+    "originalOperationId": "VODUpdatesAAd",
+    "domain": "vod",
+    "method": "PUT",
+    "path": "/1/vod/channel/{channel}/player/{player}/ad/{ad}",
+    "summary": "Updates a ad.",
+    "description": "",
+    "tags": [
+      "V2 > Ad"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "player",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "ad",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
     "responseContentTypes": [
       "application/json"
     ],
@@ -11617,14 +12477,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_player_player_copy",
     "functionName": "post1VodChannelChannelPlayerPlayerCopy",
-    "originalOperationId": null,
+    "originalOperationId": "VODDuplicatesAPlayer",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/player/{player}/copy",
     "summary": "Duplicates a player.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Player"
     ],
     "mutating": true,
     "pathParameters": [
@@ -11711,14 +12571,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "delete_1_vod_channel_channel_playlist",
     "functionName": "delete1VodChannelChannelPlaylist",
-    "originalOperationId": null,
+    "originalOperationId": "VODDeletesOneOrManyPlaylists",
     "domain": "vod",
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/playlist",
     "summary": "Deletes one or many playlists.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Playlist"
     ],
     "mutating": true,
     "pathParameters": [
@@ -11782,14 +12642,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_playlist",
     "functionName": "get1VodChannelChannelPlaylist",
-    "originalOperationId": null,
+    "originalOperationId": "VODListsAllPlaylists",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/playlist",
     "summary": "Lists all playlists.",
-    "description": "Lists all playlists.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Playlist"
     ],
     "mutating": false,
     "pathParameters": [
@@ -11799,13 +12659,7 @@ export const vodOperations: readonly OperationMetadata[] = [
         "required": true
       }
     ],
-    "queryParameters": [
-      {
-        "name": "with",
-        "in": "query",
-        "required": false
-      }
-    ],
+    "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
     "requestContentTypes": [],
@@ -11898,14 +12752,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_playlist",
     "functionName": "post1VodChannelChannelPlaylist",
-    "originalOperationId": null,
+    "originalOperationId": "VODCreatesANewPlaylist",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/playlist",
     "summary": "Creates a new playlist.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Playlist"
     ],
     "mutating": true,
     "pathParameters": [
@@ -11918,7 +12772,9 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
     "responseContentTypes": [
       "application/json"
     ],
@@ -11971,14 +12827,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "delete_1_vod_channel_channel_playlist_playlist",
     "functionName": "delete1VodChannelChannelPlaylistPlaylist",
-    "originalOperationId": null,
+    "originalOperationId": "VODDeletesAPlaylist",
     "domain": "vod",
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/playlist/{playlist}",
     "summary": "Deletes a playlist.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Playlist"
     ],
     "mutating": true,
     "pathParameters": [
@@ -12065,14 +12921,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_playlist_playlist",
     "functionName": "get1VodChannelChannelPlaylistPlaylist",
-    "originalOperationId": null,
+    "originalOperationId": "VODReturnsAPlaylist",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/playlist/{playlist}",
     "summary": "Returns a playlist.",
-    "description": "Returns a playlist.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Playlist"
     ],
     "mutating": false,
     "pathParameters": [
@@ -12087,18 +12943,7 @@ export const vodOperations: readonly OperationMetadata[] = [
         "required": true
       }
     ],
-    "queryParameters": [
-      {
-        "name": "with",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$playlist, new OptionsHttp($request",
-        "in": "query",
-        "required": true
-      }
-    ],
+    "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
     "requestContentTypes": [],
@@ -12228,14 +13073,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "patch_1_vod_channel_channel_playlist_playlist",
     "functionName": "patch1VodChannelChannelPlaylistPlaylist",
-    "originalOperationId": null,
+    "originalOperationId": "VODUpdatesAPlaylist",
     "domain": "vod",
     "method": "PATCH",
     "path": "/1/vod/channel/{channel}/playlist/{playlist}",
     "summary": "Updates a playlist.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Playlist"
     ],
     "mutating": true,
     "pathParameters": [
@@ -12253,7 +13098,9 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
     "responseContentTypes": [
       "application/json"
     ],
@@ -12324,14 +13171,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "put_1_vod_channel_channel_playlist_playlist",
     "functionName": "put1VodChannelChannelPlaylistPlaylist",
-    "originalOperationId": null,
+    "originalOperationId": "VODUpdatesAPlaylist",
     "domain": "vod",
     "method": "PUT",
     "path": "/1/vod/channel/{channel}/playlist/{playlist}",
     "summary": "Updates a playlist.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Playlist"
     ],
     "mutating": true,
     "pathParameters": [
@@ -12349,7 +13196,9 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
     "responseContentTypes": [
       "application/json"
     ],
@@ -12420,7 +13269,7 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_playlist_playlist_attach",
     "functionName": "post1VodChannelChannelPlaylistPlaylistAttach",
-    "originalOperationId": null,
+    "originalOperationId": "VODAddsOneOrManyGivenMediasfoldersToAPlaylist",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/playlist/{playlist}/attach",
@@ -12516,14 +13365,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_playlist_playlist_browse_folder",
     "functionName": "get1VodChannelChannelPlaylistPlaylistBrowseFolder",
-    "originalOperationId": null,
+    "originalOperationId": "VODListsAllChildrenOfAGivenFolderWithAttachedToPlaylistFlag",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/playlist/{playlist}/browse/{folder?}",
     "summary": "Lists all children of a given folder, with attached to playlist flag.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Playlist"
     ],
     "mutating": false,
     "pathParameters": [
@@ -12557,7 +13406,7 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_playlist_playlist_copy",
     "functionName": "post1VodChannelChannelPlaylistPlaylistCopy",
-    "originalOperationId": null,
+    "originalOperationId": "VODDuplicatesAPlaylist",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/playlist/{playlist}/copy",
@@ -12653,7 +13502,7 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "delete_1_vod_channel_channel_playlist_playlist_detach",
     "functionName": "delete1VodChannelChannelPlaylistPlaylistDetach",
-    "originalOperationId": null,
+    "originalOperationId": "VODRemovesOneOrManyGivenMediasfoldersFromAPlaylist",
     "domain": "vod",
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/playlist/{playlist}/detach",
@@ -12749,7 +13598,7 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "delete_1_vod_channel_channel_playlist_playlist_image",
     "functionName": "delete1VodChannelChannelPlaylistPlaylistImage",
-    "originalOperationId": null,
+    "originalOperationId": "VODDeletesAPlaylistImage",
     "domain": "vod",
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/playlist/{playlist}/image",
@@ -12843,7 +13692,7 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_playlist_playlist_image",
     "functionName": "get1VodChannelChannelPlaylistPlaylistImage",
-    "originalOperationId": null,
+    "originalOperationId": "VODReturnsAPlaylistImage",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/playlist/{playlist}/image",
@@ -12938,7 +13787,7 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_playlist_playlist_media",
     "functionName": "get1VodChannelChannelPlaylistPlaylistMedia",
-    "originalOperationId": null,
+    "originalOperationId": "VODListsAllMediasOfAPlaylist",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/playlist/{playlist}/media",
@@ -13034,7 +13883,7 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_playlist_playlist_media_move_after",
     "functionName": "post1VodChannelChannelPlaylistPlaylistMediaMoveAfter",
-    "originalOperationId": null,
+    "originalOperationId": "VODMovesOneOrManyGivenMediasAfterAGivenMedia",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/playlist/{playlist}/media/move/after",
@@ -13059,7 +13908,9 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
     "responseContentTypes": [
       "application/json"
     ],
@@ -13130,7 +13981,7 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_playlist_playlist_media_move_before",
     "functionName": "post1VodChannelChannelPlaylistPlaylistMediaMoveBefore",
-    "originalOperationId": null,
+    "originalOperationId": "VODMovesOneOrManyGivenMediasBeforeAGivenMedia",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/playlist/{playlist}/media/move/before",
@@ -13155,7 +14006,9 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
     "responseContentTypes": [
       "application/json"
     ],
@@ -13226,7 +14079,7 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_playlist_playlist_media_move_down",
     "functionName": "post1VodChannelChannelPlaylistPlaylistMediaMoveDown",
-    "originalOperationId": null,
+    "originalOperationId": "VODMovesOneOrManyGivenMediasOnePositionDown",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/playlist/{playlist}/media/move/down",
@@ -13251,7 +14104,9 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
     "responseContentTypes": [
       "application/json"
     ],
@@ -13322,7 +14177,7 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_playlist_playlist_media_move_up",
     "functionName": "post1VodChannelChannelPlaylistPlaylistMediaMoveUp",
-    "originalOperationId": null,
+    "originalOperationId": "VODMovesOneOrManyGivenMediasOnePositionUp",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/playlist/{playlist}/media/move/up",
@@ -13347,7 +14202,9 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
     "responseContentTypes": [
       "application/json"
     ],
@@ -13418,14 +14275,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_playlist_attach",
     "functionName": "post1VodChannelChannelPlaylistAttach",
-    "originalOperationId": null,
+    "originalOperationId": "VODAddsOneOrManyGivenMediasfoldersToOneOrManyPlaylists",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/playlist/attach",
     "summary": "Adds one or many given medias/folders to one or many playlists.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Playlist"
     ],
     "mutating": true,
     "pathParameters": [
@@ -13491,14 +14348,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "delete_1_vod_channel_channel_playlist_detach",
     "functionName": "delete1VodChannelChannelPlaylistDetach",
-    "originalOperationId": null,
+    "originalOperationId": "VODRemovesOneOrManyGivenMediasfoldersFromOneOrManyPlaylists",
     "domain": "vod",
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/playlist/detach",
     "summary": "Removes one or many given medias/folders from one or many playlists.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Playlist"
     ],
     "mutating": true,
     "pathParameters": [
@@ -13564,14 +14421,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_share",
     "functionName": "get1VodChannelChannelShare",
-    "originalOperationId": null,
+    "originalOperationId": "VODListsAllShares",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/share",
     "summary": "Lists all shares.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Share"
     ],
     "mutating": false,
     "pathParameters": [
@@ -13637,14 +14494,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_share",
     "functionName": "post1VodChannelChannelShare",
-    "originalOperationId": null,
+    "originalOperationId": "VODCreatesANewShareToAGivenTarget",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/share",
     "summary": "Creates a new share to a given target",
     "description": "Creates a share media or playlist, returns a share having id in order to build this url : https://player.vod2.infomaniak.com/res/embed/{{ ID }}.html",
     "tags": [
-      "untagged"
+      "V2 > Share"
     ],
     "mutating": true,
     "pathParameters": [
@@ -13714,14 +14571,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "delete_1_vod_channel_channel_share_share",
     "functionName": "delete1VodChannelChannelShareShare",
-    "originalOperationId": null,
+    "originalOperationId": "VODDeletesAShare",
     "domain": "vod",
     "method": "DELETE",
     "path": "/1/vod/channel/{channel}/share/{share}",
     "summary": "Deletes a share.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Share"
     ],
     "mutating": true,
     "pathParameters": [
@@ -13808,14 +14665,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_share_share",
     "functionName": "get1VodChannelChannelShareShare",
-    "originalOperationId": null,
+    "originalOperationId": "VODReturnsAShare",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/share/{share}",
     "summary": "Returns a share.",
-    "description": "Returns a share.",
+    "description": "",
     "tags": [
-      "untagged"
+      "V2 > Share"
     ],
     "mutating": false,
     "pathParameters": [
@@ -13830,18 +14687,7 @@ export const vodOperations: readonly OperationMetadata[] = [
         "required": true
       }
     ],
-    "queryParameters": [
-      {
-        "name": "with",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$share, new OptionsHttp($request",
-        "in": "query",
-        "required": true
-      }
-    ],
+    "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
     "requestContentTypes": [],
@@ -13975,16 +14821,16 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
-    "operationId": "put_1_vod_channel_channel_share_share",
-    "functionName": "put1VodChannelChannelShareShare",
+    "operationId": "VODUpdatesAShare",
+    "functionName": "vodupdatesashare",
     "originalOperationId": null,
     "domain": "vod",
-    "method": "PUT",
+    "method": "PATCH",
     "path": "/1/vod/channel/{channel}/share/{share}",
     "summary": "Updates a share.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Share"
     ],
     "mutating": true,
     "pathParameters": [
@@ -14002,7 +14848,47 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
+    "operationId": "put_1_vod_channel_channel_share_share",
+    "functionName": "put1VodChannelChannelShareShare",
+    "originalOperationId": "VODUpdatesAShare",
+    "domain": "vod",
+    "method": "PUT",
+    "path": "/1/vod/channel/{channel}/share/{share}",
+    "summary": "Updates a share.",
+    "description": "",
+    "tags": [
+      "V2 > Share"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "share",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
     "responseContentTypes": [
       "application/json"
     ],
@@ -14073,14 +14959,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_share_share_token",
     "functionName": "post1VodChannelChannelShareShareToken",
-    "originalOperationId": null,
+    "originalOperationId": "VODCreateATokenFromAShare",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/share/{share}/token",
     "summary": "Create a token from a share",
     "description": "Create a token from a share, please take care to add https://player.vod2.infomaniak.com and https://api.vod2.infomaniak.com when using allowed_domains along when using infomaniak player",
     "tags": [
-      "untagged"
+      "V2 > Share"
     ],
     "mutating": true,
     "pathParameters": [
@@ -14098,9 +14984,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [
-      "application/json"
-    ],
+    "requestContentTypes": [],
     "responseContentTypes": [
       "application/json"
     ],
@@ -14174,14 +15058,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_statistics_avg_time",
     "functionName": "get1VodChannelChannelStatisticsAvgTime",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetAverageTime",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/statistics/avg_time",
     "summary": "Get average time",
     "description": "Get average consumed time",
     "tags": [
-      "untagged"
+      "V2 > Statistics"
     ],
     "mutating": false,
     "pathParameters": [
@@ -14198,7 +15082,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/statistics/avg_time",
@@ -14268,14 +15152,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_statistics_consumption",
     "functionName": "get1VodChannelChannelStatisticsConsumption",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetChannelConsumption",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/statistics/consumption",
     "summary": "Get channel consumption",
     "description": "Get channel consumption",
     "tags": [
-      "untagged"
+      "V2 > Statistics"
     ],
     "mutating": false,
     "pathParameters": [
@@ -14292,7 +15176,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/statistics/consumption",
@@ -14362,14 +15246,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_statistics_consumption_encodings_histogram",
     "functionName": "get1VodChannelChannelStatisticsConsumptionEncodingsHistogram",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetChannelConsumptionPerEncoding",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/statistics/consumption/encodings/histogram",
     "summary": "Get channel consumption per encoding",
     "description": "Get channel consumption per encoding",
     "tags": [
-      "untagged"
+      "V2 > Statistics"
     ],
     "mutating": false,
     "pathParameters": [
@@ -14386,7 +15270,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/statistics/consumption/encodings/histogram",
@@ -14473,16 +15357,16 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
-    "operationId": "get_1_vod_channel_channel_statistics_media",
-    "functionName": "get1VodChannelChannelStatisticsMedia",
+    "operationId": "VODGetChannelTopCitites",
+    "functionName": "vodgetchanneltopcitites",
     "originalOperationId": null,
     "domain": "vod",
     "method": "GET",
-    "path": "/1/vod/channel/{channel}/statistics/media",
-    "summary": "Get channel top medias",
-    "description": "Get channel top medias",
+    "path": "/1/vod/channel/{channel}/statistics/geolocation/cities",
+    "summary": "Get channel top citites",
+    "description": "Get channel top citites",
     "tags": [
-      "untagged"
+      "V2 > Statistics"
     ],
     "mutating": false,
     "pathParameters": [
@@ -14499,7 +15383,100 @@ export const vodOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
+    "auth": [],
+    "docs": null
+  },
+  {
+    "operationId": "VODGetChannelTopClusters",
+    "functionName": "vodgetchanneltopclusters",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "GET",
+    "path": "/1/vod/channel/{channel}/statistics/geolocation/clusters",
+    "summary": "Get channel top clusters",
+    "description": "Get channel top clusters",
+    "tags": [
+      "V2 > Statistics"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": true,
+    "auth": [],
+    "docs": null
+  },
+  {
+    "operationId": "VODGetChannelTopCountries",
+    "functionName": "vodgetchanneltopcountries",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "GET",
+    "path": "/1/vod/channel/{channel}/statistics/geolocation/countries",
+    "summary": "Get channel top countries",
+    "description": "Get channel top countries",
+    "tags": [
+      "V2 > Statistics"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": true,
+    "auth": [],
+    "docs": null
+  },
+  {
+    "operationId": "get_1_vod_channel_channel_statistics_media",
+    "functionName": "get1VodChannelChannelStatisticsMedia",
+    "originalOperationId": "VODGetChannelTopMedias",
+    "domain": "vod",
+    "method": "GET",
+    "path": "/1/vod/channel/{channel}/statistics/media",
+    "summary": "Get channel top medias",
+    "description": "Get channel top medias",
+    "tags": [
+      "V2 > Statistics"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": true,
     "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/statistics/media",
@@ -14569,14 +15546,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_statistics_media_media_consumption",
     "functionName": "get1VodChannelChannelStatisticsMediaMediaConsumption",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetMediaConsumption",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/statistics/media/{media}/consumption",
     "summary": "Get media consumption",
     "description": "Get media consumption",
     "tags": [
-      "untagged"
+      "V2 > Statistics"
     ],
     "mutating": false,
     "pathParameters": [
@@ -14598,7 +15575,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/statistics/media/%7Bmedia%7D/consumption",
@@ -14687,14 +15664,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_statistics_media_media_consumption_encodings_histogram",
     "functionName": "get1VodChannelChannelStatisticsMediaMediaConsumptionEncodingsHistogram",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetMediaConsumptionPerEncoding",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/statistics/media/{media}/consumption/encodings/histogram",
     "summary": "Get media consumption per encoding",
     "description": "Get media consumption per encoding",
     "tags": [
-      "untagged"
+      "V2 > Statistics"
     ],
     "mutating": false,
     "pathParameters": [
@@ -14716,7 +15693,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/statistics/media/%7Bmedia%7D/consumption/encodings/histogram",
@@ -14822,16 +15799,16 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
-    "operationId": "get_1_vod_channel_channel_statistics_media_media_geolocation_clusters",
-    "functionName": "get1VodChannelChannelStatisticsMediaMediaGeolocationClusters",
+    "operationId": "VODGetMediaTopCities",
+    "functionName": "vodgetmediatopcities",
     "originalOperationId": null,
     "domain": "vod",
     "method": "GET",
-    "path": "/1/vod/channel/{channel}/statistics/media/{media}/geolocation/clusters",
-    "summary": "Get media top clusters",
-    "description": "Get media top clusters",
+    "path": "/1/vod/channel/{channel}/statistics/media/{media}/geolocation/cities",
+    "summary": "Get media top cities",
+    "description": "Get media top citites",
     "tags": [
-      "untagged"
+      "V2 > Statistics"
     ],
     "mutating": false,
     "pathParameters": [
@@ -14853,7 +15830,43 @@ export const vodOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
+    "auth": [],
+    "docs": null
+  },
+  {
+    "operationId": "get_1_vod_channel_channel_statistics_media_media_geolocation_clusters",
+    "functionName": "get1VodChannelChannelStatisticsMediaMediaGeolocationClusters",
+    "originalOperationId": "VODGetMediaTopClusters",
+    "domain": "vod",
+    "method": "GET",
+    "path": "/1/vod/channel/{channel}/statistics/media/{media}/geolocation/clusters",
+    "summary": "Get media top clusters",
+    "description": "Get media top clusters",
+    "tags": [
+      "V2 > Statistics"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "media",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": true,
     "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/statistics/media/%7Bmedia%7D/geolocation/clusters",
@@ -14923,14 +15936,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_statistics_media_media_geolocation_countries",
     "functionName": "get1VodChannelChannelStatisticsMediaMediaGeolocationCountries",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetMediaTopCountries",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/statistics/media/{media}/geolocation/countries",
     "summary": "Get media top countries",
     "description": "Get media top countries",
     "tags": [
-      "untagged"
+      "V2 > Statistics"
     ],
     "mutating": false,
     "pathParameters": [
@@ -14952,7 +15965,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/statistics/media/%7Bmedia%7D/geolocation/countries",
@@ -15022,14 +16035,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_statistics_media_media_technologies_browsers_shares",
     "functionName": "get1VodChannelChannelStatisticsMediaMediaTechnologiesBrowsersShares",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetBrowserSharesPerMedia",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/statistics/media/{media}/technologies/browsers/shares",
     "summary": "Get browser shares per media",
     "description": "Get browser shares per media",
     "tags": [
-      "untagged"
+      "V2 > Statistics"
     ],
     "mutating": false,
     "pathParameters": [
@@ -15051,7 +16064,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/statistics/media/%7Bmedia%7D/technologies/browsers/shares",
@@ -15140,14 +16153,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_statistics_media_media_technologies_os_shares",
     "functionName": "get1VodChannelChannelStatisticsMediaMediaTechnologiesOsShares",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetOsSharesPerMedia",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/statistics/media/{media}/technologies/os/shares",
     "summary": "Get os shares per media",
     "description": "Get os shares per media",
     "tags": [
-      "untagged"
+      "V2 > Statistics"
     ],
     "mutating": false,
     "pathParameters": [
@@ -15169,7 +16182,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/statistics/media/%7Bmedia%7D/technologies/os/shares",
@@ -15258,14 +16271,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_statistics_media_media_technologies_playback_shares",
     "functionName": "get1VodChannelChannelStatisticsMediaMediaTechnologiesPlaybackShares",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetPlaybacksSharesPerMedia",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/statistics/media/{media}/technologies/playback/shares",
     "summary": "Get playbacks shares per media",
     "description": "Get playbacks shares per media",
     "tags": [
-      "untagged"
+      "V2 > Statistics"
     ],
     "mutating": false,
     "pathParameters": [
@@ -15287,7 +16300,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/statistics/media/%7Bmedia%7D/technologies/playback/shares",
@@ -15376,14 +16389,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_statistics_media_media_technologies_players_shares",
     "functionName": "get1VodChannelChannelStatisticsMediaMediaTechnologiesPlayersShares",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetPlayersSharesPerMedia",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/statistics/media/{media}/technologies/players/shares",
     "summary": "Get players shares per media",
     "description": "Get players shares per media",
     "tags": [
-      "untagged"
+      "V2 > Statistics"
     ],
     "mutating": false,
     "pathParameters": [
@@ -15405,7 +16418,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/statistics/media/%7Bmedia%7D/technologies/players/shares",
@@ -15501,7 +16514,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "summary": "Get media viewers",
     "description": "Get media viewers",
     "tags": [
-      "untagged"
+      "V2 > Statistics"
     ],
     "mutating": false,
     "pathParameters": [
@@ -15516,20 +16529,14 @@ export const vodOperations: readonly OperationMetadata[] = [
         "required": true
       }
     ],
-    "queryParameters": [
-      {
-        "name": "medias",
-        "in": "query",
-        "required": true
-      }
-    ],
+    "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
     "requestContentTypes": [],
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/statistics/media/%7Bmedia%7D/viewers",
@@ -15637,14 +16644,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_statistics_media_media_viewers_encodings_histogram",
     "functionName": "get1VodChannelChannelStatisticsMediaMediaViewersEncodingsHistogram",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetMediaViewersPerEncodingHistogram",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/statistics/media/{media}/viewers/encodings/histogram",
     "summary": "Get media viewers per encoding histogram",
     "description": "Get media viewers per encoding histogram",
     "tags": [
-      "untagged"
+      "V2 > Statistics"
     ],
     "mutating": false,
     "pathParameters": [
@@ -15666,7 +16673,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/statistics/media/%7Bmedia%7D/viewers/encodings/histogram",
@@ -15755,14 +16762,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_statistics_media_media_viewers_encodings_shares",
     "functionName": "get1VodChannelChannelStatisticsMediaMediaViewersEncodingsShares",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetMediaViewersPerEncodingShare",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/statistics/media/{media}/viewers/encodings/shares",
     "summary": "Get media viewers per encoding share",
     "description": "Get media viewers per encoding share",
     "tags": [
-      "untagged"
+      "V2 > Statistics"
     ],
     "mutating": false,
     "pathParameters": [
@@ -15784,7 +16791,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/statistics/media/%7Bmedia%7D/viewers/encodings/shares",
@@ -15871,16 +16878,16 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
-    "operationId": "get_1_vod_channel_channel_statistics_media_media_viewers_uniques",
-    "functionName": "get1VodChannelChannelStatisticsMediaMediaViewersUniques",
+    "operationId": "VODGetMediaViewersHistogram",
+    "functionName": "vodgetmediaviewershistogram",
     "originalOperationId": null,
     "domain": "vod",
     "method": "GET",
-    "path": "/1/vod/channel/{channel}/statistics/media/{media}/viewers/uniques",
-    "summary": "Get media unique viewers",
-    "description": "Get media unique viewers",
+    "path": "/1/vod/channel/{channel}/statistics/media/{media}/viewers/histogram",
+    "summary": "Get media viewers histogram",
+    "description": "Get media viewers histogram",
     "tags": [
-      "untagged"
+      "V2 > Statistics"
     ],
     "mutating": false,
     "pathParameters": [
@@ -15895,20 +16902,50 @@ export const vodOperations: readonly OperationMetadata[] = [
         "required": true
       }
     ],
-    "queryParameters": [
-      {
-        "name": "medias",
-        "in": "query",
-        "required": true
-      }
-    ],
+    "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
     "requestContentTypes": [],
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
+    "auth": [],
+    "docs": null
+  },
+  {
+    "operationId": "get_1_vod_channel_channel_statistics_media_media_viewers_uniques",
+    "functionName": "get1VodChannelChannelStatisticsMediaMediaViewersUniques",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "GET",
+    "path": "/1/vod/channel/{channel}/statistics/media/{media}/viewers/uniques",
+    "summary": "Get media unique viewers",
+    "description": "Get media unique viewers",
+    "tags": [
+      "V2 > Statistics"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "media",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": true,
     "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/statistics/media/%7Bmedia%7D/viewers/uniques",
@@ -16016,14 +17053,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_statistics_media_media_viewing",
     "functionName": "get1VodChannelChannelStatisticsMediaMediaViewing",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetMediaViewingTime",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/statistics/media/{media}/viewing",
     "summary": "Get media viewing time",
     "description": "Get media viewing time",
     "tags": [
-      "untagged"
+      "V2 > Statistics"
     ],
     "mutating": false,
     "pathParameters": [
@@ -16045,7 +17082,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/statistics/media/%7Bmedia%7D/viewing",
@@ -16134,14 +17171,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_statistics_media_media_viewing_encodings_histogram",
     "functionName": "get1VodChannelChannelStatisticsMediaMediaViewingEncodingsHistogram",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetViewingTimePerEncodingAndMedia",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/statistics/media/{media}/viewing/encodings/histogram",
     "summary": "Get viewing time per encoding and media",
     "description": "Get viewing time per encoding and media",
     "tags": [
-      "untagged"
+      "V2 > Statistics"
     ],
     "mutating": false,
     "pathParameters": [
@@ -16163,7 +17200,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/statistics/media/%7Bmedia%7D/viewing/encodings/histogram",
@@ -16271,14 +17308,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_statistics_technologies_browsers_shares",
     "functionName": "get1VodChannelChannelStatisticsTechnologiesBrowsersShares",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetChannelBrowserShares",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/statistics/technologies/browsers/shares",
     "summary": "Get channel browser shares",
     "description": "Get channel browser shares",
     "tags": [
-      "untagged"
+      "V2 > Statistics"
     ],
     "mutating": false,
     "pathParameters": [
@@ -16295,7 +17332,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/statistics/technologies/browsers/shares",
@@ -16365,14 +17402,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_statistics_technologies_os_shares",
     "functionName": "get1VodChannelChannelStatisticsTechnologiesOsShares",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetChannelOsShares",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/statistics/technologies/os/shares",
     "summary": "Get channel os shares",
     "description": "Get channel os shares",
     "tags": [
-      "untagged"
+      "V2 > Statistics"
     ],
     "mutating": false,
     "pathParameters": [
@@ -16389,7 +17426,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/statistics/technologies/os/shares",
@@ -16459,14 +17496,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_statistics_technologies_playback_shares",
     "functionName": "get1VodChannelChannelStatisticsTechnologiesPlaybackShares",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetChannelPlaybacksShares",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/statistics/technologies/playback/shares",
     "summary": "Get channel playbacks shares",
     "description": "Get channel playbacks shares",
     "tags": [
-      "untagged"
+      "V2 > Statistics"
     ],
     "mutating": false,
     "pathParameters": [
@@ -16483,7 +17520,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/statistics/technologies/playback/shares",
@@ -16553,14 +17590,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_statistics_technologies_players_shares",
     "functionName": "get1VodChannelChannelStatisticsTechnologiesPlayersShares",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetChannelPlayersShares",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/statistics/technologies/players/shares",
     "summary": "Get channel players shares",
     "description": "Get channel players shares",
     "tags": [
-      "untagged"
+      "V2 > Statistics"
     ],
     "mutating": false,
     "pathParameters": [
@@ -16577,7 +17614,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/statistics/technologies/players/shares",
@@ -16647,14 +17684,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_statistics_time_ip",
     "functionName": "get1VodChannelChannelStatisticsTimeIp",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetConsumedTimePerIp",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/statistics/time_ip",
     "summary": "Get consumed time per ip",
     "description": "Get consumed time per ip : might timeout if there's too much values to return",
     "tags": [
-      "untagged"
+      "V2 > Statistics"
     ],
     "mutating": false,
     "pathParameters": [
@@ -16671,7 +17708,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/statistics/time_ip",
@@ -16742,14 +17779,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_statistics_viewers",
     "functionName": "get1VodChannelChannelStatisticsViewers",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetChannelViewers",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/statistics/viewers",
     "summary": "Get channel viewers",
     "description": "Get channel viewers",
     "tags": [
-      "untagged"
+      "V2 > Statistics"
     ],
     "mutating": false,
     "pathParameters": [
@@ -16766,7 +17803,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/statistics/viewers",
@@ -16836,14 +17873,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_statistics_viewers_encodings_histogram",
     "functionName": "get1VodChannelChannelStatisticsViewersEncodingsHistogram",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetChannelViewersPerEncodingHistogram",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/statistics/viewers/encodings/histogram",
     "summary": "Get channel viewers per encoding histogram",
     "description": "Get channel viewers per encoding histogram",
     "tags": [
-      "untagged"
+      "V2 > Statistics"
     ],
     "mutating": false,
     "pathParameters": [
@@ -16860,7 +17897,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/statistics/viewers/encodings/histogram",
@@ -16930,14 +17967,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_statistics_viewers_encodings_shares",
     "functionName": "get1VodChannelChannelStatisticsViewersEncodingsShares",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetChannelViewersPerEncodingShare",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/statistics/viewers/encodings/shares",
     "summary": "Get channel viewers per encoding share",
     "description": "Get channel viewers per encoding share",
     "tags": [
-      "untagged"
+      "V2 > Statistics"
     ],
     "mutating": false,
     "pathParameters": [
@@ -16954,7 +17991,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/statistics/viewers/encodings/shares",
@@ -17024,14 +18061,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_statistics_viewers_histogram",
     "functionName": "get1VodChannelChannelStatisticsViewersHistogram",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetChannelViewersHistogram",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/statistics/viewers/histogram",
     "summary": "Get channel viewers histogram",
     "description": "Get channel viewers histogram",
     "tags": [
-      "untagged"
+      "V2 > Statistics"
     ],
     "mutating": false,
     "pathParameters": [
@@ -17048,7 +18085,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/statistics/viewers/histogram",
@@ -17137,14 +18174,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_statistics_viewers_medias",
     "functionName": "get1VodChannelChannelStatisticsViewersMedias",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetMediaViewers",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/statistics/viewers/medias",
     "summary": "Get media viewers",
     "description": "Get media viewers",
     "tags": [
-      "untagged"
+      "V2 > Statistics"
     ],
     "mutating": false,
     "pathParameters": [
@@ -17154,20 +18191,14 @@ export const vodOperations: readonly OperationMetadata[] = [
         "required": true
       }
     ],
-    "queryParameters": [
-      {
-        "name": "medias",
-        "in": "query",
-        "required": true
-      }
-    ],
+    "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
     "requestContentTypes": [],
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/statistics/viewers/medias",
@@ -17256,14 +18287,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_statistics_viewers_uniques",
     "functionName": "get1VodChannelChannelStatisticsViewersUniques",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetChannelUniqueViewers",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/statistics/viewers/uniques",
     "summary": "Get channel unique viewers",
     "description": "Get channel unique viewers",
     "tags": [
-      "untagged"
+      "V2 > Statistics"
     ],
     "mutating": false,
     "pathParameters": [
@@ -17280,7 +18311,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/statistics/viewers/uniques",
@@ -17350,14 +18381,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_statistics_viewers_uniques_medias",
     "functionName": "get1VodChannelChannelStatisticsViewersUniquesMedias",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetMediaUniqueViewers",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/statistics/viewers/uniques/medias",
     "summary": "Get media unique viewers",
     "description": "Get media unique viewers",
     "tags": [
-      "untagged"
+      "V2 > Statistics"
     ],
     "mutating": false,
     "pathParameters": [
@@ -17367,20 +18398,14 @@ export const vodOperations: readonly OperationMetadata[] = [
         "required": true
       }
     ],
-    "queryParameters": [
-      {
-        "name": "medias",
-        "in": "query",
-        "required": true
-      }
-    ],
+    "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
     "requestContentTypes": [],
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/statistics/viewers/uniques/medias",
@@ -17469,14 +18494,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_statistics_viewing",
     "functionName": "get1VodChannelChannelStatisticsViewing",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetChannelViewingTime",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/statistics/viewing",
     "summary": "Get channel viewing time",
     "description": "Get channel viewing time",
     "tags": [
-      "untagged"
+      "V2 > Statistics"
     ],
     "mutating": false,
     "pathParameters": [
@@ -17493,7 +18518,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/statistics/viewing",
@@ -17563,14 +18588,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_statistics_viewing_encodings_histogram",
     "functionName": "get1VodChannelChannelStatisticsViewingEncodingsHistogram",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetChannelViewingTimePerEncoding",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/statistics/viewing/encodings/histogram",
     "summary": "Get channel viewing time per encoding",
     "description": "Get channel viewing time per encoding",
     "tags": [
-      "untagged"
+      "V2 > Statistics"
     ],
     "mutating": false,
     "pathParameters": [
@@ -17587,7 +18612,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "responseContentTypes": [
       "application/json"
     ],
-    "deprecated": false,
+    "deprecated": true,
     "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/1/vod/channel/%7Bchannel%7D/statistics/viewing/encodings/histogram",
@@ -17657,14 +18682,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_upload",
     "functionName": "get1VodChannelChannelUpload",
-    "originalOperationId": null,
+    "originalOperationId": "VODListUploads",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/upload",
     "summary": "List uploads",
-    "description": "",
+    "description": "Lists uploads",
     "tags": [
-      "untagged"
+      "V2 > Upload"
     ],
     "mutating": false,
     "pathParameters": [
@@ -17728,14 +18753,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_1_vod_channel_channel_upload",
     "functionName": "post1VodChannelChannelUpload",
-    "originalOperationId": null,
+    "originalOperationId": "VODCreateNewMedia",
     "domain": "vod",
     "method": "POST",
     "path": "/1/vod/channel/{channel}/upload",
     "summary": "Create new Media",
     "description": "Creates new Media with either\n$post = ['folder' => $folderIdentifier, 'filename' => $fileName, 'url' => $videoUrl]; // uploading file from url\n$post = ['folder' => $folderIdentifier, 'name' => $fileName, 'file' => new \\CURLFile($filePath, '', $fileName)]; // uploading file",
     "tags": [
-      "untagged"
+      "V2 > Upload"
     ],
     "mutating": true,
     "pathParameters": [
@@ -17746,18 +18771,9 @@ export const vodOperations: readonly OperationMetadata[] = [
       }
     ],
     "queryParameters": [],
-    "headerParameters": [
-      {
-        "name": "Digest",
-        "in": "header",
-        "required": false
-      }
-    ],
+    "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [
-      "application/json",
-      "file"
-    ],
+    "requestContentTypes": [],
     "responseContentTypes": [
       "application/json"
     ],
@@ -17849,7 +18865,7 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_channel_channel_user_activity_log",
     "functionName": "get1VodChannelChannelUserActivityLog",
-    "originalOperationId": null,
+    "originalOperationId": "VODGetChannelUserActivityLog",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/channel/{channel}/user-activity-log",
@@ -17920,12 +18936,12 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "put_1_vod_channel_channel_user_activity_log",
     "functionName": "put1VodChannelChannelUserActivityLog",
-    "originalOperationId": null,
+    "originalOperationId": "VODRevertChannelModelsToAPreviousDate",
     "domain": "vod",
     "method": "PUT",
     "path": "/1/vod/channel/{channel}/user-activity-log",
-    "summary": "Put user activity log",
-    "description": "Put channel user activity log",
+    "summary": "Revert channel models to a previous date",
+    "description": "Revert channel models to a previous date",
     "tags": [
       "V2 > UserActivity"
     ],
@@ -17940,7 +18956,9 @@ export const vodOperations: readonly OperationMetadata[] = [
     "queryParameters": [],
     "headerParameters": [],
     "cookieParameters": [],
-    "requestContentTypes": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
     "responseContentTypes": [
       "application/json"
     ],
@@ -17991,14 +19009,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_country",
     "functionName": "get1VodCountry",
-    "originalOperationId": null,
+    "originalOperationId": "VODListsAllAvailableCountries",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/country",
     "summary": "Lists all available countries.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Channel"
     ],
     "mutating": false,
     "pathParameters": [],
@@ -18039,14 +19057,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_encoding_constraint",
     "functionName": "get1VodEncodingConstraint",
-    "originalOperationId": null,
+    "originalOperationId": "VODListMajorEncodingConstraintsThatShouldBeRespected",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/encoding/constraint",
     "summary": "List major encoding constraints that should be respected",
     "description": "in order to guarantee correct output encoding in most cases.\n\nStill, following these rules may lead to incorrect encodings.\nFor example, trying to encode something into a flv container\nwill fail if the audio sampling rate is not 44100, 22050 or 11025 Hz.",
     "tags": [
-      "untagged"
+      "V2 > Encoding"
     ],
     "mutating": false,
     "pathParameters": [],
@@ -18085,14 +19103,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_encoding_profile",
     "functionName": "get1VodEncodingProfile",
-    "originalOperationId": null,
+    "originalOperationId": "VODListEncodingProfiles",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/encoding/profile",
     "summary": "List encoding profiles.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Encoding"
     ],
     "mutating": false,
     "pathParameters": [],
@@ -18131,14 +19149,14 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "get_1_vod_language",
     "functionName": "get1VodLanguage",
-    "originalOperationId": null,
+    "originalOperationId": "VODListsAllAvailableLanguages",
     "domain": "vod",
     "method": "GET",
     "path": "/1/vod/language",
     "summary": "Lists all available languages.",
     "description": "",
     "tags": [
-      "untagged"
+      "V2 > Channel"
     ],
     "mutating": false,
     "pathParameters": [],
@@ -18173,52 +19191,6 @@ export const vodOperations: readonly OperationMetadata[] = [
         "200",
         "400",
         "422"
-      ]
-    }
-  },
-  {
-    "operationId": "get_1_vod_search",
-    "functionName": "get1VodSearch",
-    "originalOperationId": null,
-    "domain": "vod",
-    "method": "GET",
-    "path": "/1/vod/search",
-    "summary": "Finds and returns anything matching a given query.",
-    "description": "",
-    "tags": [
-      "untagged"
-    ],
-    "mutating": false,
-    "pathParameters": [],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/get/1/vod/search",
-      "operationId": null,
-      "summary": "Finds and returns anything matching a given query",
-      "categoryPath": [
-        "VOD",
-        "V2",
-        "Channel"
-      ],
-      "staff": false,
-      "beta": true,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": null,
-      "version": 1,
-      "capabilities": [],
-      "parameters": [],
-      "responseStatuses": [
-        "200"
       ]
     }
   },
@@ -18593,6 +19565,39 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "VODDeleteAlertV2",
+    "functionName": "voddeletealertv2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "DELETE",
+    "path": "/2/vod/alerts/{alert}",
+    "summary": "Delete alert.",
+    "description": "Deletes the specified alert configuration.",
+    "tags": [
+      "V3 > Alert"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "alert",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
     "operationId": "VODGetAlertV2",
     "functionName": "vodgetalertv2",
     "originalOperationId": null,
@@ -18664,6 +19669,41 @@ export const vodOperations: readonly OperationMetadata[] = [
         "200"
       ]
     }
+  },
+  {
+    "operationId": "VODUpdateAlertV2",
+    "functionName": "vodupdatealertv2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "PUT",
+    "path": "/2/vod/alerts/{alert}",
+    "summary": "Update alert.",
+    "description": "Updates the configuration of the specified alert.",
+    "tags": [
+      "V3 > Alert"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "alert",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
   },
   {
     "operationId": "VODBrowseFolderV2",
@@ -19158,6 +20198,70 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "VODShowTheSecretsOfTheCallbackV2",
+    "functionName": "vodshowthesecretsofthecallbackv2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "GET",
+    "path": "/2/vod/callbacks/{callback}/secrets",
+    "summary": "Show the secrets of the callback.",
+    "description": "Returns the callback's authentication credentials. Denied with 403 `forbidden_access_without_user_password` when the request carries no password outside the remember window, and with 403 `wrong_user_password` when the password does not match.",
+    "tags": [
+      "V3 > Callback"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "callback",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [
+      {
+        "name": "X-User-Password",
+        "in": "header",
+        "required": true
+      }
+    ],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "get_2_vod_catalog",
+    "functionName": "get2VodCatalog",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "GET",
+    "path": "/2/vod/catalog",
+    "summary": "Get the VOD shop catalog.",
+    "description": "Returns the purchasable packs and options with their prices\nexcluding VAT — the VAT computation is delegated to the consumer —\nand, when a channel is provided, the description of the product\ncurrently subscribed by the customer on that channel.",
+    "tags": [
+      "V3 > Shop"
+    ],
+    "mutating": false,
+    "pathParameters": [],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
     "operationId": "VODListCategoriesV2",
     "functionName": "vodlistcategoriesv2",
     "originalOperationId": null,
@@ -19503,6 +20607,41 @@ export const vodOperations: readonly OperationMetadata[] = [
         "200"
       ]
     }
+  },
+  {
+    "operationId": "VODCreateAlertV2",
+    "functionName": "vodcreatealertv2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "POST",
+    "path": "/2/vod/channels/{channel}/alerts",
+    "summary": "Create alert.",
+    "description": "Creates a new alert configuration for the provided channel.",
+    "tags": [
+      "V3 > Alert"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
   },
   {
     "operationId": "VODDiscardFilesV2",
@@ -20350,6 +21489,45 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "VODBulkDeleteCallbacksV2",
+    "functionName": "vodbulkdeletecallbacksv2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "DELETE",
+    "path": "/2/vod/channels/{channel}/callbacks",
+    "summary": "Bulk delete callbacks.",
+    "description": "Deletes the callbacks of the provided channel given as route keys.",
+    "tags": [
+      "V3 > Callback"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "callbacks",
+        "in": "query",
+        "required": true
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
     "operationId": "VODListCallbacksV2",
     "functionName": "vodlistcallbacksv2",
     "originalOperationId": null,
@@ -20498,6 +21676,74 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "VODBulkUpdateCallbacksV2",
+    "functionName": "vodbulkupdatecallbacksv2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "PUT",
+    "path": "/2/vod/channels/{channel}/callbacks",
+    "summary": "Bulk update callbacks.",
+    "description": "Toggles the callbacks of the provided channel to the given `active` value.\n\nAn unknown id fails validation (422), a callback owned by another\nchannel yields a 404.",
+    "tags": [
+      "V3 > Callback"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "VODGetTheVODShopCatalogV2",
+    "functionName": "vodgetthevodshopcatalogv2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "GET",
+    "path": "/2/vod/channels/{channel}/catalog",
+    "summary": "Get the VOD shop catalog.",
+    "description": "Returns the purchasable packs and options with their prices\nexcluding VAT — the VAT computation is delegated to the consumer —\nand, when a channel is provided, the description of the product\ncurrently subscribed by the customer on that channel.",
+    "tags": [
+      "V3 > Shop"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
     "operationId": "VODGetChannelUsedDiskSpaceV2",
     "functionName": "vodgetchanneluseddiskspacev2",
     "originalOperationId": null,
@@ -20518,6 +21764,126 @@ export const vodOperations: readonly OperationMetadata[] = [
       }
     ],
     "queryParameters": [
+      {
+        "name": "name",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "pack",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "role",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "period",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "free",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "promo",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "options",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "annotations",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "renewal_warranty",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "size",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "subtitles",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "vip",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "max_audio_bitrate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "max_video_bitrate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "max_imports",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "debug_encode",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "os_swift_template",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "v1_compat",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "v1_compat_callback",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "features",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "v1_compat_ftp",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "v1_compat_soap_api",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "linked_services",
+        "in": "query",
+        "required": false
+      },
       {
         "name": "format",
         "in": "query",
@@ -20618,6 +21984,126 @@ export const vodOperations: readonly OperationMetadata[] = [
       }
     ],
     "queryParameters": [
+      {
+        "name": "name",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "pack",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "role",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "period",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "free",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "promo",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "options",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "annotations",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "renewal_warranty",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "size",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "subtitles",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "vip",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "max_audio_bitrate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "max_video_bitrate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "max_imports",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "debug_encode",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "os_swift_template",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "v1_compat",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "v1_compat_callback",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "features",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "v1_compat_ftp",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "v1_compat_soap_api",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "linked_services",
+        "in": "query",
+        "required": false
+      },
       {
         "name": "format",
         "in": "query",
@@ -23296,7 +24782,17 @@ export const vodOperations: readonly OperationMetadata[] = [
         "required": false
       },
       {
+        "name": "published",
+        "in": "query",
+        "required": false
+      },
+      {
         "name": "type",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "validated",
         "in": "query",
         "required": false
       },
@@ -24226,7 +25722,7 @@ export const vodOperations: readonly OperationMetadata[] = [
   {
     "operationId": "post_2_vod_channels_channel_services",
     "functionName": "post2VodChannelsChannelServices",
-    "originalOperationId": null,
+    "originalOperationId": "VODSyncLinkedServicesV2",
     "domain": "vod",
     "method": "POST",
     "path": "/2/vod/channels/{channel}/services",
@@ -24603,6 +26099,72 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "VODGetOrOpenATemporaryRealtimeTopicV2",
+    "functionName": "vodgetoropenatemporaryrealtimetopicv2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "POST",
+    "path": "/2/vod/channels/{channel}/topics",
+    "summary": "Get or open a temporary realtime topic.",
+    "description": "Returns the temporary topic of the realtime (rps/MQTT) channel: a\ndedicated MQTT topic `vod.tmp.<token>` whose `<token>` suffix is a\nlong, non-guessable UUIDv4 serving as its secret name, on which every\nrealtime event of the channel is delivered.\n\nHow it works:\n1. The client calls this endpoint for a channel it is authorized on.\n2. When the channel already holds a live temporary topic, it is returned\nas is (its 24h sliding TTL is renewed); otherwise the backend\ngenerates an unguessable UUIDv4 `token` and registers it against\nthe channel.\n3. The client subscribes (MQTT) to the returned `topic`\n(`vod.tmp.<token>`) and receives every channel event there.\n\nTokens idle-expire after 24h: every dispatch delivering through the\ntopic silently renews it, so an actively delivering topic never\nexpires and a disconnected client's topic vanishes a day after its\nlast event.\n\nThis is the only way to consume realtime events: events are never\npublished on the permanent channel topic; the temporary topic is the\nsole delivery path, reachable only by clients holding the token the\nbackend handed out.",
+    "tags": [
+      "V3 > Topics"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "channel",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "VODDeleteAChapterV2",
+    "functionName": "voddeleteachapterv2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "DELETE",
+    "path": "/2/vod/chapters/{chapter}",
+    "summary": "Delete a chapter.",
+    "description": "Deletes the specified chapter.",
+    "tags": [
+      "V3 > Chapter"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "chapter",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
     "operationId": "VODShowChapterDetailsV2",
     "functionName": "vodshowchapterdetailsv2",
     "originalOperationId": null,
@@ -24752,6 +26314,142 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "VODUpdateChapterDetailsV2",
+    "functionName": "vodupdatechapterdetailsv2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "PUT",
+    "path": "/2/vod/chapters/{chapter}",
+    "summary": "Update chapter details.",
+    "description": "Updates details of a specified chapter based on the provided parameters.",
+    "tags": [
+      "V3 > Chapter"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "chapter",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "VODDeleteTheChapterImageV2",
+    "functionName": "voddeletethechapterimagev2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "DELETE",
+    "path": "/2/vod/chapters/{chapter}/image",
+    "summary": "Delete the chapter image.",
+    "description": "Deletes the chapter image from the media channel longterm storage.\nIf the chapter has no image stored, a 404 error is returned.",
+    "tags": [
+      "V3 > Chapter"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "chapter",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "VODShowTheChapterImageV2",
+    "functionName": "vodshowthechapterimagev2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "GET",
+    "path": "/2/vod/chapters/{chapter}/image",
+    "summary": "Show the chapter image.",
+    "description": "Stream the chapter image binary from the media channel longterm storage,\nrendered inline directly in the user browser. If the chapter has no\nimage stored, a 404 error is returned.",
+    "tags": [
+      "V3 > Chapter"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "chapter",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "VODUpdateTheChapterImageV2",
+    "functionName": "vodupdatethechapterimagev2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "PUT",
+    "path": "/2/vod/chapters/{chapter}/image",
+    "summary": "Update the chapter image.",
+    "description": "Store (or replace) the chapter image on the media channel longterm storage.\nThe image is provided either as a multipart `image` file or inline as a base64 string.",
+    "tags": [
+      "V3 > Chapter"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "chapter",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
     "operationId": "VODListCountriesV2",
     "functionName": "vodlistcountriesv2",
     "originalOperationId": null,
@@ -24897,6 +26595,126 @@ export const vodOperations: readonly OperationMetadata[] = [
       }
     ],
     "queryParameters": [
+      {
+        "name": "name",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "pack",
+        "in": "query",
+        "required": true
+      },
+      {
+        "name": "role",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "period",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "free",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "promo",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "options",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "annotations",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "renewal_warranty",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "size",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "subtitles",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "vip",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "max_audio_bitrate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "max_video_bitrate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "max_imports",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "debug_encode",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "os_swift_template",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "v1_compat",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "v1_compat_callback",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "features",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "v1_compat_ftp",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "v1_compat_soap_api",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "linked_services",
+        "in": "query",
+        "required": false
+      },
       {
         "name": "format",
         "in": "query",
@@ -26238,79 +28056,6 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
-    "operationId": "VODGetAnUploadEndpoointV2",
-    "functionName": "vodgetanuploadendpoointv2",
-    "originalOperationId": null,
-    "domain": "vod",
-    "method": "GET",
-    "path": "/2/vod/folders/{folder}/upload/endpoint",
-    "summary": "Get an upload endpooint.",
-    "description": "Generate a temporary signed URL for uploading files to the given folder.",
-    "tags": [
-      "V3 > Upload"
-    ],
-    "mutating": false,
-    "pathParameters": [
-      {
-        "name": "folder",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/get/2/vod/folders/%7Bfolder%7D/upload/endpoint",
-      "operationId": "VODGetAnUploadEndpoointV2",
-      "summary": "Get an upload endpooint",
-      "categoryPath": [
-        "VOD",
-        "V3",
-        "Upload"
-      ],
-      "staff": false,
-      "beta": true,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": true,
-      "version": 2,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "folder",
-          "in": "path",
-          "required": true,
-          "description": "The Folder unique identifier",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200"
-      ]
-    }
-  },
-  {
     "operationId": "VODLoginV2",
     "functionName": "vodloginv2",
     "originalOperationId": null,
@@ -27450,6 +29195,143 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "VODDeleteTheLogoImageV2",
+    "functionName": "voddeletethelogoimagev2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "DELETE",
+    "path": "/2/vod/logos/{logo}/image",
+    "summary": "Delete the logo image.",
+    "description": "Deletes the logo image from the channel longterm storage.\nIf the logo has no image stored, a 404 error is returned.",
+    "tags": [
+      "V3 > Logo"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "logo",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "height",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "margin_x",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "margin_y",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "mode",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "position",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "size",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "width",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "VODShowTheLogoImageV2",
+    "functionName": "vodshowthelogoimagev2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "GET",
+    "path": "/2/vod/logos/{logo}/image",
+    "summary": "Show the logo image.",
+    "description": "Stream the logo image binary from the channel longterm storage,\nrendered inline directly in the user browser. If the logo has no\nimage stored, a 404 error is returned.",
+    "tags": [
+      "V3 > Logo"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "logo",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "VODUpdateTheLogoImageV2",
+    "functionName": "vodupdatethelogoimagev2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "PUT",
+    "path": "/2/vod/logos/{logo}/image",
+    "summary": "Update the logo image.",
+    "description": "Store (or replace) the logo image on the channel longterm storage.\nThe image is provided either as a multipart `image` file or inline as a base64 string.",
+    "tags": [
+      "V3 > Logo"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "logo",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
     "operationId": "VODShowMediaDetailsV2",
     "functionName": "vodshowmediadetailsv2",
     "originalOperationId": null,
@@ -27596,6 +29478,76 @@ export const vodOperations: readonly OperationMetadata[] = [
         "200"
       ]
     }
+  },
+  {
+    "operationId": "VODCheckMediaAccessmediaaclWhitelistingV2",
+    "functionName": "vodcheckmediaaccessmediaaclwhitelistingv2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "GET",
+    "path": "/2/vod/media/{media}/access",
+    "summary": "Check media access (media-acl whitelisting).",
+    "description": "Lightweight endpoint meant to be called with HEAD by the media-acl\nservice: it forwards the manager session cookie, the mixed group's\nsession_auth middleware turns it into the user's bearer, and the\nroute middlewares (perm + model_availability) perform the same\nauthorization as any other media route.\n\n204 = the session is valid and the user may access the media.\n401/403/404 = the caller must not whitelist the playback.",
+    "tags": [
+      "V3 > Media"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "media",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [],
+    "docs": null
+  },
+  {
+    "operationId": "VODBulkDeleteChaptersV2",
+    "functionName": "vodbulkdeletechaptersv2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "DELETE",
+    "path": "/2/vod/media/{media}/chapters",
+    "summary": "Bulk delete chapters.",
+    "description": "Deletes the specified list of chapters associated with the provided media.",
+    "tags": [
+      "V3 > Chapter"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "media",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "chapters",
+        "in": "query",
+        "required": true
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
   },
   {
     "operationId": "VODListChaptersV2",
@@ -27745,6 +29697,115 @@ export const vodOperations: readonly OperationMetadata[] = [
         "200"
       ]
     }
+  },
+  {
+    "operationId": "VODCreateChapterV2",
+    "functionName": "vodcreatechapterv2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "POST",
+    "path": "/2/vod/media/{media}/chapters",
+    "summary": "Create chapter.",
+    "description": "Creates a new chapter within the provided media based on the provided parameters.",
+    "tags": [
+      "V3 > Chapter"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "media",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "VODDeleteTheMediaImageV2",
+    "functionName": "voddeletethemediaimagev2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "DELETE",
+    "path": "/2/vod/media/{media}/image",
+    "summary": "Delete the media image.",
+    "description": "Deletes the media's manually uploaded poster/image (thumbnail slot row\nand its longterm storage object). The auto-generated thumbnail of the\nsame type becomes authoritative again through the existing render\nfallback logic. A 409 error is returned when the slot is\nauto-generated, a 404 error when there is no such slot.",
+    "tags": [
+      "V3 > Media"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "media",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "type",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "VODUpdateTheMediaImageV2",
+    "functionName": "vodupdatethemediaimagev2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "PUT",
+    "path": "/2/vod/media/{media}/image",
+    "summary": "Update the media image.",
+    "description": "Store (or replace) the media's manually uploaded poster/image on the\nmedia channel longterm storage. The image is provided either as a\nmultipart `image` file or inline as a base64 string.",
+    "tags": [
+      "V3 > Media"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "media",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
   },
   {
     "operationId": "VODGetMediaJournalV2",
@@ -28068,6 +30129,74 @@ export const vodOperations: readonly OperationMetadata[] = [
         "200"
       ]
     }
+  },
+  {
+    "operationId": "VODDetachTheLogoFromAMediaV2",
+    "functionName": "voddetachthelogofromamediav2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "DELETE",
+    "path": "/2/vod/media/{media}/logo",
+    "summary": "Detach the logo from a media.",
+    "description": "Detaches the logo currently attached to the specified media.",
+    "tags": [
+      "V3 > Media"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "media",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "VODAttachALogoToAMediaV2",
+    "functionName": "vodattachalogotoamediav2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "PUT",
+    "path": "/2/vod/media/{media}/logo",
+    "summary": "Attach a logo to a media.",
+    "description": "Attaches the logo identified in the payload to the specified media.",
+    "tags": [
+      "V3 > Media"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "media",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
   },
   {
     "operationId": "VODDeletesMetadataFromAMediaV2",
@@ -29095,6 +31224,39 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "VODGenerateAISubtitlesV2",
+    "functionName": "vodgenerateaisubtitlesv2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "POST",
+    "path": "/2/vod/media/{media}/subtitles/generate",
+    "summary": "Generate AI subtitles.",
+    "description": "Queues the AI transcription of the media's source: the generation is\nasynchronous, its state rides the transcription-status endpoint and\nthe response is 202.\n\nA 409 error is returned when a generation is already running\n(subtitle_generation_already_in_progress) or when a valid AI subtitle\nalready exists — delete it to regenerate (subtitle_already_generated).\nA 422 error is returned when the media has no resolvable source to\ntranscribe (subtitle_source_unavailable).",
+    "tags": [
+      "V3 > Subtitle"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "media",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
     "operationId": "VODAttachSuggestedMediaV2",
     "functionName": "vodattachsuggestedmediav2",
     "originalOperationId": null,
@@ -29168,6 +31330,39 @@ export const vodOperations: readonly OperationMetadata[] = [
         "200"
       ]
     }
+  },
+  {
+    "operationId": "VODSummarizeTheMediaV2",
+    "functionName": "vodsummarizethemediav2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "GET",
+    "path": "/2/vod/media/{media}/summary",
+    "summary": "Summarize the media.",
+    "description": "Queues the AI summary of the media's published AI transcript: the\nmedia's description is written from the summary document when the\ncallbacks commit it, and the response is 202.\n\nA 409 error is returned when the media has no published AI transcript\nto summarize (media_summary_transcript_unavailable).",
+    "tags": [
+      "V3 > Subtitle"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "media",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
   },
   {
     "operationId": "VODListThumbnailsV2",
@@ -29317,6 +31512,80 @@ export const vodOperations: readonly OperationMetadata[] = [
         "200"
       ]
     }
+  },
+  {
+    "operationId": "VODCreatesANewTokenV2_post_2_vod_media_media_token",
+    "functionName": "vodcreatesanewtokenv2Post2VodMediaMediaToken",
+    "originalOperationId": "VODCreatesANewTokenV2",
+    "domain": "vod",
+    "method": "POST",
+    "path": "/2/vod/media/{media}/token",
+    "summary": "Creates a new token.",
+    "description": "Creates a new token associated with the provided media based on the provided parameters.\n\nA media that is not key-restricted needs no token: the endpoint answers\nwith an empty 204 response instead of a signed token.",
+    "tags": [
+      "V3 > Media"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "media",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [
+      {
+        "name": "X-Ik-Token-Enforce-Ip",
+        "in": "header",
+        "required": false
+      }
+    ],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "VODGetTheAITranscriptionStatusOfTheMediaV2",
+    "functionName": "vodgettheaitranscriptionstatusofthemediav2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "GET",
+    "path": "/2/vod/media/{media}/transcription-status",
+    "summary": "Get the AI transcription status of the media.",
+    "description": "",
+    "tags": [
+      "V3 > Subtitle"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "media",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
   },
   {
     "operationId": "VODDeleteMetadataV2",
@@ -29518,7 +31787,17 @@ export const vodOperations: readonly OperationMetadata[] = [
         "required": false
       },
       {
+        "name": "published",
+        "in": "query",
+        "required": false
+      },
+      {
         "name": "type",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "validated",
         "in": "query",
         "required": false
       },
@@ -29874,7 +32153,17 @@ export const vodOperations: readonly OperationMetadata[] = [
         "required": false
       },
       {
+        "name": "published",
+        "in": "query",
+        "required": false
+      },
+      {
         "name": "type",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "validated",
         "in": "query",
         "required": false
       },
@@ -30329,6 +32618,163 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "VODDeleteTheMixtapeImageV2",
+    "functionName": "voddeletethemixtapeimagev2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "DELETE",
+    "path": "/2/vod/mixtapes/{mixtape}/image",
+    "summary": "Delete the mixtape image.",
+    "description": "Deletes the mixtape image from the channel longterm storage.\nIf the mixtape has no image stored, a 404 error is returned.",
+    "tags": [
+      "V3 > Mixtape"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "mixtape",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "color",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "criteria",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "mixtapes",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "order",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "published",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "validated",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "validity",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "validity_strategy",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "VODShowTheMixtapeImageV2",
+    "functionName": "vodshowthemixtapeimagev2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "GET",
+    "path": "/2/vod/mixtapes/{mixtape}/image",
+    "summary": "Show the mixtape image.",
+    "description": "Stream the mixtape image binary from the channel longterm storage,\nrendered inline directly in the user browser. If the mixtape has no\nimage stored, a 404 error is returned.",
+    "tags": [
+      "V3 > Mixtape"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "mixtape",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "VODUpdateTheMixtapeImageV2",
+    "functionName": "vodupdatethemixtapeimagev2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "PUT",
+    "path": "/2/vod/mixtapes/{mixtape}/image",
+    "summary": "Update the mixtape image.",
+    "description": "Store (or replace) the mixtape image on the channel longterm storage.\nThe image is provided either as a multipart `image` file or inline as a base64 string.",
+    "tags": [
+      "V3 > Mixtape"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "mixtape",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
     "operationId": "VODDetachDirectMediaV2",
     "functionName": "voddetachdirectmediav2",
     "originalOperationId": null,
@@ -30442,7 +32888,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "method": "GET",
     "path": "/2/vod/mixtapes/{mixtape}/media",
     "summary": "List media in mixtape.",
-    "description": "Retrieves a paginated list of media in the specified mixtape.",
+    "description": "Retrieves a paginated list of media in the specified mixtape.\nEach item exposes the media identification (id, parent, name), its\npublication status (validated, published, state), playback information\n(source, duration, types), visuals (thumbnails) and display metadata\n(labels, metadata).\n\nFiltering and sorting are supported. The route accepts user tokens\nand application tokens.",
     "tags": [
       "V3 > Mixtape"
     ],
@@ -30462,9 +32908,7 @@ export const vodOperations: readonly OperationMetadata[] = [
       "application/json"
     ],
     "deprecated": false,
-    "auth": [
-      "bearerAuth"
-    ],
+    "auth": [],
     "docs": {
       "url": "https://developer.infomaniak.com/docs/api/get/2/vod/mixtapes/%7Bmixtape%7D/media",
       "operationId": "VODListMediaInMixtapeV2",
@@ -30831,6 +33275,163 @@ export const vodOperations: readonly OperationMetadata[] = [
         "200"
       ]
     }
+  },
+  {
+    "operationId": "VODBulkDeleteMixtapeSharesV2",
+    "functionName": "vodbulkdeletemixtapesharesv2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "DELETE",
+    "path": "/2/vod/mixtapes/{mixtape}/shares",
+    "summary": "Bulk delete mixtape shares.",
+    "description": "Deletes shares specified in the request associated with the provided mixtape.",
+    "tags": [
+      "V3 > Mixtape"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "mixtape",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "color",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "criteria",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "mixtapes",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "order",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "published",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "validated",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "validity",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "validity_strategy",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "VODListMixtapeSharesV2",
+    "functionName": "vodlistmixtapesharesv2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "GET",
+    "path": "/2/vod/mixtapes/{mixtape}/shares",
+    "summary": "List mixtape shares.",
+    "description": "Retrieves a paginated list of shares associated with the provided mixtape based on the parameters.",
+    "tags": [
+      "V3 > Share"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "mixtape",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "VODShareMixtapeV2",
+    "functionName": "vodsharemixtapev2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "POST",
+    "path": "/2/vod/mixtapes/{mixtape}/shares",
+    "summary": "Share mixtape.",
+    "description": "Generate a public accessible mixtape playback link.",
+    "tags": [
+      "V3 > Mixtape"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "mixtape",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
   },
   {
     "operationId": "VODSynchronizeAMixtapeV2",
@@ -31523,6 +34124,107 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
+    "operationId": "VODDeleteThePlaylistImageV2",
+    "functionName": "voddeletetheplaylistimagev2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "DELETE",
+    "path": "/2/vod/playlists/{playlist}/image",
+    "summary": "Delete the playlist image.",
+    "description": "Deletes the playlist image from the channel longterm storage.\nIf the playlist has no image stored, a 404 error is returned.",
+    "tags": [
+      "V3 > Playlist"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "playlist",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "VODShowThePlaylistImageV2",
+    "functionName": "vodshowtheplaylistimagev2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "GET",
+    "path": "/2/vod/playlists/{playlist}/image",
+    "summary": "Show the playlist image.",
+    "description": "Stream the playlist image binary from the channel longterm storage,\nrendered inline directly in the user browser. If the playlist has no\nimage stored, a 404 error is returned.",
+    "tags": [
+      "V3 > Playlist"
+    ],
+    "mutating": false,
+    "pathParameters": [
+      {
+        "name": "playlist",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
+    "operationId": "VODUpdateThePlaylistImageV2",
+    "functionName": "vodupdatetheplaylistimagev2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "PUT",
+    "path": "/2/vod/playlists/{playlist}/image",
+    "summary": "Update the playlist image.",
+    "description": "Store (or replace) the playlist image on the channel longterm storage.\nThe image is provided either as a multipart `image` file or inline as a base64 string.",
+    "tags": [
+      "V3 > Playlist"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "playlist",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
+  },
+  {
     "operationId": "VODListMediaInPlaylistV2",
     "functionName": "vodlistmediainplaylistv2",
     "originalOperationId": null,
@@ -31672,136 +34374,6 @@ export const vodOperations: readonly OperationMetadata[] = [
     }
   },
   {
-    "operationId": "get_2_vod_reflect_endpoints_vversion_endpoint",
-    "functionName": "get2VodReflectEndpointsVversionEndpoint",
-    "originalOperationId": null,
-    "domain": "vod",
-    "method": "GET",
-    "path": "/2/vod/reflect/endpoints/v{version}/{endpoint?}",
-    "summary": "",
-    "description": "",
-    "tags": [
-      "V3 > Reflect"
-    ],
-    "mutating": false,
-    "pathParameters": [
-      {
-        "name": "version",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "endpoint",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [],
-    "docs": null
-  },
-  {
-    "operationId": "post_2_vod_reflect_endpoints_vversion_endpoint",
-    "functionName": "post2VodReflectEndpointsVversionEndpoint",
-    "originalOperationId": null,
-    "domain": "vod",
-    "method": "POST",
-    "path": "/2/vod/reflect/endpoints/v{version}/{endpoint}",
-    "summary": "",
-    "description": "",
-    "tags": [
-      "V3 > Reflect"
-    ],
-    "mutating": true,
-    "pathParameters": [
-      {
-        "name": "version",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "endpoint",
-        "in": "path",
-        "required": true
-      }
-    ],
-    "queryParameters": [],
-    "headerParameters": [],
-    "cookieParameters": [],
-    "requestContentTypes": [],
-    "responseContentTypes": [
-      "application/json"
-    ],
-    "deprecated": false,
-    "auth": [],
-    "docs": {
-      "url": "https://developer.infomaniak.com/docs/api/post/2/vod/reflect/endpoints/v%7Bversion%7D/%7Bendpoint%7D",
-      "operationId": null,
-      "summary": "",
-      "categoryPath": [
-        "VOD",
-        "V3",
-        "Reflect"
-      ],
-      "staff": false,
-      "beta": true,
-      "publicCloud": false,
-      "paginable": null,
-      "sortable": null,
-      "authUser": null,
-      "version": 2,
-      "capabilities": [],
-      "parameters": [
-        {
-          "name": "version",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        },
-        {
-          "name": "endpoint",
-          "in": "path",
-          "required": true,
-          "description": "",
-          "style": "simple",
-          "explode": true,
-          "schemaType": "string",
-          "schema": {
-            "type": "string",
-            "example": "example"
-          },
-          "enumValues": [],
-          "values": [],
-          "examples": [
-            "example"
-          ]
-        }
-      ],
-      "responseStatuses": [
-        "200"
-      ]
-    }
-  },
-  {
     "operationId": "VODDisplayChapterImageV2",
     "functionName": "voddisplaychapterimagev2",
     "originalOperationId": null,
@@ -31816,12 +34388,12 @@ export const vodOperations: readonly OperationMetadata[] = [
     "mutating": false,
     "pathParameters": [
       {
-        "name": "chapter",
+        "name": "format",
         "in": "path",
         "required": true
       },
       {
-        "name": "format",
+        "name": "chapter",
         "in": "path",
         "required": true
       }
@@ -31910,12 +34482,12 @@ export const vodOperations: readonly OperationMetadata[] = [
     "mutating": false,
     "pathParameters": [
       {
-        "name": "logo",
+        "name": "format",
         "in": "path",
         "required": true
       },
       {
-        "name": "format",
+        "name": "logo",
         "in": "path",
         "required": true
       }
@@ -32098,17 +34670,17 @@ export const vodOperations: readonly OperationMetadata[] = [
     "mutating": false,
     "pathParameters": [
       {
+        "name": "format",
+        "in": "path",
+        "required": true
+      },
+      {
         "name": "player",
         "in": "path",
         "required": true
       },
       {
         "name": "image",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "format",
         "in": "path",
         "required": true
       }
@@ -32215,12 +34787,12 @@ export const vodOperations: readonly OperationMetadata[] = [
     "mutating": false,
     "pathParameters": [
       {
-        "name": "playlist",
+        "name": "format",
         "in": "path",
         "required": true
       },
       {
-        "name": "format",
+        "name": "playlist",
         "in": "path",
         "required": true
       }
@@ -32309,12 +34881,12 @@ export const vodOperations: readonly OperationMetadata[] = [
     "mutating": false,
     "pathParameters": [
       {
-        "name": "share",
+        "name": "format",
         "in": "path",
         "required": true
       },
       {
-        "name": "format",
+        "name": "share",
         "in": "path",
         "required": true
       }
@@ -32345,17 +34917,17 @@ export const vodOperations: readonly OperationMetadata[] = [
     "mutating": false,
     "pathParameters": [
       {
+        "name": "format",
+        "in": "path",
+        "required": true
+      },
+      {
         "name": "share",
         "in": "path",
         "required": true
       },
       {
         "name": "image",
-        "in": "path",
-        "required": true
-      },
-      {
-        "name": "format",
         "in": "path",
         "required": true
       }
@@ -32627,12 +35199,12 @@ export const vodOperations: readonly OperationMetadata[] = [
     "mutating": false,
     "pathParameters": [
       {
-        "name": "thumbnail",
+        "name": "format",
         "in": "path",
         "required": true
       },
       {
-        "name": "format",
+        "name": "thumbnail",
         "in": "path",
         "required": true
       }
@@ -32983,7 +35555,7 @@ export const vodOperations: readonly OperationMetadata[] = [
     "method": "POST",
     "path": "/2/vod/shares/{share}/token",
     "summary": "Creates a new token.",
-    "description": "Creates a new token associated with the provided share based on the provided parameters..",
+    "description": "Creates a new token associated with the provided share based on the provided parameters..\n\nA share whose target needs no token (unrestricted media, playlist\nwithout restricted media) answers with an empty 204 response instead\nof a signed token.",
     "tags": [
       "V3 > Share"
     ],
@@ -37326,6 +39898,41 @@ export const vodOperations: readonly OperationMetadata[] = [
         "200"
       ]
     }
+  },
+  {
+    "operationId": "VODTranslateAnAISubtitleV2",
+    "functionName": "vodtranslateanaisubtitlev2",
+    "originalOperationId": null,
+    "domain": "vod",
+    "method": "POST",
+    "path": "/2/vod/subtitles/{subtitle}/translations",
+    "summary": "Translate an AI subtitle.",
+    "description": "Queues the translation of a ready AI subtitle into the requested\nlanguages and answers 202 with the launched targets and the skipped\nones (a valid translation already exists).\n\nA 409 error is returned when a generation or translation is already\nrunning for the media (subtitle_translation_already_in_progress).\nA 422 error is returned when the source subtitle is not a ready AI\nsubtitle (subtitle_translation_source_unavailable).",
+    "tags": [
+      "V3 > Subtitle"
+    ],
+    "mutating": true,
+    "pathParameters": [
+      {
+        "name": "subtitle",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "queryParameters": [],
+    "headerParameters": [],
+    "cookieParameters": [],
+    "requestContentTypes": [
+      "application/json"
+    ],
+    "responseContentTypes": [
+      "application/json"
+    ],
+    "deprecated": false,
+    "auth": [
+      "bearerAuth"
+    ],
+    "docs": null
   },
   {
     "operationId": "VODShowThumbnailDetailsV2",

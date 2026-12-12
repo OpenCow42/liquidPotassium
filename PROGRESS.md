@@ -4,9 +4,9 @@ This file is the canonical live tracker for the Infomaniak SDK and OpenClaw inte
 
 ## Current State
 
-- Phase: Published SDK release and OpenClaw migration readiness.
-- Active task: Migrating downstream `potassium-openclaw` usage to the published `liquid-potassium` package.
-- Repository status: `liquid-potassium@0.1.0` is published on npm; OpenClaw workflow tooling and kDrive upload file-path support are implemented on branch `codex/liquid-library-openclaw-workflows`.
+- Active task: refresh the combined official OpenAPI export and expose the kDrive hash v3 and Mail Hosting alias v2 routes in liquid-potassium and OpenClaw.
+- The combined export contains 1,634 operations and matches the union of all 17 refreshed Potassium category exports.
+- Preserve existing SDK operation IDs for surviving routes where Infomaniak changed only the identifier. Track upstream removals and changed parameter names.
 - Coordination mode: one main agent owns sequencing, verification, integration, and commits.
 
 ## Coordination Rules

@@ -354,12 +354,36 @@ describe("normalizeOpenApiSpec", () => {
     expect(second.operationId).toBe("operation_get_1_kmeet_second");
   });
 
+  it("retains a published identifier when an earlier route claims that identifier", () => {
+    const originalPath = "/1/vod/channel";
+    const competingPath = "/1/vod/example";
+    const published = "get_1_vod_channel";
+    const { spec, report } = normalizeOpenApiSpec({
+      paths: {
+        [competingPath]: { get: { tags: ["VOD"], operationId: published } },
+        [originalPath]: { get: { tags: ["VOD"], operationId: "VODListChannels" } },
+      },
+      components: {
+        schemas: { choice: { type: "string", oneOf: ["integer", { const: "number" }] } },
+      },
+    });
+
+    expect(spec.paths).toMatchObject({
+      [competingPath]: { get: { operationId: "get_1_vod_channel_get_1_vod_example" } },
+      [originalPath]: { get: { operationId: published, "x-infomaniak-original-operationId": "VODListChannels" } },
+    });
+    expect(spec.components).toMatchObject({
+      schemas: { choice: { oneOf: [{ const: "integer" }, { const: "number" }] } },
+    });
+    expect(report.repairs.map((repair) => repair.kind)).toContain("operationId.published");
+  });
+
   it("normalizes the complete committed Infomaniak spec", async () => {
     const raw = JSON.parse(await readFile("spec/infomaniak.raw.json", "utf8")) as JsonObject;
     const { report } = normalizeOpenApiSpec(raw);
 
-    expect(report.operationCount).toBe(1429);
-    expect(report.domainCounts.kdrive).toBe(188);
+    expect(report.operationCount).toBe(1634);
+    expect(report.domainCounts.kdrive).toBe(192);
     expect(report.domainCounts.kchat).toBe(173);
     expect(report.repairs.some((repair) => repair.kind === "operationId.missing")).toBe(true);
     expect(report.repairs.some((repair) => repair.kind === "operationId.duplicate")).toBe(true);

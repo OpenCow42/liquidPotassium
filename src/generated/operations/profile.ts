@@ -5,8 +5,6 @@ export function createProfileOperations(client: GeneratedOperationClient) {
   return {
     coreResourceslistuserinformationv2: (request?: OperationRequest) => client.requestOperation("Core/ResourcesListUserInformationV2", request),
     coreResourcesupdateprofileinformationv2: (request?: OperationRequest) => client.requestOperation("Core/ResourcesUpdateProfileInformationV2", request),
-    coreResourceslistauthenticatorpasskeysv2: (request?: OperationRequest) => client.requestOperation("Core/ResourcesListAuthenticatorPasskeysV2", request),
-    coreResourcesdeleteanauthenticatorpasskeyv2: (request?: OperationRequest) => client.requestOperation("Core/ResourcesDeleteAnAuthenticatorPasskeyV2", request),
     coreResourceslistapplicationspasswordsv2: (request?: OperationRequest) => client.requestOperation("Core/ResourcesListApplicationsPasswordsV2", request),
     coreResourcesaddanapplicationpasswordv2: (request?: OperationRequest) => client.requestOperation("Core/ResourcesAddAnApplicationPasswordV2", request),
     coreResourcesdisplayanapplicationpasswordv2: (request?: OperationRequest) => client.requestOperation("Core/ResourcesDisplayAnApplicationPasswordV2", request),

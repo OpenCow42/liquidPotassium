@@ -5,7 +5,7 @@
     "developerPortalBaseUrl": "https://developer.infomaniak.com",
     "apiBaseUrl": "https://api.infomaniak.com"
   },
-  "operationCount": 1405,
+  "operationCount": 1409,
   "operations": [
     {
       "key": "delete /1/accounts/{account}/invitations/{invitation}",
@@ -28445,6 +28445,249 @@
             "lang": "Curl",
             "label": "Curl",
             "source": " curl -X DELETE \\\n -H \"Authorization: Bearer YOUR-TOKEN-HERE\" \\\n -H \"Content-Type: application/json\" \\\n'https://api.infomaniak.com/2/drive/{drive_id}/users/invitation/{invitation_id}'\n"
+          }
+        ],
+        "xIsBeta": false,
+        "xIsPublicCloud": false
+      }
+    },
+    {
+      "key": "delete /2/mail_hostings/{service_mail}/mailboxes/{mailbox}/aliases/{alias}",
+      "method": "delete",
+      "path": "/2/mail_hostings/{service_mail}/mailboxes/{mailbox}/aliases/{alias}",
+      "docsUrl": "https://developer.infomaniak.com/docs/api/delete/2/mail_hostings/%7Bservice_mail%7D/mailboxes/%7Bmailbox%7D/aliases/%7Balias%7D",
+      "summary": "Delete mailbox aliases",
+      "operationId": "Mail/ServicesDeleteMailboxAliasesV2",
+      "categoryPath": [
+        "Mail Services",
+        "Mailboxes",
+        "Aliases"
+      ],
+      "staff": false,
+      "meta": {
+        "parameters": [
+          {
+            "description": "The unique identifier (ID) of the mail hosting to request.",
+            "required": true,
+            "style": "simple",
+            "explode": true,
+            "schema": {
+              "type": "integer",
+              "example": 28756
+            },
+            "name": "service_mail",
+            "in": "path"
+          },
+          {
+            "description": "The alias to remove.",
+            "required": true,
+            "style": "simple",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "example": "example"
+            },
+            "name": "alias",
+            "in": "path"
+          },
+          {
+            "required": true,
+            "style": "simple",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "example": "example"
+            },
+            "name": "mailbox",
+            "in": "path"
+          }
+        ],
+        "queryParameters": [],
+        "pathParameters": [
+          {
+            "description": "The unique identifier (ID) of the mail hosting to request.",
+            "required": true,
+            "style": "simple",
+            "explode": true,
+            "schema": {
+              "type": "integer",
+              "example": 28756
+            },
+            "name": "service_mail",
+            "in": "path"
+          },
+          {
+            "description": "The alias to remove.",
+            "required": true,
+            "style": "simple",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "example": "example"
+            },
+            "name": "alias",
+            "in": "path"
+          },
+          {
+            "required": true,
+            "style": "simple",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "example": "example"
+            },
+            "name": "mailbox",
+            "in": "path"
+          }
+        ],
+        "headerParameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "title": "Generic response schema to be reused",
+                      "type": "object",
+                      "properties": {
+                        "result": {
+                          "enum": [
+                            "success",
+                            "error",
+                            "asynchronous"
+                          ],
+                          "type": "string",
+                          "description": "Result of the HTTP request",
+                          "example": "success",
+                          "required": true
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "x-payload": "{\n    \"result\": \"success\",\n    \"data\": false\n}"
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "title": "Generic error response schema to be reused",
+                      "type": "object",
+                      "properties": {
+                        "result": {
+                          "type": "string",
+                          "description": "Result of the HTTP request",
+                          "example": "error",
+                          "required": true
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "title": "The error returned when the http code is 403",
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "access_denied",
+                                "alias_domain_not_allowed"
+                              ],
+                              "type": "string",
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>alias_domain_not_allowed</strong>: Alias domain not allowed.</note><note><strong>access_denied</strong>: Triggered the user do not have access to this resource.</note>",
+                              "example": "access_denied"
+                            },
+                            "description": {
+                              "type": "string",
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "x-payload": "{\n    \"result\": \"error\",\n    \"error\": {\n        \"code\": \"access_denied\",\n        \"description\": \"Something wrong, additional information about the error code\"\n    }\n}"
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "title": "Generic error response schema to be reused",
+                      "type": "object",
+                      "properties": {
+                        "result": {
+                          "type": "string",
+                          "description": "Result of the HTTP request",
+                          "example": "error",
+                          "required": true
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "title": "The error returned when the http code is 404",
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "alias_not_found"
+                              ],
+                              "type": "string",
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>alias_not_found</strong>: Alias does not exist.</note>",
+                              "example": "alias_not_found"
+                            },
+                            "description": {
+                              "type": "string",
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "x-payload": "{\n    \"result\": \"error\",\n    \"error\": {\n        \"code\": \"alias_not_found\",\n        \"description\": \"Something wrong, additional information about the error code\"\n    }\n}"
+              }
+            }
+          }
+        },
+        "xVersion": 2,
+        "xCategory": "Mail Services",
+        "xSubCategory": "Mailboxes > Aliases",
+        "xVisible": true,
+        "xBadges": [],
+        "xAuthUser": true,
+        "xCodeSamples": [
+          {
+            "lang": "Curl",
+            "label": "Curl",
+            "source": " curl -X DELETE \\\n -H \"Authorization: Bearer YOUR-TOKEN-HERE\" \\\n -H \"Content-Type: application/json\" \\\n'https://api.infomaniak.com/2/mail_hostings/{service_mail}/mailboxes/{mailbox}/aliases/{alias}'\n"
           }
         ],
         "xIsBeta": false,
@@ -337672,6 +337915,405 @@
       }
     },
     {
+      "key": "get /2/mail_hostings/{service_mail}/mailboxes/{mailbox}/aliases",
+      "method": "get",
+      "path": "/2/mail_hostings/{service_mail}/mailboxes/{mailbox}/aliases",
+      "docsUrl": "https://developer.infomaniak.com/docs/api/get/2/mail_hostings/%7Bservice_mail%7D/mailboxes/%7Bmailbox%7D/aliases",
+      "summary": "List mailbox aliases",
+      "operationId": "Mail/ServicesListMailboxAliasesV2",
+      "categoryPath": [
+        "Mail Services",
+        "Mailboxes",
+        "Aliases"
+      ],
+      "staff": false,
+      "meta": {
+        "parameters": [
+          {
+            "description": "The unique identifier (ID) of the mail hosting to request.",
+            "required": true,
+            "style": "simple",
+            "explode": true,
+            "schema": {
+              "type": "integer",
+              "example": 78163
+            },
+            "name": "service_mail",
+            "in": "path"
+          },
+          {
+            "description": "The username (that is the part before the @) of the email address you want to request.",
+            "required": true,
+            "style": "simple",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "example": "example"
+            },
+            "name": "mailbox",
+            "in": "path"
+          },
+          {
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "title": "search",
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string",
+              "example": "example"
+            },
+            "name": "search",
+            "in": "query"
+          },
+          {
+            "description": "*Optional* :  If you pass this parameter with the value `total`, then the response will be the number of items in the collection, instead of the items themselves.<br />\nPart of the `total` capacity\n",
+            "schema": {
+              "enum": [
+                "total"
+              ],
+              "type": "string",
+              "example": "total"
+            },
+            "name": "return",
+            "in": "query"
+          },
+          {
+            "description": "*Optional parameter* that define the page number<br />\nPart of the `pagination` capacity\n",
+            "schema": {
+              "description": "*Optional parameter* that define the page number<br />\nPart of the `pagination` capacity\n",
+              "type": "integer",
+              "default": 1,
+              "example": 45533
+            },
+            "example": 5,
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "description": "*Optional parameter* that define the number of items per page<br />\nPart of the `pagination` capacity\n",
+            "schema": {
+              "description": "*Optional parameter* that define the number of items per page<br />\nPart of the `pagination` capacity\n",
+              "type": "integer",
+              "minimum": 1,
+              "example": 39712
+            },
+            "example": 10,
+            "name": "per_page",
+            "in": "query"
+          },
+          {
+            "description": "*Optional parameter* that define the field used for sorting<br />\nPart of the `sort` capacity\n",
+            "style": "form",
+            "explode": false,
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "example": "id",
+            "name": "order_by",
+            "in": "query"
+          },
+          {
+            "description": "*Optional parameter* that define the default sort order<br />\nPart of the `sort` capacity\n",
+            "schema": {
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string",
+              "default": "asc",
+              "example": "asc"
+            },
+            "example": "asc",
+            "name": "order",
+            "in": "query"
+          },
+          {
+            "description": "*Optional parameter* that define the sorting order for a field<br />\nBy default **order** is used<br />\nPart of the `sort` capacity\n",
+            "style": "deepObject",
+            "explode": true,
+            "schema": {
+              "description": "*Optional parameter* that define the sorting order for a field<br />\nBy default **order** is used<br />\nPart of the `sort` capacity\n",
+              "type": "object",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "example": "desc"
+            },
+            "example": {
+              "id": "asc"
+            },
+            "name": "order_for",
+            "in": "query"
+          }
+        ],
+        "queryParameters": [
+          {
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "title": "search",
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string",
+              "example": "example"
+            },
+            "name": "search",
+            "in": "query"
+          },
+          {
+            "description": "*Optional* :  If you pass this parameter with the value `total`, then the response will be the number of items in the collection, instead of the items themselves.<br />\nPart of the `total` capacity\n",
+            "schema": {
+              "enum": [
+                "total"
+              ],
+              "type": "string",
+              "example": "total"
+            },
+            "name": "return",
+            "in": "query"
+          },
+          {
+            "description": "*Optional parameter* that define the page number<br />\nPart of the `pagination` capacity\n",
+            "schema": {
+              "description": "*Optional parameter* that define the page number<br />\nPart of the `pagination` capacity\n",
+              "type": "integer",
+              "default": 1,
+              "example": 45533
+            },
+            "example": 5,
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "description": "*Optional parameter* that define the number of items per page<br />\nPart of the `pagination` capacity\n",
+            "schema": {
+              "description": "*Optional parameter* that define the number of items per page<br />\nPart of the `pagination` capacity\n",
+              "type": "integer",
+              "minimum": 1,
+              "example": 39712
+            },
+            "example": 10,
+            "name": "per_page",
+            "in": "query"
+          },
+          {
+            "description": "*Optional parameter* that define the field used for sorting<br />\nPart of the `sort` capacity\n",
+            "style": "form",
+            "explode": false,
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "example": "id",
+            "name": "order_by",
+            "in": "query"
+          },
+          {
+            "description": "*Optional parameter* that define the default sort order<br />\nPart of the `sort` capacity\n",
+            "schema": {
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string",
+              "default": "asc",
+              "example": "asc"
+            },
+            "example": "asc",
+            "name": "order",
+            "in": "query"
+          },
+          {
+            "description": "*Optional parameter* that define the sorting order for a field<br />\nBy default **order** is used<br />\nPart of the `sort` capacity\n",
+            "style": "deepObject",
+            "explode": true,
+            "schema": {
+              "description": "*Optional parameter* that define the sorting order for a field<br />\nBy default **order** is used<br />\nPart of the `sort` capacity\n",
+              "type": "object",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "example": "desc"
+            },
+            "example": {
+              "id": "asc"
+            },
+            "name": "order_for",
+            "in": "query"
+          }
+        ],
+        "pathParameters": [
+          {
+            "description": "The unique identifier (ID) of the mail hosting to request.",
+            "required": true,
+            "style": "simple",
+            "explode": true,
+            "schema": {
+              "type": "integer",
+              "example": 78163
+            },
+            "name": "service_mail",
+            "in": "path"
+          },
+          {
+            "description": "The username (that is the part before the @) of the email address you want to request.",
+            "required": true,
+            "style": "simple",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "example": "example"
+            },
+            "name": "mailbox",
+            "in": "path"
+          }
+        ],
+        "headerParameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "title": "Generic response schema to be reused",
+                      "type": "object",
+                      "properties": {
+                        "result": {
+                          "enum": [
+                            "success",
+                            "error",
+                            "asynchronous"
+                          ],
+                          "type": "string",
+                          "description": "Result of the HTTP request",
+                          "example": "success",
+                          "required": true
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "array",
+                          "items": {
+                            "title": "Alias",
+                            "x-ref": "Alias",
+                            "type": "object",
+                            "properties": {
+                              "address": {
+                                "title": "address",
+                                "type": "string",
+                                "required": true
+                              },
+                              "status": {
+                                "title": "status",
+                                "enum": [
+                                  "disabled",
+                                  "enabled"
+                                ],
+                                "type": "string",
+                                "description": "Status of the alias.<note><strong>disabled</strong>: The alias is disabled.</note><note><strong>enabled</strong>: The alias is activated.</note>",
+                                "example": "disabled",
+                                "required": true
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "total": {
+                          "type": "integer",
+                          "description": "Total number of items\nAdded when using query parameter `page`\n",
+                          "example": 221
+                        },
+                        "page": {
+                          "type": "integer",
+                          "description": "Number of the current page\nAdded when using query parameter `page`\n",
+                          "example": 2
+                        },
+                        "pages": {
+                          "type": "integer",
+                          "description": "Total number of pages\nAdded when using query parameter `page`\n",
+                          "example": 15
+                        },
+                        "items_per_page": {
+                          "type": "integer",
+                          "description": "Number of items per page\nAdded when using query parameter `page`\n",
+                          "example": 15
+                        }
+                      }
+                    }
+                  ]
+                },
+                "x-payload": "{\n    \"result\": \"success\",\n    \"data\": [\n        {\n            \"address\": \"example\",\n            \"status\": \"disabled\"\n        }\n    ],\n    \"total\": 221,\n    \"page\": 2,\n    \"pages\": 15,\n    \"items_per_page\": 15\n}"
+              }
+            }
+          }
+        },
+        "xVersion": 2,
+        "xCategory": "Mail Services",
+        "xSubCategory": "Mailboxes > Aliases",
+        "xVisible": true,
+        "xBadges": [],
+        "xAuthUser": true,
+        "xCodeSamples": [
+          {
+            "lang": "Curl",
+            "label": "Curl",
+            "source": "curl -G \\\n -H \"Authorization: Bearer YOUR-TOKEN-HERE\" \\\n -H \"Content-Type: application/json\" \\\n'https://api.infomaniak.com/2/mail_hostings/{service_mail}/mailboxes/{mailbox}/aliases'\n"
+          }
+        ],
+        "xIsBeta": false,
+        "xIsPublicCloud": false,
+        "xPaginable": true,
+        "xSortable": true,
+        "xCapabilities": [
+          {
+            "name": "countable",
+            "description": "Give the total number of records\n",
+            "values": []
+          },
+          {
+            "name": "paginable",
+            "description": "Group a request's items in pages and define which page you want to display\n",
+            "values": []
+          },
+          {
+            "name": "sortable",
+            "values": []
+          }
+        ]
+      }
+    },
+    {
       "key": "get /2/profile",
       "method": "get",
       "path": "/2/profile",
@@ -407245,6 +407887,314 @@
             "lang": "Curl",
             "label": "Curl",
             "source": "curl -G \\\n -H \"Authorization: Bearer YOUR-TOKEN-HERE\" \\\n -H \"Content-Type: application/json\" \\\n'https://api.infomaniak.com/3/drive/{drive_id}/files/{file_id}/files'\n"
+          }
+        ],
+        "xIsBeta": false,
+        "xIsPublicCloud": false
+      }
+    },
+    {
+      "key": "get /3/drive/{drive_id}/files/{file_id}/hash",
+      "method": "get",
+      "path": "/3/drive/{drive_id}/files/{file_id}/hash",
+      "docsUrl": "https://developer.infomaniak.com/docs/api/get/3/drive/%7Bdrive_id%7D/files/%7Bfile_id%7D/hash",
+      "summary": "Hash",
+      "operationId": "kDriveHashV3",
+      "categoryPath": [
+        "kDrive",
+        "Drive",
+        "Files",
+        "File/Directory"
+      ],
+      "staff": false,
+      "meta": {
+        "parameters": [
+          {
+            "description": "Drive identifier",
+            "required": true,
+            "style": "simple",
+            "explode": true,
+            "schema": {
+              "type": "integer",
+              "example": 91890
+            },
+            "name": "drive_id",
+            "in": "path"
+          },
+          {
+            "description": "File identifier",
+            "required": true,
+            "style": "simple",
+            "explode": true,
+            "schema": {
+              "type": "integer",
+              "example": 19745
+            },
+            "name": "file_id",
+            "in": "path"
+          }
+        ],
+        "queryParameters": [],
+        "pathParameters": [
+          {
+            "description": "Drive identifier",
+            "required": true,
+            "style": "simple",
+            "explode": true,
+            "schema": {
+              "type": "integer",
+              "example": 91890
+            },
+            "name": "drive_id",
+            "in": "path"
+          },
+          {
+            "description": "File identifier",
+            "required": true,
+            "style": "simple",
+            "explode": true,
+            "schema": {
+              "type": "integer",
+              "example": 19745
+            },
+            "name": "file_id",
+            "in": "path"
+          }
+        ],
+        "headerParameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "title": "Generic response schema to be reused",
+                      "type": "object",
+                      "properties": {
+                        "result": {
+                          "enum": [
+                            "success",
+                            "error",
+                            "asynchronous"
+                          ],
+                          "type": "string",
+                          "description": "Result of the HTTP request",
+                          "example": "success",
+                          "required": true
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "title": "File content hash",
+                          "x-ref": "Filecontenthash_73eee26a",
+                          "type": "object",
+                          "properties": {
+                            "hash": {
+                              "title": "hash",
+                              "type": "string",
+                              "description": "The hash of file content",
+                              "example": "xxh3:00ec7bec63e548df",
+                              "required": true
+                            },
+                            "chunk_size": {
+                              "title": "chunk_size",
+                              "type": "integer",
+                              "description": "chunk size in bytes used for multipart file uploads",
+                              "nullable": true,
+                              "example": 20971520,
+                              "required": true
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "x-payload": "{\n    \"result\": \"success\",\n    \"data\": {\n        \"hash\": \"xxh3:00ec7bec63e548df\",\n        \"chunk_size\": 20971520\n    }\n}"
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "title": "Generic error response schema to be reused",
+                      "type": "object",
+                      "properties": {
+                        "result": {
+                          "type": "string",
+                          "description": "Result of the HTTP request",
+                          "example": "error",
+                          "required": true
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "title": "The error returned when the http code is 403",
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "access_denied",
+                                "forbidden_error"
+                              ],
+                              "type": "string",
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>forbidden_error</strong>: Triggered when user does not have the file permission.</note><note><strong>access_denied</strong>: Triggered the user do not have access to this resource.</note>",
+                              "example": "forbidden_error"
+                            },
+                            "description": {
+                              "type": "string",
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "x-payload": "{\n    \"result\": \"error\",\n    \"error\": {\n        \"code\": \"forbidden_error\",\n        \"description\": \"Something wrong, additional information about the error code\"\n    }\n}"
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "title": "Generic error response schema to be reused",
+                      "type": "object",
+                      "properties": {
+                        "result": {
+                          "type": "string",
+                          "description": "Result of the HTTP request",
+                          "example": "error",
+                          "required": true
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "title": "The error returned when the http code is 409",
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "still_uploading_error"
+                              ],
+                              "type": "string",
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>still_uploading_error</strong>: Cannot act on the file, the file is currently uploading.</note>",
+                              "example": "still_uploading_error"
+                            },
+                            "description": {
+                              "type": "string",
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "x-payload": "{\n    \"result\": \"error\",\n    \"error\": {\n        \"code\": \"still_uploading_error\",\n        \"description\": \"Something wrong, additional information about the error code\"\n    }\n}"
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "title": "Generic error response schema to be reused",
+                      "type": "object",
+                      "properties": {
+                        "result": {
+                          "type": "string",
+                          "description": "Result of the HTTP request",
+                          "example": "error",
+                          "required": true
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "title": "The error returned when the http code is 503",
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "drive_is_in_maintenance_error"
+                              ],
+                              "type": "string",
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>drive_is_in_maintenance_error</strong>: Drive is in maintenance.</note>",
+                              "example": "drive_is_in_maintenance_error"
+                            },
+                            "description": {
+                              "type": "string",
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "x-payload": "{\n    \"result\": \"error\",\n    \"error\": {\n        \"code\": \"drive_is_in_maintenance_error\",\n        \"description\": \"Something wrong, additional information about the error code\"\n    }\n}"
+              }
+            }
+          }
+        },
+        "xVersion": 3,
+        "xCategory": "kDrive",
+        "xSubCategory": "Drive > Files > File/Directory",
+        "xVisible": true,
+        "xBadges": [
+          {
+            "values": [
+              "drive"
+            ],
+            "tooltip": "Token scope",
+            "description": " We use OAuth2 to grant you access to our API. You can create an access token in your <a href=\"https://manager.infomaniak.com/v3/ng/accounts/token/list\">Infomaniak manager</a>. <br/> The token must then be provided in your request headers. For more information, see the <a href=\"/getting-started#authentication\">Authentication page</a>. ",
+            "icon": "KeyIcon"
+          },
+          {
+            "values": [
+              "admin",
+              "user",
+              "external"
+            ],
+            "tooltip": "Drive user roles",
+            "description": " <p>Required drive role of the user, the roles are set when inviting a user to the drive, and managed in the <a href=\"https://manager.infomaniak.com/v3/ng/drive/all\">Infomaniak Manager</a></p> <li class=\"text-center\"></li> <div class=\"ml-1 text-left\" style=\"font-size: smaller;\"> <ul><b>Admin</b>: Administrator of the drive, can manage the drive (files, settings) and invite others users.</ul> <ul><b>User</b>: Internal user can manage the files with the specified access.</ul> <ul><b>External</b>: External user can only access the files given to them by other users.</ul> </div> ",
+            "icon": "UserGroupIcon"
+          }
+        ],
+        "xAuthUser": true,
+        "xCodeSamples": [
+          {
+            "lang": "Curl",
+            "label": "Curl",
+            "source": "curl -G \\\n -H \"Authorization: Bearer YOUR-TOKEN-HERE\" \\\n -H \"Content-Type: application/json\" \\\n'https://api.infomaniak.com/3/drive/{drive_id}/files/{file_id}/hash'\n"
           }
         ],
         "xIsBeta": false,
@@ -618798,6 +619748,425 @@
             "lang": "Curl",
             "label": "Curl",
             "source": " curl -X POST \\\n -H \"Authorization: Bearer YOUR-TOKEN-HERE\" \\\n -H \"Content-Type: application/json\" \\\n'https://api.infomaniak.com/2/drive/{drive_id}/users/invitation/{invitation_id}/send'\n"
+          }
+        ],
+        "xIsBeta": false,
+        "xIsPublicCloud": false
+      }
+    },
+    {
+      "key": "post /2/mail_hostings/{service_mail}/mailboxes/{mailbox}/aliases",
+      "method": "post",
+      "path": "/2/mail_hostings/{service_mail}/mailboxes/{mailbox}/aliases",
+      "docsUrl": "https://developer.infomaniak.com/docs/api/post/2/mail_hostings/%7Bservice_mail%7D/mailboxes/%7Bmailbox%7D/aliases",
+      "summary": "Create mailbox aliases",
+      "operationId": "Mail/ServicesCreateMailboxAliasesV2",
+      "categoryPath": [
+        "Mail Services",
+        "Mailboxes",
+        "Aliases"
+      ],
+      "staff": false,
+      "meta": {
+        "parameters": [
+          {
+            "description": "The unique identifier (ID) of the mail hosting to request.",
+            "required": true,
+            "style": "simple",
+            "explode": true,
+            "schema": {
+              "type": "integer",
+              "example": 26993
+            },
+            "name": "service_mail",
+            "in": "path"
+          },
+          {
+            "description": "The username (that is the part before the @) of the email address you want to request.",
+            "required": true,
+            "style": "simple",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "example": "example"
+            },
+            "name": "mailbox",
+            "in": "path"
+          }
+        ],
+        "queryParameters": [],
+        "pathParameters": [
+          {
+            "description": "The unique identifier (ID) of the mail hosting to request.",
+            "required": true,
+            "style": "simple",
+            "explode": true,
+            "schema": {
+              "type": "integer",
+              "example": 26993
+            },
+            "name": "service_mail",
+            "in": "path"
+          },
+          {
+            "description": "The username (that is the part before the @) of the email address you want to request.",
+            "required": true,
+            "style": "simple",
+            "explode": true,
+            "schema": {
+              "type": "string",
+              "example": "example"
+            },
+            "name": "mailbox",
+            "in": "path"
+          }
+        ],
+        "headerParameters": [],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "title": "Generic response schema to be reused",
+                      "type": "object",
+                      "properties": {
+                        "result": {
+                          "enum": [
+                            "success",
+                            "error",
+                            "asynchronous"
+                          ],
+                          "type": "string",
+                          "description": "Result of the HTTP request",
+                          "example": "success",
+                          "required": true
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "x-payload": "{\n    \"result\": \"success\",\n    \"data\": false\n}"
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "title": "Generic error response schema to be reused",
+                      "type": "object",
+                      "properties": {
+                        "result": {
+                          "type": "string",
+                          "description": "Result of the HTTP request",
+                          "example": "error",
+                          "required": true
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "title": "The error returned when the http code is 401",
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "not_authorized"
+                              ],
+                              "type": "string",
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>not_authorized</strong>: Triggered when the user is not authorized to access this resource.</note>",
+                              "example": "not_authorized"
+                            },
+                            "description": {
+                              "type": "string",
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "x-payload": "{\n    \"result\": \"error\",\n    \"error\": {\n        \"code\": \"not_authorized\",\n        \"description\": \"Something wrong, additional information about the error code\"\n    }\n}"
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "title": "Generic error response schema to be reused",
+                      "type": "object",
+                      "properties": {
+                        "result": {
+                          "type": "string",
+                          "description": "Result of the HTTP request",
+                          "example": "error",
+                          "required": true
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "title": "The error returned when the http code is 403",
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "access_denied",
+                                "alias_domain_not_allowed",
+                                "alias_limit_reached",
+                                "alias_not_available_on_generic_mailbox"
+                              ],
+                              "type": "string",
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>alias_not_available_on_generic_mailbox</strong>: Alias not available on generic mailbox.</note><note><strong>alias_limit_reached</strong>: Maximum number of aliases reached.</note><note><strong>alias_domain_not_allowed</strong>: Alias domain not allowed.</note><note><strong>access_denied</strong>: Triggered the user do not have access to this resource.</note>",
+                              "example": "access_denied"
+                            },
+                            "description": {
+                              "type": "string",
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "x-payload": "{\n    \"result\": \"error\",\n    \"error\": {\n        \"code\": \"access_denied\",\n        \"description\": \"Something wrong, additional information about the error code\"\n    }\n}"
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "title": "Generic error response schema to be reused",
+                      "type": "object",
+                      "properties": {
+                        "result": {
+                          "type": "string",
+                          "description": "Result of the HTTP request",
+                          "example": "error",
+                          "required": true
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "title": "The error returned when the http code is 404",
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "object_not_found"
+                              ],
+                              "type": "string",
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>object_not_found</strong>: Triggered when the asked entity is not accessible.</note>",
+                              "example": "object_not_found"
+                            },
+                            "description": {
+                              "type": "string",
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "x-payload": "{\n    \"result\": \"error\",\n    \"error\": {\n        \"code\": \"object_not_found\",\n        \"description\": \"Something wrong, additional information about the error code\"\n    }\n}"
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "title": "Generic error response schema to be reused",
+                      "type": "object",
+                      "properties": {
+                        "result": {
+                          "type": "string",
+                          "description": "Result of the HTTP request",
+                          "example": "error",
+                          "required": true
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "title": "The error returned when the http code is 409",
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "alias_already_exists",
+                                "free_alias_already_exists"
+                              ],
+                              "type": "string",
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>alias_already_exists</strong>: Alias already exists.</note><note><strong>free_alias_already_exists</strong>: Free Alias already exists.</note>",
+                              "example": "free_alias_already_exists"
+                            },
+                            "description": {
+                              "type": "string",
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "x-payload": "{\n    \"result\": \"error\",\n    \"error\": {\n        \"code\": \"free_alias_already_exists\",\n        \"description\": \"Something wrong, additional information about the error code\"\n    }\n}"
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "title": "Generic error response schema to be reused",
+                      "type": "object",
+                      "properties": {
+                        "result": {
+                          "type": "string",
+                          "description": "Result of the HTTP request",
+                          "example": "error",
+                          "required": true
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "title": "The error returned when the http code is 422",
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "invalid_email_domain",
+                                "multi_numeric_mailbox",
+                                "not_starting_alpha_mailbox",
+                                "sign_plus_mailbox"
+                              ],
+                              "type": "string",
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>sign_plus_mailbox</strong>: Local Part should not contains plus sign.</note><note><strong>multi_numeric_mailbox</strong>: Local Part should not only be numeric.</note><note><strong>not_starting_alpha_mailbox</strong>: Local Part should start with alpha sign.</note><note><strong>invalid_email_domain</strong>: Email domain is not free.</note>",
+                              "example": "invalid_email_domain"
+                            },
+                            "description": {
+                              "type": "string",
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "x-payload": "{\n    \"result\": \"error\",\n    \"error\": {\n        \"code\": \"invalid_email_domain\",\n        \"description\": \"Something wrong, additional information about the error code\"\n    }\n}"
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "title": "Generic error response schema to be reused",
+                      "type": "object",
+                      "properties": {
+                        "result": {
+                          "type": "string",
+                          "description": "Result of the HTTP request",
+                          "example": "error",
+                          "required": true
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "title": "The error returned when the http code is 500",
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "unexpected_error"
+                              ],
+                              "type": "string",
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>unexpected_error</strong>: Triggered when something unknown happens.</note>",
+                              "example": "unexpected_error"
+                            },
+                            "description": {
+                              "type": "string",
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "x-payload": "{\n    \"result\": \"error\",\n    \"error\": {\n        \"code\": \"unexpected_error\",\n        \"description\": \"Something wrong, additional information about the error code\"\n    }\n}"
+              }
+            }
+          }
+        },
+        "xVersion": 2,
+        "xCategory": "Mail Services",
+        "xSubCategory": "Mailboxes > Aliases",
+        "xVisible": true,
+        "xBadges": [],
+        "xAuthUser": true,
+        "xCodeSamples": [
+          {
+            "lang": "Curl",
+            "label": "Curl",
+            "source": " curl -X POST \\\n -H \"Authorization: Bearer YOUR-TOKEN-HERE\" \\\n -H \"Content-Type: application/json\" \\\n -d '{\n    \"alias\": \"example\",\n    \"aliases\": [\n        \"example\"\n    ]\n}' \\\n'https://api.infomaniak.com/2/mail_hostings/{service_mail}/mailboxes/{mailbox}/aliases'\n"
           }
         ],
         "xIsBeta": false,
