@@ -10,6 +10,12 @@ const cases: Array<[string, string, string, Record<string, unknown>, Record<stri
   ["publicCloud", "listAccountProjects", "Public/CloudListAllProjects", { account_id: 1, public_cloud_id: 2, with: "services", group_by: "public_cloud", per_page: 1 }, { query: { account_id: 1, public_cloud_id: 2, with: "services", group_by: "public_cloud", per_page: 1 } }],
   ["publicCloud", "listAccountObjectStorages", "Public/CloudListAllObjectStorages", { account_id: 1, page: 2 }, { query: { account_id: 1, page: 2 } }],
   ["publicCloud", "listS3Regions", "Public/CloudGetRegions", {}, {}],
+  ["publicCloud", "listKubernetesRegions", "Public/CloudListRegions", {}, {}],
+  ["publicCloud", "listKubernetesVersions", "Public/CloudListKubernetesVersions", {}, {}],
+  ["publicCloud", "listKubernetesAvailabilityZones", "Public/CloudListAvailabilityZones", { region: " dc3-a " }, { query: { region: "dc3-a" } }],
+  ["publicCloud", "listKubernetesAvailabilityZones", "Public/CloudListAvailabilityZones", { region: "dc4-a" }, { query: { region: "dc4-a" } }],
+  ["publicCloud", "listDatabaseRegions", "get_1_public_clouds_dbaas_regions", {}, {}],
+  ["publicCloud", "listDatabaseEngines", "Public/CloudListTypes", {}, {}],
   ["publicCloud", "getS3Prices", "Public/CloudGetPrices", { currency: "EUR" }, { query: { filter: { currency: "EUR" } } }],
   ["publicCloud", "listMediaConverterPacks", "mediaConversionListPacks", {}, {}],
   ["publicCloud", "getMediaConverterPack", "mediaConversionShowPack", { pack_id: "basic" }, { path: { pack: "basic" } }],
@@ -47,6 +53,11 @@ describe("catalog read workflows", () => {
     ["publicCloud", "getS3Prices", { currency: "USD" }], ["publicCloud", "listAccountProjects", { account_id: 1, group_by: "other" }],
     ["publicCloud", "listAccountObjectStorages", { account_id: -1 }], ["publicCloud", "getMediaConverterPack", { pack_id: "" }],
     ["publicCloud", "listS3Regions", { extra: true }],
+    ["publicCloud", "listKubernetesAvailabilityZones", {}], ["publicCloud", "listKubernetesAvailabilityZones", { region: " " }],
+    ["publicCloud", "listKubernetesAvailabilityZones", { region: "dc5-a" }], ["publicCloud", "listKubernetesAvailabilityZones", { region: 1 }],
+    ["publicCloud", "listKubernetesAvailabilityZones", { region: "dc3-a", extra: true }],
+    ["publicCloud", "listKubernetesRegions", { extra: true }], ["publicCloud", "listKubernetesVersions", { extra: true }],
+    ["publicCloud", "listDatabaseRegions", { extra: true }], ["publicCloud", "listDatabaseEngines", { extra: true }],
   ])("rejects invalid input for %s/%s", async (domain, action, input) => {
     const requestOperation = vi.fn();
     await expect(runDomainAction({ requestOperation } as unknown as DomainWorkflowRuntimeClient, { domain, action, input })).rejects.toThrow();

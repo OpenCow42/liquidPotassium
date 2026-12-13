@@ -50,6 +50,11 @@ function text(value: unknown): string {
   if (typeof value !== "string" || !value.trim()) throw new SmokeCheckError("Expected nonempty string.");
   return value;
 }
+function catalogStrings(value: unknown): string[] {
+  const items = array(value).map(text);
+  if (!items.length) throw new SmokeCheckError("Expected a populated cloud catalog.");
+  return items;
+}
 async function run(domain: string, action: string, input: Record<string, unknown> = {}): Promise<unknown> {
   return envelope((await client.workflows.run({ domain, action, input })).result);
 }
@@ -102,6 +107,25 @@ async function accountId(): Promise<number | undefined> {
   const accounts = array(await run("account", "listAccounts"));
   return accounts.length ? identifier(record(accounts[0]).id) : undefined;
 }
+async function checkCloudServiceCatalogs(): Promise<void> {
+  const regions = catalogStrings(await run("publicCloud", "listKubernetesRegions"));
+  const region = regions.find((item) => item === "dc3-a" || item === "dc4-a");
+  if (!region) throw new SmokeCheckError("No supported Kubernetes region fixture available.");
+  const availabilityZones = "listKubernetesAvailabilityZones";
+  catalogStrings(await run("publicCloud", availabilityZones, { region }));
+  catalogStrings(await run("publicCloud", "listKubernetesVersions"));
+  catalogStrings(await run("publicCloud", "listDatabaseRegions"));
+  const engines = array(await run("publicCloud", "listDatabaseEngines"));
+  if (!engines.length) throw new SmokeCheckError("Expected a populated database engine catalog.");
+  for (const entry of engines) {
+    const engine = record(entry);
+    text(engine.name);
+    catalogStrings(engine.versions);
+  }
+  const toolResponse = await runTool("publicCloud", availabilityZones, { region }, ["Public/CloudListAvailabilityZones"]);
+  catalogStrings(envelope(toolResponse));
+  console.log("cloud: Kubernetes and database catalogs passed; availability zones also passed through OpenClaw");
+}
 async function check(group: Group): Promise<void> {
   if (group === "mail") {
     const mailboxes = array(envelope(await client.mail.application.listUserMailboxes()));
@@ -127,6 +151,7 @@ async function check(group: Group): Promise<void> {
   } else if (group === "cloud") {
     array(await run("publicCloud", "listS3Regions"));
     array(await run("publicCloud", "getS3Prices", { currency: "CHF" }));
+    await checkCloudServiceCatalogs();
     const packs = array(await run("publicCloud", "listMediaConverterPacks"));
     if (!packs.length) throw new SmokeCheckError("No Media Converter pack fixture available.");
     const packId = text(record(packs[0]).id);

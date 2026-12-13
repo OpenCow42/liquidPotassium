@@ -97,6 +97,19 @@ export const catalogReadActions: readonly DomainActionDefinition[] = [
     buildRequest: (input, signal) => withSignal({ query: accountQuery(input) }, signal),
   }),
   checkedAction({ domain: "publicCloud", action: "listS3Regions", operationId: "Public/CloudGetRegions", summary: "List Object Storage regions.", description: "List Object Storage regions and return the upstream response envelope." }),
+  checkedAction({ domain: "publicCloud", action: "listKubernetesRegions", operationId: "Public/CloudListRegions", summary: "List Kubernetes regions.", description: "List Kubernetes regions and return the upstream response envelope." }),
+  checkedAction({ domain: "publicCloud", action: "listKubernetesVersions", operationId: "Public/CloudListKubernetesVersions", summary: "List Kubernetes versions.", description: "List Kubernetes versions and return the upstream response envelope." }),
+  checkedAction({
+    domain: "publicCloud", action: "listKubernetesAvailabilityZones", operationId: "Public/CloudListAvailabilityZones", summary: "List Kubernetes availability zones.", description: "List availability zones for a Kubernetes region and return the upstream response envelope.",
+    input: [field("region", "string", true, "Kubernetes region: dc3-a or dc4-a.")],
+    buildRequest: (input, signal) => {
+      const region = requiredString(input, "region");
+      if (region !== "dc3-a" && region !== "dc4-a") throw new InfomaniakError("region must be dc3-a or dc4-a.");
+      return withSignal({ query: { region } }, signal);
+    },
+  }),
+  checkedAction({ domain: "publicCloud", action: "listDatabaseRegions", operationId: "get_1_public_clouds_dbaas_regions", summary: "List Database Service regions.", description: "List Database Service regions and return the upstream response envelope." }),
+  checkedAction({ domain: "publicCloud", action: "listDatabaseEngines", operationId: "Public/CloudListTypes", summary: "List Database Service engines.", description: "List Database Service engines and return the upstream response envelope." }),
   checkedAction({
     domain: "publicCloud", action: "getS3Prices", operationId: "Public/CloudGetPrices", summary: "Read Object Storage prices.", description: "Read Object Storage prices and return the upstream response envelope.",
     input: [field("currency", "string", false, "Price currency: CHF or EUR.")],

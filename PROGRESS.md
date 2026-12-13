@@ -5,7 +5,7 @@ This file is the canonical live tracker for the Infomaniak SDK and OpenClaw inte
 ## Current State
 
 - The 0.4.0 API refresh now has 17 additional read workflows and an opt-in live integration runner.
-- The workflow follow-up starts from `de75291` and adds per-file kDrive activity reads.
+- The workflow follow-up starts from `de75291` and adds per-file kDrive activity reads and five Public Cloud planning catalogs.
 - The combined export contains 1,634 operations and matches the union of all 17 refreshed Potassium category exports.
 - Preserve existing SDK operation IDs for surviving routes where Infomaniak changed only the identifier. Track upstream removals and changed parameter names.
 - Coordination mode: one main agent owns sequencing, verification, integration, and commits.
@@ -22,6 +22,7 @@ This file is the canonical live tracker for the Infomaniak SDK and OpenClaw inte
 
 ## Completed Work
 
+- 2026-12-13 Public Cloud planning. Added Kubernetes regions, availability zones, and versions plus Database Service regions and engine versions. The opt-in Cloud smoke check verified all five populated catalogs and used a region from the SDK list to check availability zones through the SDK and OpenClaw.
 - 2026-12-13 kDrive file diagnostics. Added `kdrive/listFileActivities` for one file or directory, with optional cursor and page size. The opt-in kDrive smoke check discovered a populated fixture and verified matching activity and cursor metadata through the SDK and the OpenClaw workflow tool with its backing operation allowlisted.
 - 2026-12-13 Mail Hosting diagnostics. Added read-only `mail/listDeliveryLogs` with an access preflight and `mail/listEmailSnippets`. Focused mocked tests passed with full coverage of the new module. A separately invoked live SDK check passed for both workflows with an authorized mailbox. The delivery log returned data and the snippet listing returned a valid empty page.
 - 2026-12-13 Help Center and Public Cloud catalogs. Live checks verified all five FAQ actions, S3 region and CHF pricing, and both listing and matching detail for Media Converter packs. Account-scoped project, object storage, and converter listings returned valid empty inventories.
