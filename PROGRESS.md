@@ -5,6 +5,7 @@ This file is the canonical live tracker for the Infomaniak SDK and OpenClaw inte
 ## Current State
 
 - The 0.4.0 API refresh now has 17 additional read workflows and an opt-in live integration runner.
+- The workflow follow-up starts from `de75291` and adds per-file kDrive activity reads.
 - The combined export contains 1,634 operations and matches the union of all 17 refreshed Potassium category exports.
 - Preserve existing SDK operation IDs for surviving routes where Infomaniak changed only the identifier. Track upstream removals and changed parameter names.
 - Coordination mode: one main agent owns sequencing, verification, integration, and commits.
@@ -21,6 +22,7 @@ This file is the canonical live tracker for the Infomaniak SDK and OpenClaw inte
 
 ## Completed Work
 
+- 2026-12-13 kDrive file diagnostics. Added `kdrive/listFileActivities` for one file or directory, with optional cursor and page size. The opt-in kDrive smoke check discovered a populated fixture and verified matching activity and cursor metadata through the SDK and the OpenClaw workflow tool with its backing operation allowlisted.
 - 2026-12-13 Mail Hosting diagnostics. Added read-only `mail/listDeliveryLogs` with an access preflight and `mail/listEmailSnippets`. Focused mocked tests passed with full coverage of the new module. A separately invoked live SDK check passed for both workflows with an authorized mailbox. The delivery log returned data and the snippet listing returned a valid empty page.
 - 2026-12-13 Help Center and Public Cloud catalogs. Live checks verified all five FAQ actions, S3 region and CHF pricing, and both listing and matching detail for Media Converter packs. Account-scoped project, object storage, and converter listings returned valid empty inventories.
 - 2026-12-13 Account and kDrive. Live checks verified account team-user roles, kDrive category listing, and cursor-based kDrive activity listing. The activity API returned data. Roles and categories returned valid empty lists.
@@ -155,7 +157,7 @@ This file is the canonical live tracker for the Infomaniak SDK and OpenClaw inte
 
 ## Blockers And Risks
 
-- Live detail checks need a known Mail message ID and populated Cloud, Media Converter, or kDrive category fixtures. The product-detail route returned HTTP 404 for the visible product IDs.
+- The Mail delivery-detail route returned HTTP 500 for an ID returned by delivery-log listing. A known message ID is still needed. Account product detail returned HTTP 404 for visible product IDs. The checked Cloud project, S3, and Media Converter inventories were empty, and there was no populated kDrive category fixture.
 - The OpenAPI spec has known generator-hostile issues that must be handled in normalization: missing operation IDs, duplicate operation IDs, malformed tags, unusual content types, and missing component refs.
 - The project must avoid exposing all raw endpoints as OpenClaw tools because that would create an oversized and unsafe tool surface.
 - Resource discovery must avoid guessing opaque IDs. Every domain needs either a read-only discovery recipe or an explicit no-public-discovery explanation.

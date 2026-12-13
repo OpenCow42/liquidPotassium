@@ -30,10 +30,13 @@ function record(value: unknown): Record<string, unknown> {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new SmokeCheckError("Expected object.");
   return value as Record<string, unknown>;
 }
-function envelope(value: unknown): unknown {
+function success(value: unknown): Record<string, unknown> {
   const result = record(value);
   if (result.result !== "success" || !("data" in result)) throw new SmokeCheckError("Expected success envelope.");
-  return result.data;
+  return result;
+}
+function envelope(value: unknown): unknown {
+  return success(value).data;
 }
 function array(value: unknown): unknown[] {
   if (!Array.isArray(value)) throw new SmokeCheckError("Expected array.");
@@ -50,6 +53,51 @@ function text(value: unknown): string {
 async function run(domain: string, action: string, input: Record<string, unknown> = {}): Promise<unknown> {
   return envelope((await client.workflows.run({ domain, action, input })).result);
 }
+async function runTool(domain: string, action: string, input: Record<string, unknown>, allowedOperations: string[]): Promise<unknown> {
+  const tool = createInfomaniakOpenClawTools({
+    config: { token, blockMutating: true, allowedDomains: [domain], allowedOperations },
+    fetch: guardedFetch,
+  }).find((candidate) => candidate.name === "infomaniak_workflow_run");
+  if (!tool) throw new SmokeCheckError("OpenClaw workflow tool is missing.");
+  const execution = await tool.execute("live-workflow-check", { domain, action, input });
+  return record(execution.details).result;
+}
+function hasFileActivity(value: unknown, fileId: number): boolean {
+  const page = success(value);
+  const cursor = page.cursor;
+  const hasCursor = typeof cursor === "string" && cursor.length > 0;
+  if (typeof page.has_more !== "boolean" || (!hasCursor && (cursor !== null || page.has_more)) || !Number.isSafeInteger(page.response_at)) {
+    throw new SmokeCheckError("Expected file activity cursor metadata.");
+  }
+  return array(page.data).some((entry) => {
+    const activity = record(entry);
+    if (activity.file_id !== fileId) return false;
+    identifier(activity.id);
+    text(activity.action);
+    if (!Number.isSafeInteger(activity.created_at)) throw new SmokeCheckError("Expected file activity timestamp.");
+    return true;
+  });
+}
+async function checkFileActivities(driveId: number, activities: unknown[]): Promise<void> {
+  const fileIds = new Set(activities.map((activity) => record(activity).file_id));
+  for (const fileId of fileIds) {
+    if (typeof fileId !== "number" || !Number.isSafeInteger(fileId) || fileId <= 0) continue;
+    const input = { drive_id: driveId, file_id: fileId, limit: 5 };
+    let response: unknown;
+    try {
+      response = (await client.workflows.run({ domain: "kdrive", action: "listFileActivities", input })).result;
+    } catch (error) {
+      if (error instanceof InfomaniakOperationError && error.status === 404) continue;
+      throw error;
+    }
+    if (!hasFileActivity(response, fileId)) continue;
+    const toolResponse = await runTool("kdrive", "listFileActivities", input, ["kDriveGetFileActivitiesV3"]);
+    if (!hasFileActivity(toolResponse, fileId)) throw new SmokeCheckError("OpenClaw did not return matching file activity.");
+    console.log("kdrive: matching file activity passed through SDK and OpenClaw");
+    return;
+  }
+  throw new SmokeCheckError("No matching file activity fixture available.");
+}
 async function accountId(): Promise<number | undefined> {
   const accounts = array(await run("account", "listAccounts"));
   return accounts.length ? identifier(record(accounts[0]).id) : undefined;
@@ -64,18 +112,8 @@ async function check(group: Group): Promise<void> {
     const logInput = { ...target, direction: "received", start_at: end - 86400, end_at: end, per_page: 1 };
     array(await run("mail", "listDeliveryLogs", logInput));
     array(await run("mail", "listEmailSnippets", { ...target, per_page: 1 }));
-    const tool = createInfomaniakOpenClawTools({
-      config: {
-        token,
-        blockMutating: true,
-        allowedDomains: ["mail"],
-        allowedOperations: ["Mail/ServicesCheckIfYouHaveAccessToTheLogs", "Mail/ServicesGetLogs"],
-      },
-      fetch: guardedFetch,
-    }).find((candidate) => candidate.name === "infomaniak_workflow_run");
-    if (!tool) throw new SmokeCheckError("OpenClaw workflow tool is missing.");
-    const execution = await tool.execute("live-mail-check", { domain: "mail", action: "listDeliveryLogs", input: logInput });
-    array(envelope(record(execution.details).result));
+    const toolResponse = await runTool("mail", "listDeliveryLogs", logInput, ["Mail/ServicesCheckIfYouHaveAccessToTheLogs", "Mail/ServicesGetLogs"]);
+    array(envelope(toolResponse));
     console.log("mail: OpenClaw workflow passed");
   } else if (group === "faq") {
     const faqs = array(await run("core", "searchFaqs", { q: "kDrive", lang: "en", per_page: 1 }));
@@ -109,7 +147,8 @@ async function check(group: Group): Promise<void> {
       if (!drives.length) throw new SmokeCheckError("No authorized drive fixture available.");
       const drive_id = identifier(record(drives[0]).id);
       array(await run("kdrive", "listCategories", { drive_id }));
-      array(await run("kdrive", "listActivities", { drive_id, limit: 10 }));
+      const activities = array(await run("kdrive", "listActivities", { drive_id, limit: 10 }));
+      await checkFileActivities(drive_id, activities);
     }
   }
   console.log(`${group}: passed`);
