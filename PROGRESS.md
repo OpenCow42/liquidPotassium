@@ -4,7 +4,7 @@ This file is the canonical live tracker for the Infomaniak SDK and OpenClaw inte
 
 ## Current State
 
-- Active task: refresh the combined official OpenAPI export and expose the kDrive hash v3 and Mail Hosting alias v2 routes in liquid-potassium and OpenClaw.
+- The 0.4.0 API refresh now has 17 additional read workflows and an opt-in live integration runner.
 - The combined export contains 1,634 operations and matches the union of all 17 refreshed Potassium category exports.
 - Preserve existing SDK operation IDs for surviving routes where Infomaniak changed only the identifier. Track upstream removals and changed parameter names.
 - Coordination mode: one main agent owns sequencing, verification, integration, and commits.
@@ -20,6 +20,10 @@ This file is the canonical live tracker for the Infomaniak SDK and OpenClaw inte
 - Continue task by task until the completion checklist in `MASTERPLAN.md` is satisfied.
 
 ## Completed Work
+
+- 2026-12-13 Mail Hosting diagnostics. Added read-only `mail/listDeliveryLogs` with an access preflight and `mail/listEmailSnippets`. Focused mocked tests passed with full coverage of the new module. A separately invoked live SDK check passed for both workflows with an authorized mailbox. The delivery log returned data and the snippet listing returned a valid empty page.
+- 2026-12-13 Help Center and Public Cloud catalogs. Live checks verified all five FAQ actions, S3 region and CHF pricing, and both listing and matching detail for Media Converter packs. Account-scoped project, object storage, and converter listings returned valid empty inventories.
+- 2026-12-13 Account and kDrive. Live checks verified account team-user roles, kDrive category listing, and cursor-based kDrive activity listing. The activity API returned data. Roles and categories returned valid empty lists.
 
 - `49a447c docs: add project standards`
   - Added `AGENTS.md` with engineering, testing, OpenAPI generation, runtime, OpenClaw, git, and quality standards.
@@ -121,9 +125,10 @@ This file is the canonical live tracker for the Infomaniak SDK and OpenClaw inte
 - Unit tests: passing for scaffold, normalizer, generated endpoint tests, and runtime client (`npm test`).
 - Typecheck: passing for current source and tests (`npm run typecheck`).
 - Build: passing for current source (`npm run build`).
+- Live workflow smoke checks: all five groups passed against Infomaniak via `npm run smoke:live`. Mail delivery-log listing passed through the OpenClaw workflow tool with both backing operations allowlisted.
 - Coverage: 100% statements, branches, functions, and lines for included handwritten source (`npm run test:coverage`).
-- OpenAPI normalization: passing for 1,429 operations with unique operation IDs, complete domain assignment, no unresolved local refs, and no warnings.
-- Generated endpoint coverage: passing for all 1,429 normalized operations across 17 generated domain test files.
+- OpenAPI normalization: passing for 1,634 operations with unique operation IDs, complete domain assignment, no unresolved local refs, and no warnings.
+- Generated endpoint coverage: passing for all 1,634 normalized operations across 17 generated domain test files.
 - Runtime SDK: passing mocked tests for auth, URL/path/query/body handling, multipart, binary/text/JSON responses, abort signals, non-2xx typed errors, generated operation dispatch, raw methods, custom base URLs, and missing fetch failures.
 - Operation catalog API: passing tests for domain listing, operation filtering, search, lookup, descriptions, mutating flags, and unknown-operation failures.
 - OpenClaw plugin: passing tests for native registration, tool schemas, config defaults/validation, search/describe/discover/call behavior, domain/operation filtering, mutating blocks, injected fetch usage, and no-network search/describe/discover behavior.
@@ -150,14 +155,13 @@ This file is the canonical live tracker for the Infomaniak SDK and OpenClaw inte
 
 ## Blockers And Risks
 
-- No current blockers.
+- Live detail checks need a known Mail message ID and populated Cloud, Media Converter, or kDrive category fixtures. The product-detail route returned HTTP 404 for the visible product IDs.
 - The OpenAPI spec has known generator-hostile issues that must be handled in normalization: missing operation IDs, duplicate operation IDs, malformed tags, unusual content types, and missing component refs.
 - The project must avoid exposing all raw endpoints as OpenClaw tools because that would create an oversized and unsafe tool surface.
 - Resource discovery must avoid guessing opaque IDs. Every domain needs either a read-only discovery recipe or an explicit no-public-discovery explanation.
 - Official docs enrichment must remain a committed generation-time snapshot, not a runtime dependency.
 - Mail application consumption routes are reviewed fallback-backed until Infomaniak publishes official OpenAPI/docs operation metadata for those routes.
 - OpenClaw migration should avoid reimplementing request construction or resource discovery in `/Users/opencow/Software/potassium-openclaw`; use `client.workflows`, `client.discovery`, or generated/raw SDK calls instead.
-- The local `main` branch still reports `origin/main` as gone; configure or recreate the upstream before pushing/publishing from git automation.
 
 ## Open Decisions
 
