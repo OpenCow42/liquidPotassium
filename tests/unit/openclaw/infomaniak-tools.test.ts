@@ -57,6 +57,14 @@ describe("Infomaniak OpenClaw tools", () => {
     expect(registeredTools.every((tool) => tool.label && tool.description)).toBe(true);
   });
 
+  it("returns JSON text and the same structured details", async () => {
+    const tool = createInfomaniakOpenClawTools().find((item) => item.name === "infomaniak_domains");
+    expect(tool).toBeDefined();
+    const result = await tool!.execute("test", {});
+    expect(result.content).toEqual([{ type: "text", text: JSON.stringify(result.details, null, 2) }]);
+    expect(result.details).toHaveProperty("domains");
+  });
+
   it("resolves strict plugin config defaults and validates supported config types", () => {
     expect(resolveInfomaniakPluginConfig(undefined)).toEqual({
       tokenEnvName: "INFOMANIAK_TOKEN",

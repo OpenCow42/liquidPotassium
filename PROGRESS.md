@@ -22,6 +22,7 @@ This file is the canonical live tracker for the Infomaniak SDK and OpenClaw inte
 
 ## Completed Work
 
+- 2026-12-13 OpenClaw dependency isolation. Moved OpenClaw to an optional SDK peer and kept it as a development dependency for native plugin compilation and tests. The SDK and tools entry points use a local JSON result contract and load without a host. A clean package install with both the SDK and plugin peers optional omitted the OpenClaw dependency tree and cleared the production audit.
 - 2026-12-13 kDrive file discovery. Added `kdrive/searchFiles` and optional cursor support to `kdrive/listDirectory`. The opt-in kDrive check found a known indexed file and returned a distinct, populated second directory page through the SDK and OpenClaw.
 - 2026-12-13 Mail delivery status. Added `mail/getDeliveryLogStatus` with access preflight. The initially attempted ID-only detail request returned HTTP 500. The opt-in check used a listed received entry's ID and Unix-second date and verified the delivery-status shape through the SDK and OpenClaw with both operations allowlisted.
 - 2026-12-13 Public Cloud planning. Added Kubernetes regions, availability zones, and versions plus Database Service regions and engine versions. The opt-in Cloud smoke check verified all five populated catalogs and used a region from the SDK list to check availability zones through the SDK and OpenClaw.

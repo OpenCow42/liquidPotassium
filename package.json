@@ -1,6 +1,6 @@
 {
   "name": "liquid-potassium",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Domain-oriented TypeScript SDK and OpenClaw integration for the Infomaniak API.",
   "license": "Apache-2.0",
   "author": "OpenCow42",
@@ -71,15 +71,23 @@
   },
   "dependencies": {
     "openapi-fetch": "^0.17.0",
-    "openclaw": "^2026.6.6",
     "typebox": "^1.2.8"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
     "@vitest/coverage-v8": "^4.1.8",
     "openapi-typescript": "^7.13.0",
+    "openclaw": "^2026.6.6",
     "tsx": "^4.20.0",
     "typescript": "^5.8.3",
     "vitest": "^4.1.8"
+  },
+  "peerDependencies": {
+    "openclaw": "^2026.6.6"
+  },
+  "peerDependenciesMeta": {
+    "openclaw": {
+      "optional": true
+    }
   }
 }

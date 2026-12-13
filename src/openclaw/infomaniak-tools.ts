@@ -1,6 +1,4 @@
-import { Type } from "typebox";
-import type { AnyAgentTool } from "openclaw/plugin-sdk/plugin-entry";
-import { jsonResult } from "openclaw/plugin-sdk/agent-runtime";
+import { Type, type TSchema } from "typebox";
 
 import {
   createInfomaniakClient,
@@ -24,6 +22,29 @@ import {
   type OperationDescription,
   type OperationMetadata,
 } from "../index.js";
+
+export interface InfomaniakToolResult {
+  content: { type: "text"; text: string }[];
+  details: unknown;
+}
+
+export interface InfomaniakOpenClawTool {
+  name: string;
+  label: string;
+  description: string;
+  parameters: TSchema;
+  executionMode?: "parallel" | "sequential";
+  execute(
+    toolCallId: string,
+    params: unknown,
+    signal?: AbortSignal,
+    onUpdate?: (partialResult: InfomaniakToolResult) => void,
+  ): Promise<InfomaniakToolResult>;
+}
+
+function jsonResult(payload: unknown): InfomaniakToolResult {
+  return { content: [{ type: "text", text: JSON.stringify(payload, null, 2) }], details: payload };
+}
 
 export interface InfomaniakOpenClawPluginConfig {
   token?: string;
@@ -370,7 +391,7 @@ const mailApplicationActions = [
 
 const mailApplicationActionByName = new Map<string, MailApplicationActionMetadata>(mailApplicationActions.map((action) => [action.action, action]));
 
-export function createInfomaniakOpenClawTools(options: InfomaniakOpenClawToolsOptions = {}): AnyAgentTool[] {
+export function createInfomaniakOpenClawTools(options: InfomaniakOpenClawToolsOptions = {}): InfomaniakOpenClawTool[] {
   const config = resolveInfomaniakPluginConfig(options.config);
 
   return [

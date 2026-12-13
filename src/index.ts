@@ -104,7 +104,9 @@ export {
   infomaniakWorkflowRunToolSchema,
   resolveInfomaniakPluginConfig,
   type InfomaniakOpenClawPluginConfig,
+  type InfomaniakOpenClawTool,
   type InfomaniakOpenClawToolsOptions,
+  type InfomaniakToolResult,
   type OperationDescriptionWithRequirements,
   type OperationSummary,
 } from "./openclaw/infomaniak-tools.js";

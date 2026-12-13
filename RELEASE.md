@@ -52,6 +52,8 @@ Confirm these exports remain stable or document breaking changes:
 - OpenClaw plugin entry: `liquid-potassium/openclaw/plugin`
 - OpenClaw tools: `infomaniak_domains`, `infomaniak_search`, `infomaniak_describe`, `infomaniak_discover`, `infomaniak_mail_application`, and `infomaniak_call`
 
+- In a clean consumer, install the packed SDK without OpenClaw, then import and type-check both `liquid-potassium` and `liquid-potassium/openclaw/tools`. Confirm OpenClaw is absent from the production dependency tree.
+
 ## OpenClaw Readiness
 
 - Confirm the native plugin registers all six compact tools.

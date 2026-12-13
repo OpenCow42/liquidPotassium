@@ -187,6 +187,8 @@ By default the client resolves `private-team.<team_id>` and `presence-teamUser.<
 
 ## OpenClaw Plugin
 
+OpenClaw is an optional peer dependency. Install a compatible OpenClaw host (`^2026.6.6`) to use the native plugin; the SDK and `liquid-potassium/openclaw/tools` can be used without it.
+
 The native plugin entry is exported at:
 
 ```ts
