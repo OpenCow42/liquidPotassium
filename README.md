@@ -130,6 +130,8 @@ File integrity and mailbox alias workflows use the current public routes. Use `k
 
 Use `mail/listDeliveryLogs` with `service_mail`, the mailbox username, `direction` (`sent` or `received`), and the `start_at` and `end_at` Unix timestamps in seconds. It checks access before fetching one page. `mail/listEmailSnippets` reads a page of saved snippets for the same mailbox.
 
+Use `mail/getDeliveryLogStatus` to investigate a listed entry. Pass the same `service_mail`, `mailbox`, and `direction`, plus the entry's `id` as `message_id` and its Unix-second `date`. In an OpenClaw operation allowlist, include both `Mail/ServicesCheckIfYouHaveAccessToTheLogs` and `Mail/ServicesGetLogStatus`.
+
 Use `kdrive/listFileActivities` with `drive_id` and `file_id` to investigate activity on a known file or directory. The action returns one page. Set `limit` from 5 to 1000, and pass the returned `cursor` when `has_more` is true. In OpenClaw, use `infomaniak_workflow_run` with the same action and inputs. If you restrict operations, allow `kDriveGetFileActivitiesV3`.
 
 For Public Cloud planning, use `publicCloud/listKubernetesRegions` and `publicCloud/listKubernetesVersions`. Pass a supported region from the region list to `publicCloud/listKubernetesAvailabilityZones` as `region`. Use `publicCloud/listDatabaseRegions` and `publicCloud/listDatabaseEngines` to find available Database Service locations and engine versions. The same actions are available through `infomaniak_workflow_run`.
@@ -259,7 +261,7 @@ npm run smoke:live
 npm run smoke:live -- mail
 ```
 
-The optional group is `mail`, `faq`, `cloud`, `account`, or `kdrive`. The runner discovers fixtures visible to the token and checks response shapes without printing identifiers or payloads. The Mail group also runs delivery-log listing through OpenClaw. The Cloud group uses a listed Kubernetes region to check its availability zones through the SDK and OpenClaw. The kDrive group requires recent activity on a visible file or directory and checks for matching activity through both surfaces.
+The optional group is `mail`, `faq`, `cloud`, `account`, or `kdrive`. The runner discovers fixtures visible to the token and checks response shapes without printing identifiers or payloads. The Mail group uses a recent received delivery-log entry to verify detail through the SDK and OpenClaw. The Cloud group checks availability zones for a listed Kubernetes region through both surfaces. The kDrive group requires recent activity on a visible file or directory and checks for matching activity through both surfaces.
 
 ## Security
 

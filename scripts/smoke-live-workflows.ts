@@ -55,6 +55,11 @@ function catalogStrings(value: unknown): string[] {
   if (!items.length) throw new SmokeCheckError("Expected a populated cloud catalog.");
   return items;
 }
+function deliveryStatus(value: unknown): void {
+  const detail = record(value);
+  if (typeof detail.succeed !== "boolean") throw new SmokeCheckError("Expected a message delivery status.");
+  text(record(detail.status).code);
+}
 async function run(domain: string, action: string, input: Record<string, unknown> = {}): Promise<unknown> {
   return envelope((await client.workflows.run({ domain, action, input })).result);
 }
@@ -133,12 +138,18 @@ async function check(group: Group): Promise<void> {
     const mailbox = record(mailboxes[0]);
     const target = { service_mail: identifier(mailbox.hosting_id), mailbox: text(mailbox.mailbox ?? (typeof mailbox.email === "string" ? mailbox.email.split("@")[0] : undefined)) };
     const end = Math.floor(Date.now() / 1000);
-    const logInput = { ...target, direction: "received", start_at: end - 86400, end_at: end, per_page: 1 };
-    array(await run("mail", "listDeliveryLogs", logInput));
+    const logInput = { ...target, direction: "received", start_at: end - 86400, end_at: end, per_page: 3 };
+    const logs = array(await run("mail", "listDeliveryLogs", logInput)).map(record);
     array(await run("mail", "listEmailSnippets", { ...target, per_page: 1 }));
     const toolResponse = await runTool("mail", "listDeliveryLogs", logInput, ["Mail/ServicesCheckIfYouHaveAccessToTheLogs", "Mail/ServicesGetLogs"]);
     array(envelope(toolResponse));
-    console.log("mail: OpenClaw workflow passed");
+    const entry = logs.find(({ id, date }) => typeof id === "string" && id.trim() && typeof date === "number" && Number.isSafeInteger(date) && date > 0);
+    if (!entry) throw new SmokeCheckError("No recent received delivery log fixture available.");
+    const statusInput = { ...target, direction: logInput.direction, message_id: text(entry.id), date: identifier(entry.date) };
+    deliveryStatus(await run("mail", "getDeliveryLogStatus", statusInput));
+    const toolStatus = await runTool("mail", "getDeliveryLogStatus", statusInput, ["Mail/ServicesCheckIfYouHaveAccessToTheLogs", "Mail/ServicesGetLogStatus"]);
+    deliveryStatus(envelope(toolStatus));
+    console.log("mail: delivery-log listing and matching detail passed through SDK and OpenClaw");
   } else if (group === "faq") {
     const faqs = array(await run("core", "searchFaqs", { q: "kDrive", lang: "en", per_page: 1 }));
     if (!faqs.length) throw new SmokeCheckError("No FAQ fixture available.");
