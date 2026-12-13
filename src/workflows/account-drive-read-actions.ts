@@ -8,6 +8,13 @@ function positive(input: Record<string, unknown>, key: string): number {
   return value;
 }
 
+function pagination(input: Record<string, unknown>): { cursor: string | undefined; limit: number | undefined } {
+  const cursor = input.cursor === undefined ? undefined : requiredString(input, "cursor");
+  const limit = input.limit === undefined ? undefined : positive(input, "limit");
+  if (limit !== undefined && (limit < 5 || limit > 1000)) throw new InfomaniakError("limit must be from 5 to 1000.");
+  return { cursor, limit };
+}
+
 function checked(options: Required<OperationActionOptions>): DomainActionDefinition {
   return operationAction({
     ...options,
@@ -33,12 +40,50 @@ export const accountDriveReadActions: readonly DomainActionDefinition[] = [
   }),
   checked({
     domain: "kdrive",
+    action: "searchFiles",
+    operationId: "kDriveSearchFiledirectoryV3",
+    summary: "Search drive files and directories.",
+    description: "Search one page of files and directories in a drive.",
+    input: [
+      drive,
+      field("query", "string", true, "Search pattern; at least 3 characters are recommended for relevant results."),
+      field("cursor", "string", false, "Pagination cursor."),
+      field("limit", "number", false, "Page size from 5 to 1000."),
+    ],
+    buildRequest: (input, signal) => {
+      const driveId = positive(input, "drive_id");
+      const query = requiredString(input, "query");
+      const { cursor, limit } = pagination(input);
+      return withSignal({ path: { drive_id: driveId }, query: optionalQuery({ query, cursor, limit }) }, signal);
+    },
+  }),
+  checked({
+    domain: "kdrive",
     action: "listCategories",
     operationId: "kDriveGetAllCategoriesV2",
     summary: "List drive categories.",
     description: "Read categories for a drive.",
     input: [drive],
     buildRequest: (input, signal) => withSignal({ path: { drive_id: positive(input, "drive_id") } }, signal),
+  }),
+  checked({
+    domain: "kdrive",
+    action: "listFileActivities",
+    operationId: "kDriveGetFileActivitiesV3",
+    summary: "List file activities.",
+    description: "Read one page of activities for a file or directory.",
+    input: [
+      drive,
+      field("file_id", "number", true, "File or directory identifier."),
+      field("cursor", "string", false, "Pagination cursor."),
+      field("limit", "number", false, "Page size from 5 to 1000."),
+    ],
+    buildRequest: (input, signal) => {
+      const driveId = positive(input, "drive_id");
+      const fileId = positive(input, "file_id");
+      const { cursor, limit } = pagination(input);
+      return withSignal({ path: { drive_id: driveId, file_id: fileId }, query: optionalQuery({ cursor, limit }) }, signal);
+    },
   }),
   checked({
     domain: "kdrive",
@@ -56,9 +101,7 @@ export const accountDriveReadActions: readonly DomainActionDefinition[] = [
       const driveId = positive(input, "drive_id");
       const lang = input.lang === undefined ? "en" : requiredString(input, "lang");
       if (!["de", "en", "es", "fr", "it", "nl", "pt"].includes(lang)) throw new InfomaniakError("Unsupported lang.");
-      const cursor = input.cursor === undefined ? undefined : requiredString(input, "cursor");
-      const limit = input.limit === undefined ? undefined : positive(input, "limit");
-      if (limit !== undefined && (limit < 5 || limit > 1000)) throw new InfomaniakError("limit must be from 5 to 1000.");
+      const { cursor, limit } = pagination(input);
       return withSignal({ path: { drive_id: driveId }, query: optionalQuery({ lang, cursor, limit }) }, signal);
     },
   }),

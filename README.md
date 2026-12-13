@@ -130,6 +130,14 @@ File integrity and mailbox alias workflows use the current public routes. Use `k
 
 Use `mail/listDeliveryLogs` with `service_mail`, the mailbox username, `direction` (`sent` or `received`), and the `start_at` and `end_at` Unix timestamps in seconds. It checks access before fetching one page. `mail/listEmailSnippets` reads a page of saved snippets for the same mailbox.
 
+Use `mail/getDeliveryLogStatus` to investigate a listed entry. Pass the same `service_mail`, `mailbox`, and `direction`, plus the entry's `id` as `message_id` and its Unix-second `date`. In an OpenClaw operation allowlist, include both `Mail/ServicesCheckIfYouHaveAccessToTheLogs` and `Mail/ServicesGetLogStatus`.
+
+Use `kdrive/listFileActivities` with `drive_id` and `file_id` to investigate activity on a known file or directory. The action returns one page. Set `limit` from 5 to 1000, and pass the returned `cursor` when `has_more` is true. In OpenClaw, use `infomaniak_workflow_run` with the same action and inputs. If you restrict operations, allow `kDriveGetFileActivitiesV3`.
+
+Use `kdrive/searchFiles` with `drive_id` and `query` to find indexed files and directories. Use `cursor` with either `searchFiles` or `listDirectory` to fetch the next page while keeping the other inputs the same. OpenClaw operation allowlists use `kDriveSearchFiledirectoryV3` for search and `kDriveGetFilesInDirectoryV3` for directory listing.
+
+For Public Cloud planning, use `publicCloud/listKubernetesRegions` and `publicCloud/listKubernetesVersions`. Pass a supported region from the region list to `publicCloud/listKubernetesAvailabilityZones` as `region`. Use `publicCloud/listDatabaseRegions` and `publicCloud/listDatabaseEngines` to find available Database Service locations and engine versions. The same actions are available through `infomaniak_workflow_run`.
+
 Other read workflows include `core/searchFaqs`, `core/getFaq`, FAQ discovery by service slug, account-wide Public Cloud and S3 inventory, S3 region and pricing catalogs, Media Converter packs and account inventory, `account/listTeamUserRoles`, and kDrive category and activity lists. Use `client.workflows.listActions()` to discover them and `client.workflows.describeAction()` to see their inputs.
 
 Workflow actions are intentionally small and typed. Each action exposes required inputs, operation IDs, and mutating metadata. Actions may call generated OpenAPI operations, the reviewed `mail.application` surface, or SDK discovery helpers, but they still use the same injected `fetch` and no-network test rules as the rest of the SDK.
@@ -255,7 +263,7 @@ npm run smoke:live
 npm run smoke:live -- mail
 ```
 
-The optional group is `mail`, `faq`, `cloud`, `account`, or `kdrive`. The runner discovers fixtures visible to the token and checks response shapes without printing identifiers or payloads. The Mail group also runs delivery-log listing through the OpenClaw workflow tool.
+The optional group is `mail`, `faq`, `cloud`, `account`, or `kdrive`. The runner discovers fixtures visible to the token and checks response shapes without printing identifiers or payloads. The Mail group uses a recent received delivery-log entry to verify detail through the SDK and OpenClaw. The Cloud group checks availability zones for a listed Kubernetes region through both surfaces. The kDrive group checks matching file activity, a distinct directory continuation page, and a matching indexed file through both surfaces.
 
 ## Security
 
