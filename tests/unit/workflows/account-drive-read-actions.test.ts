@@ -4,6 +4,7 @@ import { createInfomaniakClient, describeDomainAction, runDomainAction, type Dom
 const cases = [
   ["account", "listTeamUserRoles", "Core/ResourcesListTeamUserRoles", { account_id: 1 }, { path: { account: 1 } }],
   ["kdrive", "listCategories", "kDriveGetAllCategoriesV2", { drive_id: 2 }, { path: { drive_id: 2 } }],
+  ["kdrive", "searchFiles", "kDriveSearchFiledirectoryV3", { drive_id: 2, query: " file ", cursor: " next ", limit: 5 }, { path: { drive_id: 2 }, query: { query: "file", cursor: "next", limit: 5 } }],
   ["kdrive", "listActivities", "kDriveGetDriveActivitiesOfAllTheUsersV3", { drive_id: 2, lang: "fr", cursor: " next ", limit: 5 }, { path: { drive_id: 2 }, query: { lang: "fr", cursor: "next", limit: 5 } }],
   [
     "kdrive", "listFileActivities", "kDriveGetFileActivitiesV3",
@@ -12,6 +13,33 @@ const cases = [
   ],
 ] as const;
 describe("account and drive read workflows", () => {
+  it("searches files and continues directory listings through the client", async () => {
+    const envelope = { result: "success", data: [{ id: 8 }], cursor: "next", has_more: true, response_at: 1700000000 };
+    const fetch = vi.fn<typeof globalThis.fetch>().mockImplementation(async () => Response.json(envelope));
+    const client = createInfomaniakClient({ token: "fixture", fetch });
+    const signal = new AbortController().signal;
+    expect(describeDomainAction("kdrive", "searchFiles")).toMatchObject({ mutating: false, operationIds: ["kDriveSearchFiledirectoryV3"], input: expect.arrayContaining([expect.objectContaining({ name: "query", required: true })]) });
+    expect((await client.workflows.run({ domain: "kdrive", action: "searchFiles", input: { drive_id: 2, query: " x " }, signal })).result).toEqual(envelope);
+    expect(fetch).toHaveBeenLastCalledWith("https://api.infomaniak.com/3/drive/2/files/search?query=x", expect.objectContaining({ method: "GET", signal }));
+    await client.workflows.run({ domain: "kdrive", action: "listDirectory", input: { drive_id: 2, cursor: " next " }, signal });
+    expect(fetch).toHaveBeenLastCalledWith("https://api.infomaniak.com/3/drive/2/files/1/files?cursor=next", expect.objectContaining({ method: "GET", signal }));
+    await expect(client.workflows.run({ domain: "kdrive", action: "listDirectory", input: { drive_id: 2, cursor: " " } })).rejects.toThrow();
+  });
+  it.each([
+    {},
+    { drive_id: 0, query: "x" },
+    { drive_id: Number.MAX_SAFE_INTEGER + 1, query: "x" },
+    { drive_id: 1, query: " " },
+    { drive_id: 1, query: "x", cursor: " " },
+    { drive_id: 1, query: "x", limit: 4 },
+    { drive_id: 1, query: "x", limit: 1001 },
+    { drive_id: 1, query: "x", limit: 5.5 },
+    { drive_id: 1, query: "x", depth: "unlimited" },
+  ])("rejects invalid search input %j", async (input) => {
+    const requestOperation = vi.fn();
+    await expect(runDomainAction({ requestOperation } as unknown as DomainWorkflowRuntimeClient, { domain: "kdrive", action: "searchFiles", input })).rejects.toThrow();
+    expect(requestOperation).not.toHaveBeenCalled();
+  });
   it.each(cases)("dispatches %s/%s", async (domain, action, operation, input, request) => {
     const envelope = { data: [] };
     const requestOperation = vi.fn().mockResolvedValue(envelope);

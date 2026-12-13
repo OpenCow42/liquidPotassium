@@ -61,7 +61,10 @@ function deliveryStatus(value: unknown): void {
   text(record(detail.status).code);
 }
 async function run(domain: string, action: string, input: Record<string, unknown> = {}): Promise<unknown> {
-  return envelope((await client.workflows.run({ domain, action, input })).result);
+  return envelope(await runWorkflow(domain, action, input));
+}
+async function runWorkflow(domain: string, action: string, input: Record<string, unknown>): Promise<unknown> {
+  return (await client.workflows.run({ domain, action, input })).result;
 }
 async function runTool(domain: string, action: string, input: Record<string, unknown>, allowedOperations: string[]): Promise<unknown> {
   const tool = createInfomaniakOpenClawTools({
@@ -72,15 +75,17 @@ async function runTool(domain: string, action: string, input: Record<string, unk
   const execution = await tool.execute("live-workflow-check", { domain, action, input });
   return record(execution.details).result;
 }
-function hasFileActivity(value: unknown, fileId: number): boolean {
+function navigatorPage(value: unknown) {
   const page = success(value);
   const cursor = page.cursor;
   const hasCursor = typeof cursor === "string" && cursor.length > 0;
   if (typeof page.has_more !== "boolean" || (!hasCursor && (cursor !== null || page.has_more)) || !Number.isSafeInteger(page.response_at)) {
-    throw new SmokeCheckError("Expected file activity cursor metadata.");
+    throw new SmokeCheckError("Expected kDrive cursor metadata.");
   }
-  return array(page.data).some((entry) => {
-    const activity = record(entry);
+  return { entries: array(page.data).map(record), nextCursor: page.has_more && hasCursor ? cursor : undefined };
+}
+function hasFileActivity(value: unknown, fileId: number): boolean {
+  return navigatorPage(value).entries.some((activity) => {
     if (activity.file_id !== fileId) return false;
     identifier(activity.id);
     text(activity.action);
@@ -95,7 +100,7 @@ async function checkFileActivities(driveId: number, activities: unknown[]): Prom
     const input = { drive_id: driveId, file_id: fileId, limit: 5 };
     let response: unknown;
     try {
-      response = (await client.workflows.run({ domain: "kdrive", action: "listFileActivities", input })).result;
+      response = await runWorkflow("kdrive", "listFileActivities", input);
     } catch (error) {
       if (error instanceof InfomaniakOperationError && error.status === 404) continue;
       throw error;
@@ -107,6 +112,62 @@ async function checkFileActivities(driveId: number, activities: unknown[]): Prom
     return;
   }
   throw new SmokeCheckError("No matching file activity fixture available.");
+}
+async function checkDirectoryPagination(driveId: number): Promise<Record<string, unknown>[]> {
+  const root = navigatorPage(await runWorkflow("kdrive", "listDirectory", { drive_id: driveId, limit: 5 }));
+  const directories = [1, ...root.entries.filter((entry) => entry.type === "dir").map((entry) => identifier(entry.id))];
+  const visibleFiles = root.entries.filter((entry) => entry.type === "file");
+  for (const directory of directories) {
+    const input = { drive_id: driveId, file_id: directory, limit: 5 };
+    const first = directory === 1 ? root : navigatorPage(await runWorkflow("kdrive", "listDirectory", input));
+    if (directory !== 1) visibleFiles.push(...first.entries.filter((entry) => entry.type === "file"));
+    if (!first.nextCursor) continue;
+
+    const cursorInput = { ...input, cursor: first.nextCursor };
+    const sdkPage = navigatorPage(await runWorkflow("kdrive", "listDirectory", cursorInput));
+    const toolPage = navigatorPage(await runTool("kdrive", "listDirectory", cursorInput, ["kDriveGetFilesInDirectoryV3"]));
+    const firstIds = new Set(first.entries.map((entry) => identifier(entry.id)));
+    for (const continued of [sdkPage, toolPage]) {
+      if (!continued.entries.length || continued.entries.some((entry) => firstIds.has(identifier(entry.id)))) {
+        throw new SmokeCheckError("Expected a distinct nonempty kDrive continuation page.");
+      }
+    }
+    visibleFiles.push(...sdkPage.entries.filter((entry) => entry.type === "file"));
+    console.log("kdrive: directory continuation passed through SDK and OpenClaw");
+    return visibleFiles;
+  }
+  throw new SmokeCheckError("No kDrive directory fixture with a continuation page available.");
+}
+async function checkFileSearch(driveId: number, listedFiles: Record<string, unknown>[], activities: unknown[]): Promise<void> {
+  const candidates = listedFiles.slice(0, 3);
+  if (!candidates.length) {
+    const fileIds = new Set(activities.map((activity) => record(activity).file_id));
+    for (const fileId of fileIds) {
+      if (typeof fileId !== "number" || !Number.isSafeInteger(fileId) || fileId <= 0) continue;
+      try {
+        const file = record(await run("kdrive", "getFile", { drive_id: driveId, file_id: fileId }));
+        if (file.type === "file") candidates.push(file);
+        if (candidates.length === 3) break;
+      } catch (error) {
+        if (!(error instanceof InfomaniakOperationError) || error.status !== 404) throw error;
+      }
+    }
+  }
+  for (const candidate of candidates) {
+    const fileId = identifier(candidate.id);
+    const name = text(candidate.name);
+    const words = (name.match(/[\p{L}\p{N}]{3,}/gu) ?? []).sort((left, right) => right.length - left.length);
+    for (const query of new Set([name, ...words.slice(0, 2)])) {
+      const input = { drive_id: driveId, query, limit: 25 };
+      const page = navigatorPage(await runWorkflow("kdrive", "searchFiles", input));
+      if (!page.entries.some((entry) => entry.id === fileId)) continue;
+      const toolPage = navigatorPage(await runTool("kdrive", "searchFiles", input, ["kDriveSearchFiledirectoryV3"]));
+      if (!toolPage.entries.some((entry) => entry.id === fileId)) throw new SmokeCheckError("OpenClaw did not return the matching indexed file.");
+      console.log("kdrive: matching indexed search passed through SDK and OpenClaw");
+      return;
+    }
+  }
+  throw new SmokeCheckError("No matching indexed kDrive file fixture available.");
 }
 async function accountId(): Promise<number | undefined> {
   const accounts = array(await run("account", "listAccounts"));
@@ -183,8 +244,10 @@ async function check(group: Group): Promise<void> {
       if (!drives.length) throw new SmokeCheckError("No authorized drive fixture available.");
       const drive_id = identifier(record(drives[0]).id);
       array(await run("kdrive", "listCategories", { drive_id }));
-      const activities = array(await run("kdrive", "listActivities", { drive_id, limit: 10 }));
+      const activities = array(await run("kdrive", "listActivities", { drive_id, limit: 20 }));
       await checkFileActivities(drive_id, activities);
+      const listedFiles = await checkDirectoryPagination(drive_id);
+      await checkFileSearch(drive_id, listedFiles, activities);
     }
   }
   console.log(`${group}: passed`);

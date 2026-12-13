@@ -40,6 +40,25 @@ export const accountDriveReadActions: readonly DomainActionDefinition[] = [
   }),
   checked({
     domain: "kdrive",
+    action: "searchFiles",
+    operationId: "kDriveSearchFiledirectoryV3",
+    summary: "Search drive files and directories.",
+    description: "Search one page of files and directories in a drive.",
+    input: [
+      drive,
+      field("query", "string", true, "Search pattern; at least 3 characters are recommended for relevant results."),
+      field("cursor", "string", false, "Pagination cursor."),
+      field("limit", "number", false, "Page size from 5 to 1000."),
+    ],
+    buildRequest: (input, signal) => {
+      const driveId = positive(input, "drive_id");
+      const query = requiredString(input, "query");
+      const { cursor, limit } = pagination(input);
+      return withSignal({ path: { drive_id: driveId }, query: optionalQuery({ query, cursor, limit }) }, signal);
+    },
+  }),
+  checked({
+    domain: "kdrive",
     action: "listCategories",
     operationId: "kDriveGetAllCategoriesV2",
     summary: "List drive categories.",

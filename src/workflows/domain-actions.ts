@@ -394,6 +394,7 @@ const staticActions: readonly DomainActionDefinition[] = [
     input: [
       field("drive_id", "number", true, "Drive identifier."),
       field("file_id", "number", false, "Directory identifier. Defaults to root file id 1."),
+      field("cursor", "string", false, "Pagination cursor."),
       field("limit", "number", false, "Maximum number of children requested from the API."),
       field("with", "string", false, "Optional related resources to include."),
     ],
@@ -401,7 +402,11 @@ const staticActions: readonly DomainActionDefinition[] = [
       withSignal(
         {
           path: { drive_id: requiredInteger(input, "drive_id"), file_id: integerParam(input.file_id) ?? rootFileId },
-          query: optionalQuery({ limit: integerParam(input.limit), with: optionalString(input, "with") }),
+          query: optionalQuery({
+            limit: integerParam(input.limit),
+            with: optionalString(input, "with"),
+            cursor: input.cursor === undefined ? undefined : requiredString(input, "cursor"),
+          }),
         },
         signal,
       ),
