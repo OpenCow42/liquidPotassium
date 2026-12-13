@@ -274,7 +274,7 @@ The optional group is `mail`, `faq`, `cloud`, `account`, or `kdrive`. The runner
 
 ## Project Status
 
-`0.1.0` is an initial open-source release candidate. Public API shape is usable, but consumers should expect breaking changes until `1.0.0`.
+The SDK is pre-1.0. Pin a version and review release notes before upgrading.
 
 ## Contributing
 
