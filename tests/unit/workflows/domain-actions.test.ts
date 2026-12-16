@@ -349,6 +349,10 @@ function createMockWorkflowRuntime() {
   const mailApplication = {
     listUserMailboxes: vi.fn<MailApplicationClient["listUserMailboxes"]>().mockResolvedValue({ result: "success", data: [] }),
     listFolders: vi.fn<MailApplicationClient["listFolders"]>().mockResolvedValue({ result: "success", data: [] }),
+    createFolder: vi.fn<MailApplicationClient["createFolder"]>(),
+    renameFolder: vi.fn<MailApplicationClient["renameFolder"]>(),
+    moveFolder: vi.fn<MailApplicationClient["moveFolder"]>(),
+    deleteFolder: vi.fn<MailApplicationClient["deleteFolder"]>(),
     listThreads: vi.fn<MailApplicationClient["listThreads"]>().mockResolvedValue({ result: "success", data: {} }),
     getMessage: vi.fn<MailApplicationClient["getMessage"]>().mockResolvedValue({ result: "success", data: {} }),
     getMailboxQuota: vi.fn<MailApplicationClient["getMailboxQuota"]>().mockResolvedValue({ result: "success", data: {} }),

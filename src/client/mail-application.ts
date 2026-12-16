@@ -32,6 +32,18 @@ export interface InfomaniakMailResponse<TData> {
 
 export type UserMailbox = MailJsonObject;
 export type MailFolder = MailJsonObject;
+export interface MailFolderDetails extends MailFolder {
+  id: string;
+  path: string;
+  name: string;
+  role: string | null;
+  total_count: number;
+  thread_count: number;
+  unread_count: number;
+  is_fake: boolean;
+  separator: string;
+  children: MailFolderDetails[];
+}
 export type MailThreadList = MailJsonObject;
 export type MailMessage = MailJsonObject;
 export type MailboxQuota = MailJsonObject;
@@ -87,9 +99,25 @@ export interface MailMoveMessagesPayload {
   to: string;
 }
 
+export interface MailRenameFolderPayload {
+  name: string;
+}
+
+export interface MailCreateFolderPayload extends MailRenameFolderPayload {
+  path?: string;
+}
+
+export interface MailMoveFolderPayload {
+  to: string;
+}
+
 export interface MailApplicationClient {
   listUserMailboxes(options?: MailIncludedResourcesOptions): Promise<InfomaniakMailResponse<UserMailbox[]>>;
-  listFolders(mailboxUuid: string, options?: MailIncludedResourcesOptions): Promise<InfomaniakMailResponse<MailFolder[]>>;
+  listFolders(mailboxUuid: string, options?: MailIncludedResourcesOptions): Promise<InfomaniakMailResponse<MailFolderDetails[]>>;
+  createFolder(mailboxUuid: string, payload: MailCreateFolderPayload, options?: MailApplicationRequestOptions): Promise<InfomaniakMailResponse<MailFolderDetails>>;
+  renameFolder(mailboxUuid: string, folderId: string, payload: MailRenameFolderPayload, options?: MailApplicationRequestOptions): Promise<InfomaniakMailResponse<MailFolderDetails>>;
+  moveFolder(mailboxUuid: string, folderId: string, payload: MailMoveFolderPayload, options?: MailApplicationRequestOptions): Promise<InfomaniakMailResponse<MailFolderDetails>>;
+  deleteFolder(mailboxUuid: string, folderId: string, options?: MailApplicationRequestOptions): Promise<InfomaniakMailResponse<boolean>>;
   listThreads(mailboxUuid: string, folderId: string, options?: ListMailThreadsOptions): Promise<InfomaniakMailResponse<MailThreadList>>;
   getMessage(resource: string, options?: GetMailMessageOptions): Promise<InfomaniakMailResponse<MailMessage>>;
   getMailboxQuota(mailbox: string, productId: number, options?: GetMailboxQuotaOptions): Promise<InfomaniakMailResponse<MailboxQuota>>;
@@ -125,7 +153,7 @@ export function createMailApplicationClient(options: MailApplicationClientFactor
         }),
       ),
     listFolders: (mailboxUuid, requestOptions) =>
-      typedMailResponse<MailFolder[]>(
+      typedMailResponse<MailFolderDetails[]>(
         options.mailRequest("/api/mail/{mailboxUuid}/folder", {
           method: "GET",
           path: { mailboxUuid },
@@ -134,6 +162,37 @@ export function createMailApplicationClient(options: MailApplicationClientFactor
           signal: requestOptions?.signal,
         }),
       ),
+    createFolder: (mailboxUuid, payload, requestOptions) =>
+      typedMailResponse<MailFolderDetails>(options.mailRequest("/api/mail/{mailboxUuid}/folder", {
+        method: "POST",
+        path: { mailboxUuid: folderPathSegment(mailboxUuid) },
+        body: payload,
+        headers: requestOptions?.headers,
+        signal: requestOptions?.signal,
+      })),
+    renameFolder: (mailboxUuid, folderId, payload, requestOptions) =>
+      typedMailResponse<MailFolderDetails>(options.mailRequest("/api/mail/{mailboxUuid}/folder/{folderId}/rename", {
+        method: "POST",
+        path: { mailboxUuid: folderPathSegment(mailboxUuid), folderId: folderPathSegment(folderId) },
+        body: payload,
+        headers: requestOptions?.headers,
+        signal: requestOptions?.signal,
+      })),
+    moveFolder: (mailboxUuid, folderId, payload, requestOptions) =>
+      typedMailResponse<MailFolderDetails>(options.mailRequest("/api/mail/{mailboxUuid}/folder/{folderId}/move", {
+        method: "POST",
+        path: { mailboxUuid: folderPathSegment(mailboxUuid), folderId: folderPathSegment(folderId) },
+        body: payload,
+        headers: requestOptions?.headers,
+        signal: requestOptions?.signal,
+      })),
+    deleteFolder: (mailboxUuid, folderId, requestOptions) =>
+      typedMailResponse<boolean>(options.mailRequest("/api/mail/{mailboxUuid}/folder/{folderId}", {
+        method: "DELETE",
+        path: { mailboxUuid: folderPathSegment(mailboxUuid), folderId: folderPathSegment(folderId) },
+        headers: requestOptions?.headers,
+        signal: requestOptions?.signal,
+      })),
     listThreads: (mailboxUuid, folderId, requestOptions) =>
       typedMailResponse<MailThreadList>(
         options.mailRequest("/api/mail/{mailboxUuid}/folder/{folderId}/message", {
@@ -261,6 +320,13 @@ export function createMailApplicationClient(options: MailApplicationClientFactor
 
 function typedMailResponse<TData>(response: Promise<unknown>): Promise<InfomaniakMailResponse<TData>> {
   return response as Promise<InfomaniakMailResponse<TData>>;
+}
+
+function folderPathSegment(value: string): string {
+  if (!value.trim() || value === "." || value === "..") {
+    throw new InfomaniakError("A valid mailbox or folder identifier is required.");
+  }
+  return value;
 }
 
 function defaulted<T>(value: T | null | undefined, defaultValue: T): T | undefined {

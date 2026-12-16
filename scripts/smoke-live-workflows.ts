@@ -198,6 +198,20 @@ async function check(group: Group): Promise<void> {
     if (!mailboxes.length) throw new SmokeCheckError("No authorized mailbox fixture available.");
     const mailbox = record(mailboxes[0]);
     const target = { service_mail: identifier(mailbox.hosting_id), mailbox: text(mailbox.mailbox ?? (typeof mailbox.email === "string" ? mailbox.email.split("@")[0] : undefined)) };
+    const config = record(await run("mail", "listFilters", target));
+    const sieve = record(envelope(await runTool("mail", "listSieveScripts", target, ["Mail/ServicesListFilters"])));
+    array(config.filters);
+    array(sieve.scripts);
+    if (typeof config.use_scripts !== "boolean" || typeof config.prevent_script !== "boolean" ||
+        config.use_scripts !== sieve.use_scripts || config.prevent_script !== sieve.prevent_script) {
+      throw new SmokeCheckError("SDK and OpenClaw disagree on the current filtering mode.");
+    }
+    array(record(await run("mail", "listFilterFolders", target)).folders);
+    const mailbox_uuid = text(mailbox.uuid);
+    const first = record(array(await run("mail", "listFolders", { mailbox_uuid }))[0]);
+    const folder = record(envelope(await runTool("mail", "getFolder", { mailbox_uuid, folder_id: text(first.id) }, ["MailApplication/ListFolders"])));
+    if (record(folder.folder).path !== text(first.path)) throw new SmokeCheckError("Folder inspection did not match the listing.");
+    console.log("mail: folder hierarchy, filter destinations and filtering mode passed through SDK and OpenClaw");
     const end = Math.floor(Date.now() / 1000);
     const logInput = { ...target, direction: "received", start_at: end - 86400, end_at: end, per_page: 3 };
     const logs = array(await run("mail", "listDeliveryLogs", logInput)).map(record);
