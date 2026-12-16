@@ -1,6 +1,6 @@
 {
   "name": "liquid-potassium",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "Domain-oriented TypeScript SDK and OpenClaw integration for the Infomaniak API.",
   "license": "Apache-2.0",
   "author": "OpenCow42",

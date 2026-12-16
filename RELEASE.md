@@ -56,7 +56,8 @@ Confirm these exports remain stable or document breaking changes:
 
 ## OpenClaw Readiness
 
-- Confirm the native plugin registers all six compact tools.
+- Confirm the native plugin registers all nine compact tools, including `infomaniak_workflow_list`, `infomaniak_workflow_describe` and `infomaniak_workflow_run`.
+- Verify that the Mail organization workflows enforce preflight operation policy, filtering mode and destructive confirmations. Run `npm run smoke:live -- mail` separately with an authorized token to compare read-only Mail results.
 - Confirm the plugin registers `infomaniak_discover` and that describe output includes discovery suggestions.
 - Confirm the plugin registers `infomaniak_mail_application` for reviewed mailbox-consumption workflows.
 - Confirm the skill at `openclaw/skills/infomaniak/SKILL.md` references only valid tool names.

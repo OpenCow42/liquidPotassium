@@ -18,6 +18,12 @@ Use the Infomaniak plugin as a compact API navigator and caller. Prefer domain n
 6. Use `infomaniak_workflow_list` and `infomaniak_workflow_describe` for reviewed SDK workflow actions before falling back to raw operations. Prefer `infomaniak_workflow_run` for common tasks such as kDrive browsing/upload, kChat posts, URL shortener links, discovery workflows, and other domain actions.
 7. Use `infomaniak_call` only after no reviewed workflow fits and the operation and inputs are clear.
 
+## Mail organization
+
+Use the reviewed `mail` workflows through `infomaniak_workflow_run`. Match one linked mailbox with `listUserMailboxes`. Use its UUID for `listFolders` and `getFolder`, and its hosting ID and username as `service_mail` and `mailbox` for `listFilters`, `listFilterFolders` and `listSieveScripts`.
+
+Check the current mode before proposing a rule. Preserve unrelated rules and their relative order. Preview mutations with `input.dry_run=true` when policy permits. Keep scripts and mailbox contents private. Never switch modes or bypass a blocked workflow via a raw call. Require explicit approval before applying sensitive changes with `input.confirm=true`, including deletion, forwarding, discard, reordering and Sieve activation. Recheck folder identifiers after renaming or moving.
+
 ## Safety
 
 - Do not guess operation IDs or required path parameters. Search and describe first.

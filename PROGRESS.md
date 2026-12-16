@@ -4,6 +4,7 @@ This file is the canonical live tracker for the Infomaniak SDK and OpenClaw inte
 
 ## Current State
 
+- 2026-12-16 Version 0.6.0 adds [Mail organization](docs/mail-organization.md) to the SDK and OpenClaw. Verified companion Swift CLI 0.4.0 at `5694741` with its exact SDK pin `466e134`, 595 SDK tests reported, 785 CLI unit tests passed and coverage regenerated without changes. The CLI's live configuration, disposable folder and standard rule cases passed with cleanup. The mailbox prohibits Sieve, so the advanced lifecycle was skipped.
 - The 0.4.0 API refresh now has 17 additional read workflows and an opt-in live integration runner.
 - The workflow follow-up starts from `de75291` and adds eight read workflows for kDrive, Public Cloud, and Mail, plus cursor support for kDrive directory listing.
 - The combined export contains 1,634 operations and matches the union of all 17 refreshed Potassium category exports.
@@ -22,6 +23,7 @@ This file is the canonical live tracker for the Infomaniak SDK and OpenClaw inte
 
 ## Completed Work
 
+- 2026-12-16 Added 23 Mail workflows and four typed Mail application methods. Local mocked tests cover folder mutations, standard rules, advanced scripts, permission failures, operation policy, confirmations and previews. Initial live checks passed for mode reads, filter destinations and folder and rule previews.
 - 2026-12-13 OpenClaw dependency isolation. Moved OpenClaw to an optional SDK peer and kept it as a development dependency for native plugin compilation and tests. The SDK and tools entry points use a local JSON result contract and load without a host. A clean package install with both the SDK and plugin peers optional omitted the OpenClaw dependency tree and cleared the production audit.
 - 2026-12-13 kDrive file discovery. Added `kdrive/searchFiles` and optional cursor support to `kdrive/listDirectory`. The opt-in kDrive check found a known indexed file and returned a distinct, populated second directory page through the SDK and OpenClaw.
 - 2026-12-13 Mail delivery status. Added `mail/getDeliveryLogStatus` with access preflight. The initially attempted ID-only detail request returned HTTP 500. The opt-in check used a listed received entry's ID and Unix-second date and verified the delivery-status shape through the SDK and OpenClaw with both operations allowlisted.
@@ -128,6 +130,7 @@ This file is the canonical live tracker for the Infomaniak SDK and OpenClaw inte
 
 ## Validation Status
 
+- 2026-12-16 Mail workflows passed full CI with 375 tests, 100% measured coverage and unchanged generated artifacts. The production audit reported zero vulnerabilities. The read-only Mail smoke check passed. A separate disposable live run through the SDK and OpenClaw verified nested creation and reuse, rename, move, inspection, empty-folder cleanup, disabled rule creation, partial update, activation, deactivation, reorder and deletion. It compared the original and final rule configuration and script summaries. No messages were sent or forwarded. Sieve writes, delivery behavior, template effects and inline folder creation require separate live fixtures.
 - Unit tests: passing for scaffold, normalizer, generated endpoint tests, and runtime client (`npm test`).
 - Typecheck: passing for current source and tests (`npm run typecheck`).
 - Build: passing for current source (`npm run build`).
