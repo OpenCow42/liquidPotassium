@@ -5,6 +5,9 @@ import type { MailDraftPayload, MailMoveMessagesPayload } from "../client/mail-a
 import { catalogReadActions } from "./catalog-read-actions.js";
 import { mailAliasActions } from "./mail-alias-actions.js";
 import { mailReadActions } from "./mail-read-actions.js";
+import { mailFolderActions } from "./mail-folder-actions.js";
+import { mailFilterActions } from "./mail-filter-actions.js";
+import { mailSieveActions } from "./mail-sieve-actions.js";
 import {
   booleanParam,
   buildUploadFileRequest,
@@ -939,7 +942,7 @@ const staticActions: readonly DomainActionDefinition[] = [
   }),
 ];
 
-const domainActions = Object.freeze([...staticActions, ...accountDriveReadActions, ...catalogReadActions, ...mailAliasActions, ...mailReadActions, ...discoveryActions()].sort((left, right) => left.id.localeCompare(right.id)));
+const domainActions = Object.freeze([...staticActions, ...accountDriveReadActions, ...catalogReadActions, ...mailAliasActions, ...mailReadActions, ...mailFolderActions, ...mailFilterActions, ...mailSieveActions, ...discoveryActions()].sort((left, right) => left.id.localeCompare(right.id)));
 const actionById = new Map(domainActions.map((action) => [action.id, action]));
 const actionDomains = new Set(listDomains().map((domain) => domain.domain));
 

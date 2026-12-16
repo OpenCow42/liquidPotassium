@@ -142,6 +142,20 @@ Other read workflows include `core/searchFaqs`, `core/getFaq`, FAQ discovery by 
 
 Workflow actions are intentionally small and typed. Each action exposes required inputs, operation IDs, and mutating metadata. Actions may call generated OpenAPI operations, the reviewed `mail.application` surface, or SDK discovery helpers, but they still use the same injected `fetch` and no-network test rules as the rest of the SDK.
 
+## Mail folders and persistent filters
+
+The [Mail organization guide](docs/mail-organization.md) covers all 23 new SDK workflows and companion Swift CLI commands, including nested folders, standard rules, ordered actions and Sieve import and export. Enabled rules run on Infomaniak's servers after the client exits.
+
+```ts
+const preview = await client.workflows.run({
+  domain: "mail",
+  action: "createFolder",
+  input: { mailbox_uuid: "mailbox-uuid", name: "Invoices", if_not_exists: true, dry_run: true },
+});
+```
+
+Use `listFilters` and `listSieveScripts` with `service_mail` and `mailbox` to check the current mode. New rules and scripts default to disabled. The workflows preserve the mode, check destinations and require confirmation for deletion. OpenClaw exposes them through `infomaniak_workflow_run` with mutations blocked by default.
+
 ## Mail Application API
 
 The generated `mail` domain covers public Mail Hosting/admin routes under `/1/mail_hostings/**` and `/2/mail_hostings/**`.

@@ -39,6 +39,10 @@ Supported reviewed actions:
 
 - `listUserMailboxes()` -> `GET https://mail.infomaniak.com/api/mailbox`
 - `listFolders(mailboxUuid)` -> `GET https://mail.infomaniak.com/api/mail/{mailbox_uuid}/folder`
+- `createFolder(mailboxUuid, { name, path? })` uses POST on the folder collection. The optional path identifies the parent.
+- `renameFolder(mailboxUuid, folderId, { name })` uses POST on `/folder/{folder_id}/rename`.
+- `moveFolder(mailboxUuid, folderId, { to })` uses POST on `/folder/{folder_id}/move` with the destination parent's ID.
+- `deleteFolder(mailboxUuid, folderId)` uses DELETE on `/folder/{folder_id}`.
 - `listThreads(mailboxUuid, folderId)` -> `GET https://mail.infomaniak.com/api/mail/{mailbox_uuid}/folder/{folder_id}/message`
 - `getMessage(resource)` -> returned `/api/mail/.../message/{message_uid}` resource
 - `getMailboxQuota(mailbox, productId)` -> `GET https://mail.infomaniak.com/api/mailbox/quotas`
@@ -53,6 +57,8 @@ Supported reviewed actions:
 - `currentMyKSuite()` -> `GET https://api.infomaniak.com/1/my_ksuite/current?with=mail`
 
 ## OpenClaw Surface
+
+For folder changes, use the [Mail organization workflows](mail-organization.md) through `infomaniak_workflow_run`. The workflows add hierarchy, duplicate, confirmation and deletion checks to the low-level requests. The [official Android client](https://github.com/Infomaniak/android-kMail/blob/HEAD/app/src/main/java/com/infomaniak/mail/data/api/ApiRepository.kt) documents creation, rename and deletion in code. Disposable live tests also verified moving by parent ID. Both rename and move can change the folder ID.
 
 OpenClaw exposes these reviewed routes through:
 
