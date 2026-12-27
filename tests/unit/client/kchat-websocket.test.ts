@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   createInfomaniakClient,
@@ -33,7 +33,7 @@ describe("kChat WebSocket client", () => {
       webSocket: EventTargetWebSocket,
     });
     expect(client.kchat.websocket.resolveUrl()).toBe(
-      "wss://websocket.kchat.infomaniak.com/app/kchat-key?protocol=7&client=liquid-potassium&version=0.3.0&flash=false",
+      "wss://websocket.kchat.infomaniak.com/app/kchat-key?protocol=7&client=liquid-potassium&version=0.6.1&flash=false",
     );
     const posts: string[] = [];
     const abort = new AbortController();
@@ -78,13 +78,13 @@ describe("kChat WebSocket client", () => {
 
   it("derives Echo and Mattermost WebSocket URLs", () => {
     expect(resolveKchatWebSocketUrl()).toBe(
-      "wss://websocket.kchat.infomaniak.com/app/kchat-key?protocol=7&client=liquid-potassium&version=0.3.0&flash=false",
+      "wss://websocket.kchat.infomaniak.com/app/kchat-key?protocol=7&client=liquid-potassium&version=0.6.1&flash=false",
     );
     expect(resolveKchatWebSocketUrl({ host: "ws.example.test", appKey: "custom key" })).toBe(
-      "wss://ws.example.test/app/custom%20key?protocol=7&client=liquid-potassium&version=0.3.0&flash=false",
+      "wss://ws.example.test/app/custom%20key?protocol=7&client=liquid-potassium&version=0.6.1&flash=false",
     );
     expect(resolveKchatWebSocketUrl({ url: " ", host: " ", appKey: " " })).toBe(
-      "wss://websocket.kchat.infomaniak.com/app/kchat-key?protocol=7&client=liquid-potassium&version=0.3.0&flash=false",
+      "wss://websocket.kchat.infomaniak.com/app/kchat-key?protocol=7&client=liquid-potassium&version=0.6.1&flash=false",
     );
     expect(resolveKchatWebSocketUrl({ protocol: "mattermost", apiBaseUrl: "http://mattermost.example.test/path?ignored=true" })).toBe(
       "ws://mattermost.example.test/api/v4/websocket",
@@ -311,6 +311,128 @@ describe("kChat WebSocket client", () => {
     ]);
   });
 
+  describe("Echo heartbeat", () => {
+    beforeEach(() => {
+      vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    async function connect(activityTimeout: unknown = 30) {
+      EventTargetWebSocket.instances = [];
+      const controller = new AbortController();
+      const done = runKchatWebSocketConnection({
+        token: fixtureToken,
+        webSocket: EventTargetWebSocket,
+        signal: controller.signal,
+        subscriptions: ["private-team.team-123"],
+        apiBaseUrl: "https://team.example.test",
+        fetch: vi.fn<typeof fetch>().mockResolvedValue(jsonResponse({ auth: "signature" })),
+      });
+      await waitImmediate();
+      const socket = EventTargetWebSocket.instances[0]!;
+      vi.advanceTimersByTime(15_000);
+      expect(socket.sent).toEqual([]);
+      socket.emitMessage({
+        event: "pusher:connection_established",
+        data: JSON.stringify({ socket_id: "1.2", activity_timeout: activityTimeout }),
+      });
+      await waitImmediate();
+      expect(socket.sent).toHaveLength(1);
+      socket.sent.length = 0;
+      return { controller, done, socket };
+    }
+
+    it("pings only after idle time and accepts pongs or other traffic as proof of life", async () => {
+      const { controller, done, socket } = await connect();
+      const ping = JSON.stringify({ event: "pusher:ping", data: {} });
+      vi.advanceTimersByTime(9_000);
+      socket.emitMessage({ event: "pusher:ping", data: {} });
+      vi.advanceTimersByTime(9_999);
+      expect(socket.sent).toEqual([JSON.stringify({ event: "pusher:pong", data: {} })]);
+      vi.advanceTimersByTime(1);
+      expect(socket.sent.at(-1)).toBe(ping);
+      for (const event of ["pusher:pong", "pusher_internal:subscription_succeeded"]) {
+        vi.advanceTimersByTime(4_999);
+        socket.emitMessage({ event, data: {} });
+        const count = socket.sent.length;
+        vi.advanceTimersByTime(9_999);
+        expect(socket.sent).toHaveLength(count);
+        vi.advanceTimersByTime(1);
+        expect(socket.sent).toHaveLength(count + 1);
+        expect(socket.sent.at(-1)).toBe(ping);
+      }
+      controller.abort();
+      await done;
+      expect(vi.getTimerCount()).toBe(0);
+    });
+
+    it("uses a shorter advertised interval and closes a silent socket after the pong deadline", async () => {
+      const { done, socket } = await connect(3);
+      vi.advanceTimersByTime(2_999);
+      expect(socket.sent).toEqual([]);
+      vi.advanceTimersByTime(1);
+      expect(socket.sent).toEqual([JSON.stringify({ event: "pusher:ping", data: {} })]);
+      vi.advanceTimersByTime(4_999);
+      expect(socket.closed).toBe(false);
+      vi.advanceTimersByTime(1);
+      await expect(done).rejects.toThrow("heartbeat timed out");
+      expect(socket.closed).toBe(true);
+      expect(vi.getTimerCount()).toBe(0);
+    });
+
+    it("falls back on invalid timeouts and reports a failed ping without leaking the send error", async () => {
+      const { done, socket } = await connect(-1);
+      vi.spyOn(socket, "send").mockImplementation(() => { throw new Error("transport detail"); });
+      vi.advanceTimersByTime(9_999);
+      expect(socket.send).not.toHaveBeenCalled();
+      vi.advanceTimersByTime(1);
+      await expect(done).rejects.toThrow("kChat Echo heartbeat send failed.");
+      expect(socket.closed).toBe(true);
+      expect(vi.getTimerCount()).toBe(0);
+    });
+
+    it.each(["discovery", "authorization"])("ignores late %s after a heartbeat timeout", async (stage) => {
+      EventTargetWebSocket.instances = [];
+      let release!: (response: Response) => void;
+      const pending = new Promise<Response>((resolve) => { release = resolve; });
+      const fetchMock = vi.fn<typeof fetch>().mockReturnValue(pending);
+      const authenticated = vi.fn();
+      const done = runKchatWebSocketConnection({
+        token: fixtureToken,
+        webSocket: EventTargetWebSocket,
+        teamName: "main-team",
+        teamUserId: "self",
+        ...(stage === "authorization" ? { subscriptions: ["private-team.team-123"] } : {}),
+        fetch: fetchMock,
+        onAuthenticated: authenticated,
+      });
+      await waitImmediate();
+      const socket = EventTargetWebSocket.instances[0]!;
+      socket.emitMessage({ event: "pusher:connection_established", data: { socket_id: "1.2" } });
+      await waitImmediate();
+      vi.advanceTimersByTime(15_000);
+      await expect(done).rejects.toThrow("heartbeat timed out");
+      release(jsonResponse({ id: "team-123", auth: "signature" }));
+      await waitImmediate();
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      expect(socket.sent).toEqual([JSON.stringify({ event: "pusher:ping", data: {} })]);
+      expect(authenticated).not.toHaveBeenCalled();
+      expect(vi.getTimerCount()).toBe(0);
+    });
+
+    it("discards the idle timer on remote close", async () => {
+      const { done, socket } = await connect();
+      socket.emit("close", {});
+      await done;
+      expect(vi.getTimerCount()).toBe(0);
+      vi.advanceTimersByTime(120_000);
+      expect(socket.sent).toEqual([]);
+    });
+  });
+
   it("uses explicit Echo subscriptions and rejects Echo server errors", async () => {
     EventTargetWebSocket.instances = [];
     const client = createKchatWebSocketClient({
@@ -459,6 +581,11 @@ describe("kChat WebSocket client", () => {
   });
 
   it("fails closed for malformed Echo handshakes and API discovery/auth failures", async () => {
+    await expectEchoFailure({
+      fetchImpl: vi.fn<typeof fetch>(),
+      message: { event: "pusher:connection_established", data: null },
+      error: /socket id/,
+    });
     await expectEchoFailure({
       fetchImpl: vi.fn<typeof fetch>(),
       message: { event: "pusher:connection_established", data: "{}" },

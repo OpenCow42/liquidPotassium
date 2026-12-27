@@ -4,6 +4,8 @@ This file is the canonical live tracker for the Infomaniak SDK and OpenClaw inte
 
 ## Current State
 
+- 2026-12-27 Version 0.6.1 adds the kChat Echo heartbeat. The SDK now follows the [Infomaniak web client](https://github.com/Infomaniak/webapp-kChat/blob/1684e5fc61af51eb80d27328eab49617fd8eeb22/webapp/platform/client/src/websocket.ts#L219-L230) with a 10-second idle timer and a 5-second reply deadline. An idle subscribed connection with 0.6.0 closed after 120.58 seconds with Pusher code 4201. The heartbeat kept a separate connection open for 275 seconds with 27 replies to 27 pings. Both checks used the live service outside the test suite. Type checking and 381 offline tests passed with 100% measured coverage, including 17 kChat cases. The companion plugin will pick up the fix through its exact SDK pin.
+
 - 2026-12-27 Updated the development host to OpenClaw 2026.12.22 on Node 24, retained the optional peer range and TypeScript 5, and used the host factory return type for strict plugin declarations. All 375 tests passed with 100% coverage. CI now checks the packed SDK and tools in a standalone Node 22 project without OpenClaw. The local consumer passed on Node 22.24.0. The production audit was clean. The full lockfile had 15 moderate and 12 high findings in development dependencies.
 
 - 2026-12-16 Version 0.6.0 adds [Mail organization](docs/mail-organization.md) to the SDK and OpenClaw. Verified companion Swift CLI 0.4.0 at `5694741` with its exact SDK pin `466e134`, 595 SDK tests reported, 785 CLI unit tests passed and coverage regenerated without changes. The CLI's live configuration, disposable folder and standard rule cases passed with cleanup. The mailbox prohibits Sieve, so the advanced lifecycle was skipped.

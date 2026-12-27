@@ -199,6 +199,8 @@ await client.kchat.websocket.runConnection({
 
 By default the client resolves `private-team.<team_id>` and `presence-teamUser.<user_id>` from `teamName`, authenticates them through `/broadcasting/auth`, and emits normalized `posted` events. For a plain Mattermost server, set `protocol: "mattermost"` and provide `apiBaseUrl` or a full `url`.
 
+After the Echo handshake, the SDK sends `pusher:ping` after 10 seconds without an incoming frame, or sooner if the server advertises a shorter activity timeout. Any incoming frame resets the timer. If the socket remains silent for 5 seconds after a ping, the SDK closes it and rejects `runConnection`. The caller controls reconnection. These timings follow the [kChat web client](https://github.com/Infomaniak/webapp-kChat/blob/1684e5fc61af51eb80d27328eab49617fd8eeb22/webapp/platform/client/src/websocket.ts#L219-L230) and apply only to Echo.
+
 ## OpenClaw Plugin
 
 OpenClaw is an optional peer dependency. Install a compatible OpenClaw host (`^2026.6.6`) to use the native plugin; the SDK and `liquid-potassium/openclaw/tools` can be used without it.

@@ -90,7 +90,7 @@ const defaultProtocol: KchatWebSocketProtocol = "infomaniak-echo";
 const defaultEchoHost = "websocket.kchat.infomaniak.com";
 const defaultEchoAppKey = "kchat-key";
 const echoClientName = "liquid-potassium";
-const echoClientVersion = "0.3.0";
+const echoClientVersion = "0.6.1";
 const mattermostAuthSeq = 1;
 
 export function createKchatWebSocketClient(options: KchatWebSocketClientFactoryOptions = {}): KchatWebSocketClient {
@@ -242,27 +242,65 @@ async function runMattermostWebSocketConnection(options: KchatWebSocketRunOption
   });
 }
 
+// Match kChat's Pusher client. A shorter server activity_timeout is in seconds.
+function startEchoHeartbeat(socket: KchatWebSocketLike, activityTimeout: unknown, fail: (error: Error) => void) {
+  const seconds = readOptionalNumber(activityTimeout);
+  const idleMs = seconds !== undefined && seconds > 0 ? Math.min(seconds * 1000, 10_000) : 10_000;
+  let timer: ReturnType<typeof setTimeout>;
+
+  const disconnect = (message: string): void => {
+    fail(new InfomaniakError(message));
+    closeSocket(socket);
+  };
+  const ping = (): void => {
+    // Arm before sending so even a synchronous reply can replace the deadline.
+    timer = setTimeout(() => disconnect("kChat Echo heartbeat timed out."), 5_000);
+    try {
+      socket.send(JSON.stringify({ event: "pusher:ping", data: {} }));
+    } catch {
+      disconnect("kChat Echo heartbeat send failed.");
+    }
+  };
+  const reset = (): void => {
+    clearTimeout(timer);
+    timer = setTimeout(ping, idleMs);
+  };
+
+  reset();
+  return { reset, stop: () => clearTimeout(timer) };
+}
+
 async function runEchoWebSocketConnection(options: KchatWebSocketRunOptions): Promise<void> {
   const token = await resolveRequiredToken(options.token);
   const socket = createSocket(options);
-  let subscribed = false;
+  let heartbeat: ReturnType<typeof startEchoHeartbeat> | undefined;
 
   await runSocket(socket, options, {
     frame: async (frame, close, fail) => {
+      // Any incoming frame, including a pong or a normal event, proves liveness.
+      heartbeat?.reset();
       if (frame.event === "pusher:connection_established") {
-        if (subscribed) {
+        if (heartbeat) {
           return;
         }
-        subscribed = true;
-        const socketId = readOptionalString(parseJsonObject(frame.data)?.socket_id);
+        const handshake = parseJsonObject(frame.data);
+        const socketId = handshake && readOptionalString(handshake.socket_id);
         if (!socketId) {
           fail(new InfomaniakError("kChat Echo WebSocket did not return a socket id."));
           close();
           return;
         }
+        heartbeat = startEchoHeartbeat(socket, handshake.activity_timeout, fail);
         const channels = await resolveEchoSubscriptionChannels(options, token);
+        // A timeout or abort may end this connection during discovery or authorization.
+        if (!heartbeat) {
+          return;
+        }
         for (const channelName of channels) {
           const auth = await authorizeEchoSubscription(options, token, socketId, channelName);
+          if (!heartbeat) {
+            return;
+          }
           socket.send(JSON.stringify(createEchoSubscribeFrame(channelName, auth)));
         }
         options.onAuthenticated?.();
@@ -293,6 +331,9 @@ async function runEchoWebSocketConnection(options: KchatWebSocketRunOptions): Pr
 
       await maybeEmitPost(frame, options);
     },
+  }).finally(() => {
+    heartbeat?.stop();
+    heartbeat = undefined;
   });
 }
 
