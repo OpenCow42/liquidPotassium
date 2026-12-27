@@ -4,6 +4,8 @@ This file is the canonical live tracker for the Infomaniak SDK and OpenClaw inte
 
 ## Current State
 
+- 2026-12-27 Updated the development host to OpenClaw 2026.12.22 on Node 24, retained the optional peer range and TypeScript 5, and used the host factory return type for strict plugin declarations. All 375 tests passed with 100% coverage. CI now checks the packed SDK and tools in a standalone Node 22 project without OpenClaw. The local consumer passed on Node 22.24.0. The production audit was clean. The full lockfile had 15 moderate and 12 high findings in development dependencies.
+
 - 2026-12-16 Version 0.6.0 adds [Mail organization](docs/mail-organization.md) to the SDK and OpenClaw. Verified companion Swift CLI 0.4.0 at `5694741` with its exact SDK pin `466e134`, 595 SDK tests reported, 785 CLI unit tests passed and coverage regenerated without changes. The CLI's live configuration, disposable folder and standard rule cases passed with cleanup. The mailbox prohibits Sieve, so the advanced lifecycle was skipped.
 - The 0.4.0 API refresh now has 17 additional read workflows and an opt-in live integration runner.
 - The workflow follow-up starts from `de75291` and adds eight read workflows for kDrive, Public Cloud, and Mail, plus cursor support for kDrive directory listing.

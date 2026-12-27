@@ -30,7 +30,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
@@ -38,3 +38,17 @@ jobs:
 
       - name: Run full verification
         run: npm run ci
+
+      - name: Pack the verified SDK
+        run: npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP"
+
+      - name: Set up Node.js for the standalone consumer
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Check standalone SDK and tool imports without OpenClaw
+        run: |
+          cd "$(mktemp -d)"
+          bash "$GITHUB_WORKSPACE/scripts/check-packed-consumer.sh" \
+            "$RUNNER_TEMP"/liquid-potassium-*.tgz "$GITHUB_WORKSPACE/node_modules/typescript/bin/tsc"

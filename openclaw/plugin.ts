@@ -1,8 +1,8 @@
-import { buildJsonPluginConfigSchema, definePluginEntry, type OpenClawPluginDefinition } from "openclaw/plugin-sdk/plugin-entry";
+import { buildJsonPluginConfigSchema, definePluginEntry } from "openclaw/plugin-sdk/plugin-entry";
 
 import { createInfomaniakOpenClawTools, InfomaniakPluginConfigJsonSchema, resolveInfomaniakPluginConfig } from "../src/openclaw/infomaniak-tools.js";
 
-const infomaniakOpenClawPlugin: OpenClawPluginDefinition = definePluginEntry({
+const infomaniakOpenClawPlugin: ReturnType<typeof definePluginEntry> = definePluginEntry({
   id: "infomaniak",
   name: "Infomaniak",
   description: "Domain-oriented Infomaniak API tools backed by the liquid-potassium TypeScript SDK.",

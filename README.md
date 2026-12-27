@@ -26,7 +26,7 @@ This is an unofficial community project and is not affiliated with Infomaniak.
 npm install liquid-potassium
 ```
 
-For local development:
+For local development, use Node.js 24.16 or later in the 24.x line, or Node.js 26.1 or later. OpenClaw requires that runtime for development. CI separately installs the packed SDK on Node.js 22 and checks the SDK and tool exports without a host.
 
 ```bash
 git clone https://github.com/OpenCow42/liquidPotassium.git
