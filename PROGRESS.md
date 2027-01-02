@@ -182,3 +182,7 @@ This file is the canonical live tracker for the Infomaniak SDK and OpenClaw inte
 ## Open Decisions
 
 - None currently. `MASTERPLAN.md` now includes the decision-complete Phase 9 resource-discovery blueprint unless the user changes direction.
+
+## 2027-01-02 GitHub Actions hardening
+
+Pinned six workflow action references to reviewed upstream commits. CodeQL now reports JavaScript and TypeScript results to GitHub code scanning without uploading a database. The verification workflow retains read-only access. The SDK type check and 381 tests passed before submission.
